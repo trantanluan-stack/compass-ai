@@ -1261,11 +1261,15 @@
 
         // --- 6b. QUÁN THẬT TỪ OPENSTREETMAP (Overpass API) — có tọa độ, xếp từ gần đến xa ---
         const MAX_PLACES = 20;
-        const SEARCH_RADII = [4000, 10000, 25000];
+        const SEARCH_RADII = [8000, 25000];
         const OVERPASS_ENDPOINTS = [
             'https://overpass-api.de/api/interpreter',
-            'https://overpass.kumi.systems/api/interpreter'
+            'https://overpass.kumi.systems/api/interpreter',
+            'https://overpass.private.coffee/api/interpreter',
+            'https://lz4.overpass-api.de/api/interpreter'
         ];
+        const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
+        const KEEP_TAGS = ['name', 'name:vi', 'amenity', 'leisure', 'tourism', 'shop', 'historic', 'cuisine', 'opening_hours', 'phone', 'addr:housenumber', 'addr:street', 'addr:suburb', 'addr:subdistrict', 'addr:quarter', 'addr:district', 'addr:city'];
         const OSM_FILTERS = {
             drink: ['["amenity"~"^(cafe|ice_cream)$"]', '["shop"~"^(tea|coffee|beverages)$"]', '["cuisine"~"bubble_tea|coffee_shop|tea"]'],
             food: ['["amenity"~"^(restaurant|fast_food|food_court)$"]'],
@@ -1291,40 +1295,102 @@
             scenic: ['#2d6a4f', '#1b4332'], cinema: ['#be123c', '#881337'], solo_stay: ['#4338ca', '#1e1b4b'], gaming: ['#6d28d9', '#3b0764']
         };
 
-        const placesCache = {};
+        const memCache = {};
+        const prefetchedBases = {};
         let nearbyRequestId = 0;
 
         function buildOverpassQuery(category, lat, lng, radius) {
-            const parts = [];
-            (OSM_FILTERS[category] || []).forEach(function (filter) {
-                ['node', 'way'].forEach(function (type) {
-                    parts.push(type + filter + '["name"](around:' + radius + ',' + lat + ',' + lng + ');');
-                });
+            const parts = (OSM_FILTERS[category] || []).map(function (filter) {
+                return 'nwr' + filter + '["name"](around:' + radius + ',' + lat + ',' + lng + ');';
             });
-            return '[out:json][timeout:25];(' + parts.join('') + ');out center 250;';
+            return '[out:json][timeout:15];(' + parts.join('') + ');out center 200;';
         }
 
+        // Gọi song song 4 máy chủ, lấy máy chủ trả lời nhanh nhất (GET = không bị chặn preflight CORS)
         async function fetchOverpass(query) {
-            let lastError = null;
-            for (let i = 0; i < OVERPASS_ENDPOINTS.length; i++) {
+            const controllers = [];
+            const attempts = OVERPASS_ENDPOINTS.map(function (endpoint) {
                 const controller = new AbortController();
-                const timeoutId = setTimeout(function () { controller.abort(); }, 22000);
-                try {
-                    const res = await fetch(OVERPASS_ENDPOINTS[i], {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-                        body: 'data=' + encodeURIComponent(query),
-                        signal: controller.signal
+                controllers.push(controller);
+                const timeoutId = setTimeout(function () { controller.abort(); }, 15000);
+                return fetch(endpoint + '?data=' + encodeURIComponent(query), { signal: controller.signal })
+                    .then(function (res) {
+                        clearTimeout(timeoutId);
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.json();
+                    })
+                    .then(function (data) {
+                        if (!data || !Array.isArray(data.elements)) throw new Error('Dữ liệu không hợp lệ');
+                        return data;
                     });
-                    clearTimeout(timeoutId);
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    return await res.json();
-                } catch (err) {
-                    clearTimeout(timeoutId);
-                    lastError = err;
-                }
+            });
+            try {
+                const data = await Promise.any(attempts);
+                controllers.forEach(function (c) { try { c.abort(); } catch (e) {} });
+                return data;
+            } catch (aggregate) {
+                const msgs = (aggregate.errors || [aggregate]).map(function (e) { return e && e.message ? e.message : String(e); });
+                throw new Error(msgs.filter(function (m, i) { return msgs.indexOf(m) === i; }).join(' / '));
             }
-            throw lastError || new Error('Overpass error');
+        }
+
+        function slimElements(elements) {
+            return (elements || []).map(function (el) {
+                const tags = {};
+                const src = el.tags || {};
+                KEEP_TAGS.forEach(function (k) { if (src[k]) tags[k] = src[k]; });
+                return {
+                    lat: el.lat !== undefined ? el.lat : (el.center && el.center.lat),
+                    lon: el.lon !== undefined ? el.lon : (el.center && el.center.lon),
+                    tags: tags
+                };
+            }).filter(function (el) { return el.lat !== undefined && el.lon !== undefined; });
+        }
+
+        function readCache(key) {
+            try {
+                const raw = localStorage.getItem('compass_osm_' + key);
+                if (!raw) return null;
+                const entry = JSON.parse(raw);
+                return (Date.now() - entry.t < CACHE_TTL_MS) ? entry : null;
+            } catch (e) { return null; }
+        }
+
+        function writeCache(key, entry) {
+            try { localStorage.setItem('compass_osm_' + key, JSON.stringify(entry)); } catch (e) {}
+        }
+
+        async function loadNearbyPlaces(category, base) {
+            const key = category + ':' + base.lat.toFixed(2) + ',' + base.lng.toFixed(2);
+            let entry = memCache[key] || readCache(key);
+
+            if (!entry) {
+                for (let i = 0; i < SEARCH_RADII.length; i++) {
+                    const radius = SEARCH_RADII[i];
+                    const data = await fetchOverpass(buildOverpassQuery(category, base.lat, base.lng, radius));
+                    entry = { t: Date.now(), radius: radius, elements: slimElements(data.elements) };
+                    if (normalizeOsmPlaces(entry.elements, category, base).length >= MAX_PLACES) break;
+                }
+                writeCache(key, entry);
+            }
+            memCache[key] = entry;
+
+            return {
+                items: normalizeOsmPlaces(entry.elements, category, base).slice(0, MAX_PLACES),
+                radiusKm: entry.radius / 1000
+            };
+        }
+
+        // Tải ngầm các tab còn lại để chuyển tab là có ngay
+        async function prefetchOtherCategories(base) {
+            const baseKey = base.lat.toFixed(2) + ',' + base.lng.toFixed(2);
+            if (prefetchedBases[baseKey]) return;
+            prefetchedBases[baseKey] = true;
+            const cats = Object.keys(OSM_FILTERS);
+            for (let i = 0; i < cats.length; i++) {
+                try { await loadNearbyPlaces(cats[i], base); } catch (e) {}
+                await new Promise(function (resolve) { setTimeout(resolve, 1200); });
+            }
         }
 
         function normalizeOsmPlaces(elements, category, base) {
@@ -1466,6 +1532,7 @@
                     (state.userCoords && state.userCoords.isRealGPS ? ' theo GPS của bạn' : ' tính từ Vĩnh Tân (bấm "Lấy vị trí của tôi" để chính xác hơn)') +
                     '. Nguồn dữ liệu: OpenStreetMap — giờ mở cửa có thể thiếu hoặc chưa cập nhật.</p>';
                 drawPlaceCards(listEl, payload.items, intro);
+                prefetchOtherCategories(base);
             } catch (err) {
                 if (requestId !== nearbyRequestId) return;
 
@@ -1474,7 +1541,7 @@
                 }).sort(function (a, b) { return a.distanceKm - b.distanceKm; });
 
                 const intro = '<div class="px-4 py-3 rounded-2xl bg-amberSoft-50 border border-amberSoft-200 text-xs text-amberSoft-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
-                    '<span>Không tải được dữ liệu trực tuyến (kiểm tra mạng). Đang hiện danh sách lưu sẵn trong trang.</span>' +
+                    '<span>Không tải được dữ liệu trực tuyến (' + escapeHtml(err && err.message ? err.message : 'lỗi mạng') + '). Đang hiện danh sách lưu sẵn trong trang.</span>' +
                     '<button type="button" onclick="window.renderNearbyPlaces()" class="font-semibold underline text-left sm:text-right shrink-0">Thử lại</button></div>';
 
                 if (fallbackItems.length === 0) {
