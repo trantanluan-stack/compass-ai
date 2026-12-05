@@ -1439,23 +1439,6 @@
             return out;
         }
 
-        async function loadNearbyPlaces(category, base) {
-            const key = category + ':' + base.lat.toFixed(3) + ',' + base.lng.toFixed(3);
-            if (placesCache[key]) return placesCache[key];
-
-            let results = [];
-            let usedRadius = SEARCH_RADII[0];
-            for (let i = 0; i < SEARCH_RADII.length; i++) {
-                usedRadius = SEARCH_RADII[i];
-                const data = await fetchOverpass(buildOverpassQuery(category, base.lat, base.lng, usedRadius));
-                results = normalizeOsmPlaces(data.elements, category, base);
-                if (results.length >= MAX_PLACES) break;
-            }
-            const payload = { items: results.slice(0, MAX_PLACES), radiusKm: usedRadius / 1000 };
-            placesCache[key] = payload;
-            return payload;
-        }
-
         function drawPlaceCards(listEl, items, introHtml) {
             listEl.innerHTML = introHtml + items.map(function (place, idx) {
                 const safeImg = escapeHtml(place.image || place.fallbackImage || '');
