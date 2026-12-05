@@ -124,7 +124,7 @@
 </head>
 <body class="antialiased selection:bg-sage-200 selection:text-sage-900 flex flex-col justify-between">
 
-    <!-- Ambient Background Blobs (Tối ưu nhẹ cho mobile) -->
+    <!-- Ambient Background Blobs -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
         <div class="hidden sm:block absolute -top-24 -left-24 w-96 h-96 bg-sage-200/40 rounded-full mix-blend-multiply filter blur-3xl animate-float"></div>
         <div class="hidden sm:block absolute top-1/3 -right-24 w-80 h-80 bg-amberSoft-100/60 rounded-full mix-blend-multiply filter blur-3xl animate-float" style="animation-delay: 2.5s;"></div>
@@ -463,7 +463,7 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                     <div>
                         <span class="inline-block px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold tracking-wide mb-2">
-                            La bàn ngoài đời thực • Quanh đây
+                            Bản đồ trực tiếp • Tốc độ cao
                         </span>
                         <h2 class="font-display text-2xl font-bold text-sage-900">
                             Đổi gió gần đây
@@ -691,6 +691,7 @@
     </div>
 
     <script>
+        // Tùy chọn điền sẵn Google Places API Key (New) nếu có; để trống sẽ tự dùng nguồn bản đồ trực tiếp miễn phí (Overpass + Nominatim)
         const GOOGLE_PLACES_API_KEY = '';
 
         const MASTER_CARD_POOL = [
@@ -738,127 +739,6 @@
             </svg>`;
             return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
         }
-
-        const NEARBY_PLACES_DB = {
-            drink: [
-                {
-                    name: 'Trà Sữa 60s', lat: 11.072, lng: 106.745,
-                    address: '14 Nguyễn Văn Thành, Ấp 3, Tân Bình, Tân Uyên', rating: '', hours: 'Xem giờ trên Google Maps',
-                    note: 'Tiệm trà sữa ở khu vực Tân Bình, Tân Uyên, phù hợp khi muốn đi xa hơn một chút.',
-                    image: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Trà Sữa 60s', '#db2777', '#831843'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tr%C3%A0%20S%E1%BB%AFa%2060s%2014%20Nguy%E1%BB%85n%20V%C4%83n%20Th%C3%A0nh%20T%C3%A2n%20B%C3%ACnh%20T%C3%A2n%20Uy%C3%AAn'
-                },
-                {
-                    name: 'Effoc Cafe — AEON Mall Bình Dương', lat: 10.9355, lng: 106.7145,
-                    address: 'S-22, Tầng 2 AEON Mall Bình Dương, 1 Đại lộ Bình Dương, Thuận Giao', rating: '', hours: 'Theo giờ mở cửa AEON Mall',
-                    note: 'Quán cà phê trong trung tâm thương mại, mát mẻ, tiện kết hợp dạo mua sắm hoặc xem phim.',
-                    image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Effoc Cafe', '#78350f', '#292524'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Effoc%20Cafe%20AEON%20Mall%20B%C3%ACnh%20D%C6%B0%C6%A1ng'
-                },
-                {
-                    name: 'Nâu Trà và Cafe', lat: 10.904, lng: 106.769,
-                    address: '299 Nguyễn Thị Minh Khai, Dĩ An', rating: '', hours: '07:00 – 22:30',
-                    note: 'Tiệm nhỏ tối giản, nhiều cây xanh, giá khoảng 18.000 – 55.000đ/món. Hợp để ngồi yên tĩnh một mình.',
-                    image: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Nâu Trà và Cafe', '#365042', '#1e2f26'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=N%C3%A2u%20Tr%C3%A0%20v%C3%A0%20Cafe%20299%20Nguy%E1%BB%85n%20Th%E1%BB%8B%20Minh%20Khai%20D%C4%A9%20An'
-                }
-            ],
-            food: [
-                {
-                    name: 'BBQ Việt Trung 家常菜', lat: 11.0682, lng: 106.7185,
-                    address: 'Dân Chủ, Vĩnh Tân, TP. Hồ Chí Minh', rating: '4.8/5', hours: '10:00 – 22:00',
-                    note: 'Món nướng & cơm gia đình Việt - Trung ấm cúng, hợp đổi bữa nhẹ.',
-                    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('BBQ Việt Trung', '#d97706', '#92400e'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=BBQ+Vi%E1%BB%87t+Trung+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'Chay Đắc', lat: 11.0655, lng: 106.7152,
-                    address: 'Đường NB7A, Vĩnh Tân, TP. Hồ Chí Minh', rating: '4.7/5', hours: '06:30 – 20:00',
-                    note: 'Món chay thanh đạm, nhẹ bụng, phù hợp khi muốn tâm trí lắng lại.',
-                    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Chay Đắc', '#426351', '#26362e'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chay+%C4%90%E1%BA%AFc+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'Bò Né 3 Ngon', lat: 11.0679, lng: 106.7144,
-                    address: 'Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh', rating: '4.1/5', hours: '06:30 – 12:30, 15:30 – 22:30',
-                    note: 'Bò né nóng hổi, nhanh gọn cho buổi sáng hoặc chiều đổi vị.',
-                    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Bò Né 3 Ngon', '#b45309', '#78350f'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%B2+N%C3%A9+3+Ngon+DB4+V%C4%A9nh+T%C3%A2n'
-                }
-            ],
-            play: [
-                {
-                    name: 'Khu Vui Chơi Trẻ Em Minh Tuấn', lat: 11.0695, lng: 106.7190,
-                    address: 'VSIP2 A - Đường số 19, Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh', rating: '4.3/5', hours: '08:00 – 21:00',
-                    note: 'Điểm vui chơi gần ngay khu vực VSIP2 A, thuận tiện ghé nhanh.',
-                    image: 'https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Minh Tuấn', '#567d67', '#365042'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+Vui+Ch%C6%A1i+Minh+Tu%E1%BA%A5n+V%C4%A9nh+T%C3%A2n'
-                },
-                {
-                    name: 'Gấu Coffee Kids', lat: 11.0720, lng: 106.7130,
-                    address: 'DT742 Tổ 2 KP4, Vĩnh Tân, TP. Hồ Chí Minh', rating: '4.9/5', hours: '07:30 – 21:30',
-                    note: 'Kết hợp không gian cà phê thư giãn và khu vui chơi thân thiện.',
-                    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Gấu Coffee Kids', '#d97706', '#92400e'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=G%E1%BA%A5u+Coffee+Kids+V%C4%A9nh+T%C3%A2n'
-                }
-            ],
-            scenic: [
-                {
-                    name: 'Khu du lịch Đại Nam', lat: 11.0280, lng: 106.6340,
-                    address: '1765A QL13, Phú An, TP. Hồ Chí Minh', rating: '4.4/5', hours: '08:00 – 17:00',
-                    note: 'Quần thể tham quan, kiến trúc và giải trí quy mô lớn để đi dạo cả buổi.',
-                    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Khu du lịch Đại Nam', '#2d6a4f', '#1b4332'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+du+l%E1%BB%8Bch+%C4%90%E1%BA%A1i+Nam'
-                },
-                {
-                    name: 'Làng tre Phú An', lat: 11.0420, lng: 106.6150,
-                    address: '124 ĐT744, Phú An, TP. Hồ Chí Minh', rating: '4.2/5', hours: '08:00 – 18:00',
-                    note: 'Không gian xanh mát với nhiều hàng tre trúc, rất hợp để tản bộ và tĩnh tâm.',
-                    image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Làng tre Phú An', '#365042', '#1e2f26'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%C3%A0ng+tre+Ph%C3%BA+An'
-                }
-            ],
-            cinema: [
-                {
-                    name: 'CGV SORA Gardens SC', lat: 11.0528, lng: 106.6665,
-                    address: 'Lô C19, Đường Hùng Vương, Hòa Phú, TP. Hồ Chí Minh', rating: '4.6/5', hours: '09:00 – 23:30',
-                    note: 'Rạp chiếu phim hiện đại gần khu vực trung tâm mới, dễ chìm vào thế giới điện ảnh.',
-                    image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('CGV SORA Gardens', '#be123c', '#881337'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=CGV+SORA+Gardens+SC'
-                }
-            ],
-            solo_stay: [
-                {
-                    name: 'Phòng Nghỉ Riêng Tư Vĩnh Tân', lat: 11.0675, lng: 106.7172,
-                    address: 'Khu vực Vĩnh Tân, TP. Hồ Chí Minh', rating: '4.7/5', hours: 'Nhận phòng linh hoạt',
-                    note: 'Không gian riêng tư 1 mình để chợp mắt, đọc sách hoặc sắp xếp lại suy nghĩ.',
-                    image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Nhà nghỉ Vĩnh Tân', '#4338ca', '#1e1b4b'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=nh%C3%A0+ngh%E1%BB%89+V%C4%A9nh+T%C3%A2n'
-                }
-            ],
-            gaming: [
-                {
-                    name: 'Cyber Gaming Vĩnh Tân', lat: 11.0688, lng: 106.7150,
-                    address: 'Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh', rating: '4.6/5', hours: '08:00 – 23:30',
-                    note: 'Dàn máy cấu hình cao, tai nghe cách âm giúp xả stress nhanh qua vài ván game nhẹ.',
-                    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Cyber Gaming', '#6d28d9', '#3b0764'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=cyber+game+V%C4%A9nh+T%C3%A2n'
-                }
-            ]
-        };
 
         const state = {
             topMode: 'compass',
@@ -994,7 +874,7 @@
                     renderNearbyPlaces();
                     lucide.createIcons();
                 },
-                { enableHighAccuracy: true, timeout: 7000, maximumAge: 60000 }
+                { enableHighAccuracy: true, timeout: 5000, maximumAge: 120000 }
             );
         }
 
@@ -1012,38 +892,72 @@
             lucide.createIcons();
         }
 
+        // ==================== TRUY VẤN BẢN ĐỒ TRỰC TIẾP (TỐI ƯU TỐC ĐỘ & ĐỘ CHÍNH XÁC) ====================
         const MAX_PLACES = 20;
-        const SEARCH_RADII = [6000, 18000];
+        const SEARCH_RADII = [5000, 15000];
         const OVERPASS_ENDPOINTS = [
             'https://overpass-api.de/api/interpreter',
             'https://overpass.kumi.systems/api/interpreter',
             'https://lz4.overpass-api.de/api/interpreter'
         ];
         const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-        const KEEP_TAGS = ['name', 'name:vi', 'amenity', 'leisure', 'tourism', 'shop', 'historic', 'cuisine', 'opening_hours', 'phone', 'addr:housenumber', 'addr:street', 'addr:suburb', 'addr:subdistrict', 'addr:quarter', 'addr:district', 'addr:city'];
+        const KEEP_TAGS = [
+            'name', 'name:vi', 'name:en', 'amenity', 'leisure', 'tourism', 'shop', 'historic',
+            'cuisine', 'opening_hours', 'phone', 'contact:phone', 'website',
+            'addr:housenumber', 'addr:street', 'addr:suburb', 'addr:subdistrict',
+            'addr:quarter', 'addr:hamlet', 'addr:district', 'addr:city', 'addr:province'
+        ];
+
         const OSM_FILTERS = {
-            drink: ['["amenity"~"^(cafe|ice_cream)$"]', '["shop"~"^(tea|coffee|beverages)$"]'],
-            food: ['["amenity"~"^(restaurant|fast_food|food_court)$"]'],
-            play: ['["leisure"~"^(playground|amusement_arcade|bowling_alley|swimming_pool|water_park|sports_centre|fitness_centre)$"]', '["tourism"="theme_park"]'],
-            scenic: ['["tourism"~"^(attraction|viewpoint|zoo|museum|theme_park)$"]', '["leisure"~"^(park|garden|nature_reserve)$"]', '["historic"]'],
-            cinema: ['["amenity"="cinema"]'],
-            solo_stay: ['["tourism"~"^(hotel|motel|guest_house|hostel|apartment)$"]'],
-            gaming: ['["amenity"="internet_cafe"]', '["leisure"="amusement_arcade"]']
+            drink: [
+                '["amenity"~"^(cafe|bubble_tea|tea|ice_cream|juice_bar)$"]',
+                '["shop"~"^(tea|coffee|beverages|ice_cream)$"]'
+            ],
+            food: [
+                '["amenity"~"^(restaurant|fast_food|food_court|biergarten)$"]',
+                '["cuisine"]'
+            ],
+            play: [
+                '["leisure"~"^(playground|amusement_arcade|bowling_alley|swimming_pool|water_park|sports_centre|fitness_centre|escape_game)$"]',
+                '["tourism"="theme_park"]'
+            ],
+            scenic: [
+                '["tourism"~"^(attraction|viewpoint|zoo|museum|theme_park|artwork|gallery)$"]',
+                '["leisure"~"^(park|garden|nature_reserve|marina)$"]',
+                '["historic"]'
+            ],
+            cinema: [
+                '["amenity"="cinema"]'
+            ],
+            solo_stay: [
+                '["tourism"~"^(hotel|motel|guest_house|hostel|apartment|chalet)$"]'
+            ],
+            gaming: [
+                '["amenity"="internet_cafe"]',
+                '["leisure"="amusement_arcade"]'
+            ]
         };
+
         const OSM_TYPE_LABELS = {
-            cafe: 'Quán cà phê', ice_cream: 'Tiệm kem', tea: 'Tiệm trà', coffee: 'Cà phê', beverages: 'Đồ uống',
-            restaurant: 'Nhà hàng / quán ăn', fast_food: 'Quán ăn nhanh', food_court: 'Khu ẩm thực',
-            playground: 'Sân chơi', amusement_arcade: 'Khu game / giải trí', bowling_alley: 'Bowling', swimming_pool: 'Hồ bơi',
-            water_park: 'Công viên nước', sports_centre: 'Trung tâm thể thao', fitness_centre: 'Phòng tập',
-            theme_park: 'Khu vui chơi', attraction: 'Điểm tham quan', viewpoint: 'Điểm ngắm cảnh', zoo: 'Sở thú', museum: 'Bảo tàng',
-            park: 'Công viên', garden: 'Vườn', nature_reserve: 'Khu thiên nhiên',
-            cinema: 'Rạp chiếu phim', hotel: 'Khách sạn', motel: 'Nhà nghỉ', guest_house: 'Nhà nghỉ / nhà khách', hostel: 'Hostel',
-            apartment: 'Căn hộ dịch vụ', internet_cafe: 'Quán net'
+            cafe: 'Quán cà phê', bubble_tea: 'Trà sữa', tea: 'Tiệm trà', ice_cream: 'Tiệm kem',
+            juice_bar: 'Quán nước ép', coffee: 'Cà phê', beverages: 'Đồ uống',
+            restaurant: 'Nhà hàng / quán ăn', fast_food: 'Quán ăn nhanh', food_court: 'Khu ẩm thực', biergarten: 'Quán nhậu / bia',
+            playground: 'Sân chơi', amusement_arcade: 'Khu game / giải trí', bowling_alley: 'Bowling',
+            swimming_pool: 'Hồ bơi', water_park: 'Công viên nước', sports_centre: 'Trung tâm thể thao',
+            fitness_centre: 'Phòng tập', escape_game: 'Trò chơi giải đố', theme_park: 'Khu vui chơi',
+            attraction: 'Điểm tham quan', viewpoint: 'Điểm ngắm cảnh', zoo: 'Sở thú', museum: 'Bảo tàng',
+            artwork: 'Tác phẩm nghệ thuật', gallery: 'Phòng trưng bày', park: 'Công viên', garden: 'Vườn',
+            nature_reserve: 'Khu bảo tồn thiên nhiên', marina: 'Bến du thuyền',
+            cinema: 'Rạp chiếu phim', hotel: 'Khách sạn', motel: 'Nhà nghỉ', guest_house: 'Nhà nghỉ / nhà khách',
+            hostel: 'Hostel', apartment: 'Căn hộ dịch vụ', chalet: 'Bungalow / nhà nghỉ',
+            internet_cafe: 'Quán net / cyber game'
         };
+
         const CATEGORY_COLORS = {
             drink: ['#0369a1', '#0c4a6e'], food: ['#d97706', '#78350f'], play: ['#567d67', '#365042'],
             scenic: ['#2d6a4f', '#1b4332'], cinema: ['#be123c', '#881337'], solo_stay: ['#4338ca', '#1e1b4b'], gaming: ['#6d28d9', '#3b0764']
         };
+
         const CATEGORY_IMAGES = {
             drink: ['photo-1509042239860-f550ce710b93', 'photo-1495474472287-4d71bcdd2085', 'photo-1442512595331-e89e73853f31', 'photo-1461023058943-07fcbe16d735', 'photo-1558857563-b371033873b8'],
             food: ['photo-1555939594-58d7cb561ad1', 'photo-1512621776951-a57141f2eefd', 'photo-1544025162-d76694265947', 'photo-1504674900247-0877df9cc836'],
@@ -1066,6 +980,13 @@
         const memCache = {};
         let nearbyRequestId = 0;
 
+        // Xóa cache phiên bản cũ để luôn lấy dữ liệu tươi mới từ bản đồ
+        try {
+            Object.keys(localStorage).forEach(function (k) {
+                if (k.startsWith('compass_osm2_')) localStorage.removeItem(k);
+            });
+        } catch (e) {}
+
         function buildOverpassQuery(category, lat, lng, radius) {
             const parts = [];
             (OSM_FILTERS[category] || []).forEach(function (filter) {
@@ -1073,7 +994,7 @@
                     parts.push(type + filter + '["name"](around:' + radius + ',' + lat + ',' + lng + ');');
                 });
             });
-            return '[out:json][timeout:9];(' + parts.join('') + ');out center 80;';
+            return '[out:json][timeout:6];(' + parts.join('') + ');out center 60;';
         }
 
         async function fetchOverpass(query) {
@@ -1081,7 +1002,7 @@
             const attempts = OVERPASS_ENDPOINTS.map(function (endpoint) {
                 const controller = new AbortController();
                 controllers.push(controller);
-                const timeoutId = setTimeout(function () { controller.abort(); }, 8000);
+                const timeoutId = setTimeout(function () { controller.abort(); }, 5500);
                 return fetch(endpoint + '?data=' + encodeURIComponent(query), { signal: controller.signal })
                     .then(function (res) {
                         clearTimeout(timeoutId);
@@ -1105,23 +1026,23 @@
         }
 
         const NOMINATIM_TERMS = {
-            drink: ['cafe', 'bubble tea'],
-            food: ['restaurant', 'fast food'],
-            play: ['playground', 'swimming pool'],
-            scenic: ['park', 'attraction'],
-            cinema: ['cinema'],
-            solo_stay: ['hotel', 'guest house'],
-            gaming: ['internet cafe']
+            drink: ['quán cà phê', 'trà sữa'],
+            food: ['quán ăn', 'nhà hàng'],
+            play: ['khu vui chơi', 'hồ bơi'],
+            scenic: ['công viên', 'điểm tham quan'],
+            cinema: ['rạp chiếu phim'],
+            solo_stay: ['nhà nghỉ', 'khách sạn'],
+            gaming: ['quán net', 'cyber game']
         };
 
         async function fetchNominatim(category, base) {
-            const d = 0.08;
+            const d = 0.065;
             const viewbox = [base.lng - d, base.lat + d, base.lng + d, base.lat - d].join(',');
             const terms = NOMINATIM_TERMS[category] || [];
             const results = await Promise.all(terms.map(function (term) {
                 const controller = new AbortController();
-                const timeoutId = setTimeout(function () { controller.abort(); }, 6500);
-                const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=25&bounded=1&accept-language=vi' +
+                const timeoutId = setTimeout(function () { controller.abort(); }, 4500);
+                const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=20&bounded=1&accept-language=vi' +
                     '&viewbox=' + viewbox + '&q=' + encodeURIComponent(term);
                 return fetch(url, { signal: controller.signal })
                     .then(function (res) { clearTimeout(timeoutId); if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
@@ -1164,7 +1085,7 @@
 
         function readCache(key) {
             try {
-                const raw = localStorage.getItem('compass_osm2_' + key);
+                const raw = localStorage.getItem('compass_osm3_' + key);
                 if (!raw) return null;
                 const entry = JSON.parse(raw);
                 return (Date.now() - entry.t < CACHE_TTL_MS) ? entry : null;
@@ -1172,7 +1093,7 @@
         }
 
         function writeCache(key, entry) {
-            try { localStorage.setItem('compass_osm2_' + key, JSON.stringify(entry)); } catch (e) {}
+            try { localStorage.setItem('compass_osm3_' + key, JSON.stringify(entry)); } catch (e) {}
         }
 
         async function fetchOverpassElements(category, base) {
@@ -1187,36 +1108,63 @@
             return { elements: elements, radius: radius };
         }
 
+        // Chạy song song Overpass + Nominatim, hiển thị ngay kết quả đầu tiên có được để tối ưu tốc độ cảm nhận
         async function loadNearbyPlaces(category, base, onPartial) {
-            const key = category + ':' + base.lat.toFixed(2) + ',' + base.lng.toFixed(2);
-            let entry = memCache[key] || readCache(key);
-
-            if (!entry) {
-                let fastEls = [];
-                const fastP = fetchNominatim(category, base).then(function (els) {
-                    fastEls = slimElements(els);
-                    const items = normalizeOsmPlaces(fastEls, category, base).slice(0, MAX_PLACES);
-                    if (onPartial && items.length) onPartial({ items: items, radiusKm: 9, partial: true });
-                }).catch(function () {});
-
-                const fullP = fetchOverpassElements(category, base).catch(function (err) { return { error: err }; });
-                const fullResult = await fullP;
-                await fastP;
-
-                if (fullResult && fullResult.elements) {
-                    entry = { t: Date.now(), radius: fullResult.radius, elements: fullResult.elements.concat(fastEls) };
-                } else if (fastEls.length) {
-                    entry = { t: Date.now() - (CACHE_TTL_MS - 15 * 60 * 1000), radius: 9000, elements: fastEls };
-                } else {
-                    throw (fullResult && fullResult.error) || new Error('Không có dữ liệu');
-                }
-                writeCache(key, entry);
+            const key = category + ':' + base.lat.toFixed(3) + ',' + base.lng.toFixed(3);
+            const cached = memCache[key] || readCache(key);
+            if (cached) {
+                memCache[key] = cached;
+                return {
+                    items: normalizeOsmPlaces(cached.elements, category, base).slice(0, MAX_PLACES),
+                    radiusKm: cached.radius / 1000,
+                    fromCache: true
+                };
             }
+
+            let latestEls = [];
+            let emitted = false;
+
+            const emitNow = function (radiusKm, stillLoading) {
+                const items = normalizeOsmPlaces(latestEls, category, base).slice(0, MAX_PLACES);
+                if (items.length > 0 && onPartial) {
+                    emitted = true;
+                    onPartial({ items: items, radiusKm: radiusKm, partial: stillLoading });
+                }
+                return items;
+            };
+
+            const fastP = fetchNominatim(category, base).then(function (els) {
+                const clean = slimElements(els);
+                latestEls = latestEls.concat(clean);
+                emitNow(7, true);
+                return clean;
+            }).catch(function () { return []; });
+
+            const fullP = fetchOverpassElements(category, base).then(function (res) {
+                latestEls = res.elements.concat(latestEls);
+                emitNow(res.radius / 1000, false);
+                return res;
+            }).catch(function (err) { return { error: err }; });
+
+            const [fastEls, fullResult] = await Promise.all([fastP, fullP]);
+            const combined = (fullResult && fullResult.elements ? fullResult.elements : []).concat(fastEls || []);
+
+            if (combined.length === 0 && !emitted) {
+                throw (fullResult && fullResult.error) || new Error('Không tìm thấy địa điểm trực tiếp từ bản đồ');
+            }
+
+            const entry = {
+                t: Date.now(),
+                radius: (fullResult && fullResult.radius) || 7000,
+                elements: combined
+            };
             memCache[key] = entry;
+            writeCache(key, entry);
 
             return {
                 items: normalizeOsmPlaces(entry.elements, category, base).slice(0, MAX_PLACES),
-                radiusKm: entry.radius / 1000
+                radiusKm: entry.radius / 1000,
+                fromCache: false
             };
         }
 
@@ -1227,12 +1175,12 @@
 
             (elements || []).forEach(function (el) {
                 const tags = el.tags || {};
-                const name = tags['name:vi'] || tags.name;
+                const name = tags['name:vi'] || tags.name || tags['name:en'];
                 const lat = el.lat !== undefined ? el.lat : (el.center && el.center.lat);
                 const lng = el.lon !== undefined ? el.lon : (el.center && el.center.lon);
                 if (!name || lat === undefined || lng === undefined) return;
 
-                const key = name.toLowerCase() + '|' + lat.toFixed(3) + ',' + lng.toFixed(3);
+                const key = name.trim().toLowerCase() + '|' + lat.toFixed(3) + ',' + lng.toFixed(3);
                 if (seen[key]) return;
                 seen[key] = true;
 
@@ -1240,11 +1188,12 @@
                 const typeLabel = OSM_TYPE_LABELS[typeKey] || (tags.historic ? 'Di tích' : 'Địa điểm');
                 const addrParts = [
                     [tags['addr:housenumber'], tags['addr:street']].filter(Boolean).join(' '),
-                    tags['addr:suburb'] || tags['addr:subdistrict'] || tags['addr:quarter'],
-                    tags['addr:district'] || tags['addr:city']
+                    tags['addr:suburb'] || tags['addr:subdistrict'] || tags['addr:quarter'] || tags['addr:hamlet'],
+                    tags['addr:district'] || tags['addr:city'] || tags['addr:province']
                 ].filter(Boolean);
                 const distanceKm = calculateHaversineKm(base.lat, base.lng, lat, lng);
                 const cuisine = tags.cuisine ? ' • ' + tags.cuisine.replace(/_/g, ' ').replace(/;/g, ', ') : '';
+                const phone = tags.phone || tags['contact:phone'];
                 const thumb = createFallbackThumbDataUrl(name, colors[0], colors[1]);
 
                 out.push({
@@ -1252,13 +1201,13 @@
                     lat: lat,
                     lng: lng,
                     distanceKm: distanceKm,
-                    address: addrParts.length ? addrParts.join(', ') : 'Cách vị trí của bạn khoảng ' + formatDistanceKm(distanceKm),
+                    address: addrParts.length ? addrParts.join(', ') : 'Tọa độ ' + lat.toFixed(4) + ', ' + lng.toFixed(4) + ' (' + formatDistanceKm(distanceKm) + ')',
                     rating: '',
                     hours: tags.opening_hours || 'Xem giờ trên Google Maps',
-                    note: typeLabel + cuisine + (tags.phone ? ' • ĐT: ' + tags.phone : ''),
+                    note: typeLabel + cuisine + (phone ? ' • ĐT: ' + phone : ''),
                     image: pickCategoryImage(category, name) || thumb,
                     fallbackImage: thumb,
-                    mapsUrl: 'https://www.google.com/maps/search/' + encodeURIComponent(name) + '/@' + lat + ',' + lng + ',18z'
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + lat.toFixed(5) + ',' + lng.toFixed(5))
                 });
             });
 
@@ -1337,7 +1286,7 @@
             if (hit && Date.now() - hit.t < 10 * 60 * 1000) return hit.items;
 
             const controller = new AbortController();
-            const timeoutId = setTimeout(function () { controller.abort(); }, 10000);
+            const timeoutId = setTimeout(function () { controller.abort(); }, 7000);
             let res;
             try {
                 res = await fetch('https://places.googleapis.com/v1/places:searchText', {
@@ -1354,7 +1303,7 @@
                         regionCode: 'VN',
                         pageSize: 20,
                         rankPreference: 'DISTANCE',
-                        locationBias: { circle: { center: { latitude: base.lat, longitude: base.lng }, radius: 4000 } }
+                        locationBias: { circle: { center: { latitude: base.lat, longitude: base.lng }, radius: 5000 } }
                     })
                 });
             } finally {
@@ -1388,7 +1337,7 @@
                     note: (p.primaryTypeDisplayName && p.primaryTypeDisplayName.text) || 'Địa điểm',
                     image: photoName ? 'https://places.googleapis.com/v1/' + photoName + '/media?maxWidthPx=480&key=' + encodeURIComponent(googleKey) : (pickCategoryImage(category, name) || thumb),
                     fallbackImage: thumb,
-                    mapsUrl: p.googleMapsUri || ('https://www.google.com/maps/search/' + encodeURIComponent(name) + '/@' + lat + ',' + lng + ',18z')
+                    mapsUrl: p.googleMapsUri || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + lat.toFixed(5) + ',' + lng.toFixed(5)))
                 };
             }).sort(function (a, b) { return a.distanceKm - b.distanceKm; });
 
@@ -1396,7 +1345,7 @@
             return items;
         }
 
-        async function renderNearbyPlaces() {
+        async function renderNearbyPlaces(forceRefresh) {
             const listEl = document.getElementById('nearby-places-list');
             if (!listEl) return;
 
@@ -1404,21 +1353,33 @@
             const category = state.nearbyCategory;
             const base = state.userCoords || DEFAULT_BASE_COORDS;
 
+            if (forceRefresh) {
+                const key = category + ':' + base.lat.toFixed(3) + ',' + base.lng.toFixed(3);
+                delete memCache[key];
+                delete googleCache[key];
+                try { localStorage.removeItem('compass_osm3_' + key); } catch (e) {}
+            }
+
             function show(payload, stillLoading) {
                 if (requestId !== nearbyRequestId) return;
                 if (!payload.items || payload.items.length === 0) {
-                    listEl.innerHTML = '<div class="text-center py-10 px-4 text-sm text-sage-600">Chưa tìm thấy địa điểm loại này quanh khu vực của bạn. Thử chọn danh mục khác nhé.</div>';
+                    listEl.innerHTML =
+                        '<div class="text-center py-10 px-4 space-y-3">' +
+                        '<p class="text-sm text-sage-600">Chưa tìm thấy địa điểm loại này quanh khu vực hiện tại trên bản đồ.</p>' +
+                        '<button type="button" onclick="window.renderNearbyPlaces(true)" class="px-4 py-2 rounded-xl bg-sage-600 text-white text-xs font-semibold">Tải lại bản đồ</button></div>';
                     return;
                 }
                 const where = (state.userCoords && state.userCoords.isRealGPS)
                     ? ' quanh vị trí của bạn'
-                    : ' (bấm "Lấy vị trí của tôi" để chính xác hơn)';
-                const status = stillLoading ? ' Đang tìm thêm...' : '';
-                const intro = '<p class="text-xs text-sage-500 px-1">Có ' + payload.items.length + ' địa điểm, xếp từ gần đến xa' + where + '.' + status + '</p>';
+                    : ' quanh Vĩnh Tân (bấm "Lấy vị trí của tôi" để chính xác hơn)';
+                const status = stillLoading ? ' • Đang cập nhật thêm từ bản đồ...' : ' • Dữ liệu bản đồ trực tiếp';
+                const intro = '<div class="flex items-center justify-between gap-2 px-1">' +
+                    '<p class="text-xs text-sage-500">' + payload.items.length + ' địa điểm gần nhất' + where + status + '.</p>' +
+                    '<button type="button" onclick="window.renderNearbyPlaces(true)" class="text-xs font-semibold text-sage-700 hover:underline shrink-0">Làm mới</button></div>';
                 drawPlaceCards(listEl, payload.items, intro);
             }
 
-            listEl.innerHTML = '<div class="text-center py-12"><div class="w-10 h-10 mx-auto mb-3 rounded-full border-4 border-sage-200 border-t-sage-600 animate-spin"></div><p class="text-sm text-sage-600">Đang tìm các địa điểm thật quanh bạn...</p></div>';
+            listEl.innerHTML = '<div class="text-center py-12"><div class="w-10 h-10 mx-auto mb-3 rounded-full border-4 border-sage-200 border-t-sage-600 animate-spin"></div><p class="text-sm text-sage-600">Đang lấy dữ liệu trực tiếp từ bản đồ...</p></div>';
 
             if (googleKey) {
                 try {
@@ -1436,19 +1397,10 @@
                 show(payload, false);
             } catch (err) {
                 if (requestId !== nearbyRequestId) return;
-                const fallbackItems = (NEARBY_PLACES_DB[category] || []).map(function (place) {
-                    return Object.assign({}, place, { distanceKm: calculateHaversineKm(base.lat, base.lng, place.lat, place.lng) });
-                }).sort(function (a, b) { return a.distanceKm - b.distanceKm; });
-
-                const intro = '<div class="px-4 py-3 rounded-2xl bg-amberSoft-50 border border-amberSoft-200 text-xs text-amberSoft-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
-                    '<span>Chưa tải được dữ liệu bản đồ mới. Đang hiển thị danh sách dự phòng quanh khu vực.</span>' +
-                    '<button type="button" onclick="window.renderNearbyPlaces()" class="font-semibold underline text-left sm:text-right shrink-0">Thử lại</button></div>';
-
-                if (fallbackItems.length === 0) {
-                    listEl.innerHTML = intro;
-                } else {
-                    drawPlaceCards(listEl, fallbackItems, intro);
-                }
+                listEl.innerHTML =
+                    '<div class="px-4 py-5 rounded-2xl bg-amberSoft-50 border border-amberSoft-200 text-xs text-amberSoft-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+                    '<span>Máy chủ bản đồ đang phản hồi chậm. Vui lòng thử lại để tải dữ liệu trực tiếp.</span>' +
+                    '<button type="button" onclick="window.renderNearbyPlaces(true)" class="px-4 py-2 rounded-xl bg-amberSoft-500 text-white font-semibold shrink-0">Thử lại ngay</button></div>';
             }
         }
 
