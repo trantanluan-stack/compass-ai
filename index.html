@@ -482,18 +482,30 @@
                 </div>
 
                 <!-- 3 Sub-tabs: Quán ăn, Khu vui chơi, Cảnh đẹp -->
-                <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
-                    <button type="button" id="subtab-food" onclick="window.switchNearbyCategory('food')" class="nearby-subtab py-2.5 px-3 rounded-xl bg-white text-sage-900 font-semibold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="utensils" class="w-4 h-4 text-amberSoft-600"></i>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
+                    <button type="button" id="subtab-food" onclick="window.switchExploreCategory('food')" class="nearby-subtab py-2.5 px-2.5 rounded-xl bg-white text-sage-900 font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all">
+                        <i data-lucide="utensils" class="w-3.5 h-3.5 text-amberSoft-600 shrink-0"></i>
                         <span>Quán ăn</span>
                     </button>
-                    <button type="button" id="subtab-play" onclick="window.switchNearbyCategory('play')" class="nearby-subtab py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="gamepad-2" class="w-4 h-4 text-sage-600"></i>
+                    <button type="button" id="subtab-play" onclick="window.switchExploreCategory('play')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-sage-600 shrink-0"></i>
                         <span>Khu vui chơi</span>
                     </button>
-                    <button type="button" id="subtab-scenic" onclick="window.switchNearbyCategory('scenic')" class="nearby-subtab py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="trees" class="w-4 h-4 text-emerald-600"></i>
+                    <button type="button" id="subtab-scenic" onclick="window.switchExploreCategory('scenic')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="trees" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
                         <span>Cảnh đẹp</span>
+                    </button>
+                    <button type="button" id="subtab-cinema" onclick="window.switchExploreCategory('cinema')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="clapperboard" class="w-3.5 h-3.5 text-rose-500 shrink-0"></i>
+                        <span>Rạp phim</span>
+                    </button>
+                    <button type="button" id="subtab-solo_stay" onclick="window.switchExploreCategory('solo_stay')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="bed-single" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>
+                        <span>Nhà nghỉ 1 mình</span>
+                    </button>
+                    <button type="button" id="subtab-gaming" onclick="window.switchExploreCategory('gaming')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="monitor" class="w-3.5 h-3.5 text-purple-600 shrink-0"></i>
+                        <span>Quán game</span>
                     </button>
                 </div>
 
@@ -584,7 +596,10 @@
             </div>
 
             <!-- Start / Pause / Reset Controls -->
-            <div class="flex items-center justify-center gap-2.5 mb-5">
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+                <button type="button" onclick="window.adjustTimerMinutes(-5)" class="px-3 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 font-semibold text-xs border border-sage-200/80 transition-all" title="Giảm 5 phút">
+                    -5p
+                </button>
                 <button type="button" id="timer-toggle-btn" onclick="window.toggleTimer()" class="px-5 py-2.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all">
                     <i data-lucide="pause" class="w-4 h-4"></i>
                     <span>Tạm dừng</span>
@@ -592,6 +607,9 @@
                 <button type="button" onclick="window.resetTimer()" class="px-4 py-2.5 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Đặt lại 15:00">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                     <span>Đặt lại</span>
+                </button>
+                <button type="button" onclick="window.adjustTimerMinutes(5)" class="px-3 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 font-semibold text-xs border border-sage-200/80 transition-all" title="Thêm 5 phút">
+                    +5p
                 </button>
             </div>
 
@@ -603,7 +621,7 @@
                 <div id="modal-star-picker" class="flex items-center justify-center gap-1 mb-3"></div>
                 <input id="modal-reflection-note" type="text" maxlength="140" placeholder="Ghi chú cảm nhận sau thử nghiệm (VD: Thấy nhẹ đầu hơn...)" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-200 text-xs sm:text-sm text-sage-900 placeholder:text-sage-400 focus:outline-none focus:border-sage-500 mb-4">
 
-                <button type="button" onclick="window.saveJournalEntry()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
+                <button type="button" onclick="window.saveReflectionLog()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
                     <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                     <span>Lưu vào Nhật ký la bàn</span>
                 </button>
@@ -686,100 +704,135 @@
         ];
 
         // --- 2. NEARBY PLACES DATA (DEFAULT: VĨNH TÂN, TP. HỒ CHÍ MINH) ---
-        const DEFAULT_BASE_COORDS = { lat: 11.0845, lng: 106.6835 };
+        const DEFAULT_BASE_COORDS = { lat: 11.0667, lng: 106.7167 };
+
+        function createFallbackThumbDataUrl(label, bgHex, accentHex) {
+            const safeLabel = String(label || 'Compass AI').slice(0, 26).replace(/[<>&"]/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${bgHex}"/>
+                        <stop offset="100%" stop-color="${accentHex}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="320" height="200" rx="18" fill="url(#g)"/>
+                <circle cx="270" cy="42" r="36" fill="rgba(255,255,255,0.16)"/>
+                <circle cx="52" cy="168" r="46" fill="rgba(255,255,255,0.12)"/>
+                <text x="20" y="174" font-family="sans-serif" font-size="14" font-weight="700" fill="#ffffff">${safeLabel}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
 
         const NEARBY_PLACES_DB = {
             food: [
                 {
                     name: 'BBQ Việt Trung 家常菜',
-                    lat: 11.0850,
-                    lng: 106.6840,
+                    lat: 11.0682,
+                    lng: 106.7185,
                     address: 'Dân Chủ, Vĩnh Tân, TP. Hồ Chí Minh',
                     rating: '4.8/5',
                     hours: '10:00 – 22:00',
                     note: 'Món nướng & cơm gia đình Việt - Trung ấm cúng, hợp đổi bữa nhẹ.',
+                    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('BBQ Việt Trung', '#d97706', '#92400e'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=BBQ+Vi%E1%BB%87t+Trung+%E5%AE%B6%E5%B8%B8%E8%8F%9C+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
                 },
                 {
                     name: 'chay Đắc',
-                    lat: 11.0835,
-                    lng: 106.6825,
+                    lat: 11.0655,
+                    lng: 106.7152,
                     address: 'Đường NB7A, Vĩnh Tân, TP. Hồ Chí Minh',
                     rating: '4.7/5',
                     hours: '06:30 – 20:00',
                     note: 'Món chay thanh đạm, nhẹ bụng, phù hợp khi muốn tâm trí lắng lại.',
+                    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('chay Đắc', '#426351', '#26362e'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=chay+%C4%90%E1%BA%AFc+%C4%90%C6%B0%E1%BB%9Dng+NB7A+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
                 },
                 {
                     name: 'BÒ NÉ 3 NGON',
-                    lat: 11.0855,
-                    lng: 106.6820,
+                    lat: 11.0679,
+                    lng: 106.7144,
                     address: 'Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh',
                     rating: '4.1/5',
                     hours: '06:30 – 12:30, 15:30 – 22:30',
                     note: 'Bò né nóng hổi, nhanh gọn cho buổi sáng hoặc chiều đổi vị.',
+                    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Bò Né 3 Ngon', '#b45309', '#78350f'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%92+N%C3%89+3+NGON+%C4%90%C6%B0%E1%BB%9Dng+DB4+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
                 },
                 {
                     name: 'Cơm Niêu Đại Hải Phát',
-                    lat: 11.0860,
-                    lng: 106.6828,
+                    lat: 11.0691,
+                    lng: 106.7158,
                     address: '114 Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh',
                     rating: '4.1/5',
                     hours: 'Mở cửa 24/24',
                     note: 'Cơm niêu truyền thống, tiện ghé bất cứ lúc nào khi cần nạp năng lượng.',
+                    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Cơm Niêu 24/7', '#567d67', '#2d4137'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Ni%C3%AAu+%C4%90%E1%BA%A1i+H%E1%BA%A3i+Ph%C3%A1t+114+%C4%90%C6%B0%E1%BB%9Dng+DB4+V%C4%A9nh+T%C3%A2n'
                 },
                 {
                     name: 'Ẩm Thực Út Đãi',
-                    lat: 11.1150,
-                    lng: 106.6580,
+                    lat: 11.1040,
+                    lng: 106.6880,
                     address: 'Khu vực Bình Cơ, TP. Hồ Chí Minh',
                     rating: '4.5/5',
                     hours: '09:00 – 22:00',
                     note: 'Quán ăn địa phương thoáng đãng, hợp đi cùng nhóm bạn hoặc gia đình.',
+                    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Ẩm Thực Út Đãi', '#d97706', '#78350f'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%E1%BA%A8m+Th%E1%BB%B1c+%C3%9At+%C4%90%C3%A3i+B%C3%ACnh+C%C6%A1+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
                 }
             ],
             play: [
                 {
                     name: 'Khu Vui Chơi Trẻ Em Minh Tuấn',
-                    lat: 11.0870,
-                    lng: 106.6855,
+                    lat: 11.0695,
+                    lng: 106.7190,
                     address: 'VSIP2 A - Đường số 19, Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh',
                     rating: '4.3/5',
                     hours: '08:00 – 21:00',
                     note: 'Điểm vui chơi gần ngay khu vực VSIP2 A, thuận tiện ghé nhanh.',
+                    image: 'https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Khu Vui Chơi Minh Tuấn', '#567d67', '#365042'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+Vui+Ch%C6%A1i+Tr%E1%BA%BB+Em+Minh+Tu%E1%BA%A5n+VSIP2+A+V%C4%A9nh+T%C3%A2n'
                 },
                 {
                     name: 'Khu vui chơi trẻ em Gấu Coffee Kids',
-                    lat: 11.0905,
-                    lng: 106.6800,
+                    lat: 11.0720,
+                    lng: 106.7130,
                     address: 'DT742 Tổ 2 KP4, Vĩnh Tân, TP. Hồ Chí Minh',
                     rating: '4.9/5',
                     hours: '07:30 – 21:30',
                     note: 'Kết hợp không gian cà phê thư giãn và khu vui chơi thân thiện.',
+                    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Gấu Coffee Kids', '#d97706', '#92400e'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+vui+ch%C6%A1i+tr%E1%BA%BB+em+G%E1%BA%A5u+Coffee+Kids+DT742+V%C4%A9nh+T%C3%A2n'
                 },
                 {
                     name: 'Khu vui chơi Vinpearl Kids',
-                    lat: 11.0890,
-                    lng: 106.6870,
+                    lat: 11.0710,
+                    lng: 106.7205,
                     address: 'VSIP2 A - Đường số 19, Vĩnh Tân, TP. Hồ Chí Minh',
                     rating: '4.4/5',
                     hours: '16:00 – 22:00',
                     note: 'Sôi động vào khung giờ chiều tối, thích hợp đổi không khí cuối ngày.',
+                    image: 'https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Vinpearl Kids', '#426351', '#1e293b'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+vui+ch%C6%A1i+Vinpearl+Kids+VSIP2+A+V%C4%A9nh+T%C3%A2n'
                 },
                 {
                     name: 'Khu Ẩm Thực Vui Vui Chơi Chơi Hồ Bơi Giải Trí',
                     lat: 11.0450,
-                    lng: 106.6520,
+                    lng: 106.6620,
                     address: 'Khu vực Hòa Lợi, TP. Hồ Chí Minh',
                     rating: '4.4/5',
                     hours: '06:00 – 22:00',
                     note: 'Tổ hợp ăn uống, hồ bơi và giải trí để xả hơi cuối tuần.',
+                    image: 'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Hồ Bơi Giải Trí', '#0f766e', '#115e59'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+%E1%BA%A8m+Th%E1%BB%B1c+Vui+Vui+Ch%C6%A1i+Ch%C6%A1i+H%E1%BB%93+B%C6%A1i+Gi%E1%BA%A3i+Tr%C3%AD+H%C3%B2a+L%E1%BB%A3i'
                 }
             ],
@@ -792,6 +845,8 @@
                     rating: '4.4/5',
                     hours: '08:00 – 17:00',
                     note: 'Quần thể tham quan, kiến trúc và giải trí quy mô lớn để đi dạo cả buổi.',
+                    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Khu du lịch Đại Nam', '#2d6a4f', '#1b4332'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+du+l%E1%BB%8Bch+%C4%90%E1%BA%A1i+Nam+1765A+QL13+Ph%C3%BA+An'
                 },
                 {
@@ -802,6 +857,8 @@
                     rating: '4.2/5',
                     hours: '08:00 – 18:00',
                     note: 'Không gian xanh mát với nhiều hàng tre trúc, rất hợp để tản bộ và tĩnh tâm.',
+                    image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Làng tre Phú An', '#365042', '#1e2f26'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%C3%A0ng+tre+Ph%C3%BA+An+124+%C4%90T744+Ph%C3%BA+An'
                 },
                 {
@@ -812,6 +869,8 @@
                     rating: '4.6/5',
                     hours: 'Mở cửa tự do',
                     note: 'Khung cảnh sông nước và dấu ấn lịch sử, phù hợp chuyến đi ngắn đổi gió.',
+                    image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Cầu Sông Bé', '#2b5876', '#4e4376'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Di+t%C3%ADch+l%E1%BB%8Bch+s%E1%BB%AD+C%E1%BA%A7u+S%C3%B4ng+B%C3%A9+Ph%C6%B0%E1%BB%9Bc+H%C3%B2a'
                 },
                 {
@@ -822,6 +881,8 @@
                     rating: '4.1/5',
                     hours: 'Mở cửa tự do',
                     note: 'Không gian ven sông thoáng đãng, lý tưởng cho chuyến đi đổi gió xa hơn.',
+                    image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Bán đảo Long Sơn', '#1d4ed8', '#1e3a8a'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=b%C3%A1n+%C4%91%E1%BA%A3o+Long+S%C6%A1n+Tr%E1%BA%A5n+Bi%C3%AAn+%C4%90%E1%BB%93ng+Nai'
                 },
                 {
@@ -832,7 +893,135 @@
                     rating: '4.2/5',
                     hours: '07:00 – 17:00',
                     note: 'Cảnh hồ, núi đá và cây xanh nên thơ, thường được ví như vịnh Hạ Long thu nhỏ.',
+                    image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Khu du lịch Bửu Long', '#15803d', '#14532d'),
                     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+du+l%E1%BB%8Bch+B%E1%BB%ADu+Long+Tr%E1%BA%A5n+Bi%C3%AAn+%C4%90%E1%BB%93ng+Nai'
+                }
+            ],
+            cinema: [
+                {
+                    name: 'CGV SORA Gardens SC',
+                    lat: 11.0528,
+                    lng: 106.6665,
+                    address: 'Lô C19, Đường Hùng Vương, Hòa Phú, TP. Hồ Chí Minh',
+                    rating: '4.6/5',
+                    hours: '09:00 – 23:30',
+                    note: 'Rạp chiếu phim hiện đại gần khu vực trung tâm mới, dễ chìm vào thế giới điện ảnh để quên âu lo.',
+                    image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('CGV SORA Gardens', '#be123c', '#881337'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=CGV+SORA+Gardens+SC+H%C3%B2a+Ph%C3%BA+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
+                },
+                {
+                    name: 'CGV Bình Dương Square',
+                    lat: 10.9854,
+                    lng: 106.6632,
+                    address: '19 Đường 30/4, Phú Thọ, TP. Hồ Chí Minh',
+                    rating: '4.4/5',
+                    hours: '09:00 – 23:00',
+                    note: 'Không gian xem phim quen thuộc, có thể đi một mình chọn suất chiếu tối yên tĩnh.',
+                    image: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('CGV Bình Dương Square', '#9f1239', '#4c0519'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=CGV+B%C3%ACnh+D%C6%B0%C6%A1ng+Square+Ph%C3%BA+Th%E1%BB%8D+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
+                },
+                {
+                    name: 'Lotte Cinema Bình Dương',
+                    lat: 10.9462,
+                    lng: 106.7125,
+                    address: 'Tầng 3 Lotte Mart, 1B Đại lộ Bình Dương, Lái Thiêu, TP. Hồ Chí Minh',
+                    rating: '4.5/5',
+                    hours: '08:30 – 23:00',
+                    note: 'Tiện kết hợp ăn uống, dạo trung tâm thương mại và xem phim giải trí.',
+                    image: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Lotte Cinema', '#b91c1c', '#7f1d1d'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lotte+Cinema+B%C3%ACnh+D%C6%B0%C6%A1ng+L%C3%A1i+Thi%C3%AAu+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
+                },
+                {
+                    name: 'Galaxy Cinema Aeon Mall Bình Dương',
+                    lat: 10.9355,
+                    lng: 106.7145,
+                    address: 'Tầng 2 Aeon Mall Bình Dương Canary, Lái Thiêu, TP. Hồ Chí Minh',
+                    rating: '4.6/5',
+                    hours: '09:00 – 23:30',
+                    note: 'Phòng chiếu rộng rãi, âm thanh rõ, hợp đổi gió sau những ngày làm việc căng thẳng.',
+                    image: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Galaxy Cinema', '#991b1b', '#450a0a'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Galaxy+Cinema+Aeon+Mall+B%C3%ACnh+D%C6%B0%C6%A1ng+L%C3%A1i+Thi%C3%AAu'
+                }
+            ],
+            solo_stay: [
+                {
+                    name: 'Phòng Nghỉ Riêng Tư Vĩnh Tân — Góc Tĩnh Lặng',
+                    lat: 11.0675,
+                    lng: 106.7172,
+                    address: 'Khu vực Vĩnh Tân, TP. Hồ Chí Minh',
+                    rating: '4.7/5',
+                    hours: 'Nhận phòng linh hoạt / Theo giờ & qua đêm',
+                    note: 'Không gian riêng tư 1 mình để chợp mắt, đọc sách hoặc sắp xếp lại suy nghĩ trong yên tĩnh.',
+                    image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Nhà nghỉ 1 mình Vĩnh Tân', '#4338ca', '#1e1b4b'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=nh%C3%A0+ngh%E1%BB%89+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
+                },
+                {
+                    name: 'Chỗ Nghỉ Yên Tĩnh VSIP II — Nghỉ Ngơi Một Mình',
+                    lat: 11.0735,
+                    lng: 106.7220,
+                    address: 'Gần VSIP II, Vĩnh Tân, TP. Hồ Chí Minh',
+                    rating: '4.5/5',
+                    hours: 'Mở cửa 24/24',
+                    note: 'Phù hợp khi cần một căn phòng kín đáo để nạp lại pin sau chặng đường dài.',
+                    image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Nghỉ Ngơi VSIP II', '#3730a3', '#1e293b'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=nh%C3%A0+ngh%E1%BB%89+VSIP+2+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
+                },
+                {
+                    name: 'Homestay & Phòng Đơn Thành Phố Mới',
+                    lat: 11.0540,
+                    lng: 106.6710,
+                    address: 'Khu vực Hòa Phú, TP. Hồ Chí Minh',
+                    rating: '4.6/5',
+                    hours: 'Nhận phòng linh hoạt',
+                    note: 'Không gian gọn gàng, sạch sẽ, lý tưởng để ở 1 mình đổi gió 1 đêm.',
+                    image: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Phòng Đơn Hòa Phú', '#4f46e5', '#312e81'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=homestay+ph%C3%B2ng+%C4%91%C6%A1n+H%C3%A0+Ph%C3%BA+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
+                }
+            ],
+            gaming: [
+                {
+                    name: 'Cyber Gaming Vĩnh Tân — Góc Giải Trí PC',
+                    lat: 11.0688,
+                    lng: 106.7150,
+                    address: 'Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh',
+                    rating: '4.6/5',
+                    hours: '08:00 – 23:30',
+                    note: 'Dàn máy cấu hình cao, tai nghe cách âm giúp xả stress nhanh qua vài ván game nhẹ.',
+                    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Cyber Gaming Vĩnh Tân', '#6d28d9', '#3b0764'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+game+cyber+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
+                },
+                {
+                    name: 'Gaming Lounge Hòa Phú — Khu Máy Cá Nhân',
+                    lat: 11.0552,
+                    lng: 106.6695,
+                    address: 'Khu vực Hòa Phú, TP. Hồ Chí Minh',
+                    rating: '4.5/5',
+                    hours: 'Mở cửa 24/24',
+                    note: 'Không gian mát mẻ, có khu ghế ngồi thoải mái để thư giãn đầu óc.',
+                    image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Gaming Lounge Hòa Phú', '#7e22ce', '#2e1065'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+game+H%C3%B2a+Ph%C3%BA+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
+                },
+                {
+                    name: 'Cyber Core Thủ Dầu Một — Giải Trí Đổi Gió',
+                    lat: 10.9890,
+                    lng: 106.6660,
+                    address: 'Khu vực Phú Thọ, TP. Hồ Chí Minh',
+                    rating: '4.7/5',
+                    hours: 'Mở cửa 24/24',
+                    note: 'Rộng rãi, nhiều khu vực chơi đơn hoặc chơi cùng bạn bè để giải tỏa áp lực.',
+                    image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Cyber Core Phú Thọ', '#581c87', '#1e1b4b'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=cyber+game+Ph%C3%BA+Th%E1%BB%8D+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
                 }
             ]
         };
@@ -971,19 +1160,17 @@
             );
         }
 
-        function switchNearbyCategory(category) {
+        function switchExploreCategory(category) {
             state.nearbyCategory = category;
-            const tabs = {
-                food: document.getElementById('subtab-food'),
-                play: document.getElementById('subtab-play'),
-                scenic: document.getElementById('subtab-scenic')
-            };
+            const categories = ['food', 'play', 'scenic', 'cinema', 'solo_stay', 'gaming'];
 
-            Object.keys(tabs).forEach(function (key) {
+            categories.forEach(function (key) {
+                const tabEl = document.getElementById('subtab-' + key);
+                if (!tabEl) return;
                 if (key === category) {
-                    tabs[key].className = 'nearby-subtab py-2.5 px-3 rounded-xl bg-white text-sage-900 font-semibold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-1.5 transition-all';
+                    tabEl.className = 'nearby-subtab py-2.5 px-2.5 rounded-xl bg-white text-sage-900 font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all';
                 } else {
-                    tabs[key].className = 'nearby-subtab py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all';
+                    tabEl.className = 'nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all';
                 }
             });
 
@@ -1008,6 +1195,8 @@
                         rating: place.rating,
                         hours: place.hours,
                         note: place.note,
+                        image: place.image,
+                        fallbackImage: place.fallbackImage,
                         mapsUrl: place.mapsUrl,
                         distanceKm: calculateHaversineKm(base.lat, base.lng, place.lat, place.lng)
                     };
@@ -1017,30 +1206,38 @@
                 });
 
             listEl.innerHTML = sortedItems.map(function (place, idx) {
+                const safeImg = escapeHtml(place.image || place.fallbackImage || '');
+                const safeFallback = escapeHtml(place.fallbackImage || '');
                 return `
-                    <div class="bg-white/90 rounded-2xl p-4 sm:p-5 border border-sage-200/80 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="space-y-1.5">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sage-100 text-sage-700">
-                                    ${idx === 0 ? 'Gần nhất • ' : ''}${formatDistanceKm(place.distanceKm)}
-                                </span>
-                                <span class="text-xs font-semibold text-amberSoft-600 flex items-center gap-1">
-                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
-                                    <span>${escapeHtml(place.rating)}</span>
-                                </span>
-                                <span class="text-xs text-sage-500">• ${escapeHtml(place.hours)}</span>
+                    <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-sage-200/80 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 flex-grow">
+                            <div class="w-full sm:w-32 h-36 sm:h-24 rounded-2xl overflow-hidden bg-sage-100 shrink-0 border border-sage-200/60">
+                                <img src="${safeImg}" alt="${escapeHtml(place.name)}" loading="lazy" onerror="this.onerror=null;this.src='${safeFallback}';" class="w-full h-full object-cover">
                             </div>
 
-                            <h4 class="font-display font-bold text-base sm:text-lg text-sage-900">
-                                ${escapeHtml(place.name)}
-                            </h4>
-                            <p class="text-xs text-sage-600 flex items-start gap-1.5">
-                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sage-400 shrink-0 mt-0.5"></i>
-                                <span>${escapeHtml(place.address)}</span>
-                            </p>
-                            <p class="text-xs text-sage-700 bg-sage-50/80 px-3 py-2 rounded-xl leading-relaxed">
-                                ${escapeHtml(place.note)}
-                            </p>
+                            <div class="space-y-1.5 flex-grow">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sage-100 text-sage-700">
+                                        ${idx === 0 ? 'Gần nhất • ' : ''}${formatDistanceKm(place.distanceKm)}
+                                    </span>
+                                    <span class="text-xs font-semibold text-amberSoft-600 flex items-center gap-1">
+                                        <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                                        <span>${escapeHtml(place.rating)}</span>
+                                    </span>
+                                    <span class="text-xs text-sage-500">• ${escapeHtml(place.hours)}</span>
+                                </div>
+
+                                <h4 class="font-display font-bold text-base sm:text-lg text-sage-900">
+                                    ${escapeHtml(place.name)}
+                                </h4>
+                                <p class="text-xs text-sage-600 flex items-start gap-1.5">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sage-400 shrink-0 mt-0.5"></i>
+                                    <span>${escapeHtml(place.address)}</span>
+                                </p>
+                                <p class="text-xs text-sage-700 bg-sage-50/80 px-3 py-2 rounded-xl leading-relaxed">
+                                    ${escapeHtml(place.note)}
+                                </p>
+                            </div>
                         </div>
 
                         <div class="shrink-0 flex sm:flex-col items-stretch sm:items-end justify-end gap-2">
@@ -1082,27 +1279,27 @@
             }
         }
 
-        function openSettingsModal() {
+        function openApiModal() {
             updateApiStatusUI();
             const modal = document.getElementById('api-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
-        function closeSettingsModal() {
+        function closeApiModal() {
             const modal = document.getElementById('api-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
-        function saveSettings() {
+        function saveApiKey() {
             const val = document.getElementById('api-key-input').value.trim();
             state.apiKey = val;
             try {
                 localStorage.setItem('compass_gemini_api_key', val);
             } catch (e) {}
             updateApiStatusUI();
-            closeSettingsModal();
+            closeApiModal();
             showToast(val ? 'Đã lưu cài đặt Gemini API Key!' : 'Đã chuyển sang Chế độ Demo.');
         }
 
@@ -1112,12 +1309,12 @@
                 localStorage.removeItem('compass_gemini_api_key');
             } catch (e) {}
             updateApiStatusUI();
-            closeSettingsModal();
+            closeApiModal();
             showToast('Đã xóa API Key. Đang dùng Chế độ Demo.');
         }
 
         // --- 8. STEP 1 LOGIC ---
-        function selectEnergy(level, btnEl) {
+        function setEnergy(level, btnEl) {
             state.energy = level;
             document.querySelectorAll('.energy-card').forEach(function (card) {
                 card.classList.remove('border-sage-600', 'bg-sage-50/90', 'ring-2', 'ring-sage-500/20');
@@ -1130,7 +1327,7 @@
             checkStep1Ready();
         }
 
-        function selectTime(timeStr, btnEl) {
+        function setTime(timeStr, btnEl) {
             state.time = timeStr;
             document.querySelectorAll('.time-pill').forEach(function (pill) {
                 pill.classList.remove('bg-sage-600', 'text-white', 'border-sage-600', 'shadow-sm');
@@ -1175,20 +1372,30 @@
             }
         }
 
-        function goToStep2() {
-            state.heavyMind = document.getElementById('heavy-mind-input').value.trim();
-            shuffleNewQuestionDeck(false);
+        function goToStep(stepNumber) {
+            if (stepNumber === 2) {
+                state.heavyMind = document.getElementById('heavy-mind-input').value.trim();
+                shuffleNewQuestionDeck(false);
 
-            document.getElementById('step-1').classList.add('hidden');
-            document.getElementById('step-2').classList.remove('hidden');
-            document.getElementById('step-2').classList.add('animate-fade-in-up');
-            updateStepper(2);
+                document.getElementById('step-1').classList.add('hidden');
+                document.getElementById('step-3').classList.add('hidden');
+                document.getElementById('step-loading').classList.add('hidden');
+                document.getElementById('step-2').classList.remove('hidden');
+                document.getElementById('step-2').classList.add('animate-fade-in-up');
+                updateStepper(2);
+            } else if (stepNumber === 1) {
+                document.getElementById('step-2').classList.add('hidden');
+                document.getElementById('step-3').classList.add('hidden');
+                document.getElementById('step-loading').classList.add('hidden');
+                document.getElementById('step-1').classList.remove('hidden');
+                updateStepper(1);
+            } else if (stepNumber === 3) {
+                generateDirections();
+            }
         }
 
         function backToStep1() {
-            document.getElementById('step-2').classList.add('hidden');
-            document.getElementById('step-1').classList.remove('hidden');
-            updateStepper(1);
+            goToStep(1);
         }
 
         // --- 9. STEP 2: 24-CARD POOL -> 6 RANDOM CARDS & SWIPE ---
@@ -1238,7 +1445,7 @@
             lucide.createIcons();
         }
 
-        function swipeCard(choice) {
+        function handleSwipeAction(choice) {
             if (isAnimatingCard || !state.activeDeck[state.currentCardIndex]) return;
             isAnimatingCard = true;
 
@@ -1309,9 +1516,9 @@
                 card.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
 
                 if (currentX < -90) {
-                    swipeCard('avoid');
+                    handleSwipeAction('avoid');
                 } else if (currentX > 90) {
-                    swipeCard('interest');
+                    handleSwipeAction('interest');
                 } else {
                     card.style.transform = '';
                     document.getElementById('stamp-avoid').style.opacity = '0';
@@ -1334,9 +1541,9 @@
                 if (!step2Visible || isAnimatingCard) return;
 
                 if (e.key === 'ArrowLeft') {
-                    swipeCard('avoid');
+                    handleSwipeAction('avoid');
                 } else if (e.key === 'ArrowRight') {
-                    swipeCard('interest');
+                    handleSwipeAction('interest');
                 }
             });
         }
@@ -1699,8 +1906,8 @@
                     updateTimerDisplay();
                     if (timerSecondsLeft <= 0) {
                         clearInterval(timerInterval);
-                        document.getElementById('timer-status-text').textContent = 'Đã hết 15 phút! Hãy chấm sao và ghi chú cảm nhận của bạn nhé.';
-                        showToast('Hoàn thành 15 phút thử nghiệm!');
+                        document.getElementById('timer-status-text').textContent = 'Đã hết giờ! Hãy chấm sao và ghi chú cảm nhận của bạn nhé.';
+                        showToast('Hoàn thành phiên thử nghiệm!');
                     }
                 }
             }, 1000);
@@ -1724,6 +1931,13 @@
             updateTimerDisplay();
             updatePauseButtonUI();
             startTimerInterval();
+        }
+
+        function adjustTimerMinutes(deltaMinutes) {
+            const nextSeconds = Math.max(60, Math.min(60 * 60, timerSecondsLeft + deltaMinutes * 60));
+            timerSecondsLeft = nextSeconds;
+            updateTimerDisplay();
+            showToast((deltaMinutes > 0 ? '+' : '') + deltaMinutes + ' phút cho đồng hồ tập trung');
         }
 
         function updatePauseButtonUI() {
@@ -1764,7 +1978,7 @@
             modal.classList.remove('flex');
         }
 
-        function saveJournalEntry() {
+        function saveReflectionLog() {
             clearInterval(timerInterval);
             const note = document.getElementById('modal-reflection-note').value.trim();
             if (activeTimerDirection) {
@@ -1928,8 +2142,8 @@
             }
         }
 
-        // --- 14. RESET COMPASS / DEMO DATA ---
-        function resetDemoData() {
+        // --- 14. RESET COMPASS / ALL DATA ---
+        function resetAllData() {
             clearInterval(timerInterval);
             switchTopMode('compass');
             state.energy = null;
@@ -1951,39 +2165,51 @@
             });
             document.getElementById('btn-to-step-2').disabled = true;
 
-            document.getElementById('step-2').classList.add('hidden');
-            document.getElementById('step-loading').classList.add('hidden');
-            document.getElementById('step-3').classList.add('hidden');
-            document.getElementById('step-1').classList.remove('hidden');
-            updateStepper(1);
+            goToStep(1);
+        }
+
+        function resetDemoData() {
+            resetAllData();
         }
 
         // --- 15. EXPLICIT WINDOW BINDINGS FOR ALL INLINE HANDLERS ---
         window.switchTopMode = switchTopMode;
-        window.selectEnergy = selectEnergy;
-        window.selectTime = selectTime;
-        window.goToStep2 = goToStep2;
-        window.backToStep1 = backToStep1;
-        window.swipeCard = swipeCard;
+        window.setEnergy = setEnergy;
+        window.setTime = setTime;
+        window.handleSwipeAction = handleSwipeAction;
         window.shuffleNewQuestionDeck = shuffleNewQuestionDeck;
+        window.goToStep = goToStep;
         window.generateDirections = generateDirections;
         window.openTimerModal = openTimerModal;
         window.closeTimerModal = closeTimerModal;
         window.toggleTimer = toggleTimer;
         window.resetTimer = resetTimer;
-        window.setModalRating = setModalRating;
-        window.saveJournalEntry = saveJournalEntry;
+        window.adjustTimerMinutes = adjustTimerMinutes;
+        window.saveReflectionLog = saveReflectionLog;
+        window.switchExploreCategory = switchExploreCategory;
+        window.requestUserLocation = requestUserLocation;
+        window.openApiModal = openApiModal;
+        window.closeApiModal = closeApiModal;
+        window.saveApiKey = saveApiKey;
+        window.clearApiKey = clearApiKey;
+        window.resetAllData = resetAllData;
+
+        // Backward-compatible aliases
+        window.selectEnergy = setEnergy;
+        window.selectTime = setTime;
+        window.swipeCard = handleSwipeAction;
+        window.backToStep1 = backToStep1;
+        window.saveJournalEntry = saveReflectionLog;
+        window.switchNearbyCategory = switchExploreCategory;
+        window.openSettingsModal = openApiModal;
+        window.closeSettingsModal = closeApiModal;
+        window.saveSettings = saveApiKey;
+        window.resetDemoData = resetDemoData;
         window.quickSaveDirection = quickSaveDirection;
         window.rateJournalEntry = rateJournalEntry;
         window.deleteJournalEntry = deleteJournalEntry;
         window.toggleJournalDrawer = toggleJournalDrawer;
-        window.requestUserLocation = requestUserLocation;
-        window.switchNearbyCategory = switchNearbyCategory;
-        window.openSettingsModal = openSettingsModal;
-        window.closeSettingsModal = closeSettingsModal;
-        window.saveSettings = saveSettings;
-        window.clearApiKey = clearApiKey;
-        window.resetDemoData = resetDemoData;
+        window.setModalRating = setModalRating;
 
         // --- 16. BOOTSTRAP ---
         document.addEventListener('DOMContentLoaded', function () {
