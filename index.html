@@ -4,14 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compass AI — La bàn định hướng cá nhân</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-
     <script>
-        tailwind.config = {
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
@@ -61,8 +59,10 @@
                     }
                 }
             }
-        }
+        };
     </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
 
     <style>
         body {
@@ -553,28 +553,101 @@
     </div>
 
     <script>
-        (function () {
-            const state = {
-                energy: null,
-                time: null,
-                heavyMind: '',
-                deck: [],
-                cardIndex: 0,
-                responses: {},
-                currentDirections: [],
-                activeNearbyCategory: 'drink',
-                journal: [],
-                breathInterval: null,
-                breathRunning: false
+        window.__compassApp = window.__compassApp || {
+            energy: null,
+            time: null,
+            heavyMind: '',
+            deck: [],
+            cardIndex: 0,
+            responses: {},
+            currentDirections: [],
+            activeNearbyCategory: 'drink',
+            journal: [],
+            breathInterval: null,
+            breathRunning: false
+        };
+
+        window.__refreshIcons = function () {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (_) {}
+        };
+
+        window.switchTopMode = function (mode) {
+            var compassEl = document.getElementById('compass-mode-wrapper');
+            var nearbyEl = document.getElementById('nearby-mode-wrapper');
+            var gamesEl = document.getElementById('games-mode-wrapper');
+
+            if (compassEl) compassEl.classList.toggle('hidden', mode !== 'compass');
+            if (nearbyEl) nearbyEl.classList.toggle('hidden', mode !== 'nearby');
+            if (gamesEl) gamesEl.classList.toggle('hidden', mode !== 'games');
+
+            var tabs = {
+                compass: document.getElementById('mode-tab-compass'),
+                nearby: document.getElementById('mode-tab-nearby'),
+                games: document.getElementById('mode-tab-games')
             };
 
+            Object.keys(tabs).forEach(function (key) {
+                var btn = tabs[key];
+                if (!btn) return;
+                btn.className = key === mode
+                    ? 'py-2.5 px-3 rounded-xl bg-sage-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all'
+                    : 'py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/70 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all';
+            });
+
+            if (mode === 'nearby' && typeof window.switchNearbyCategory === 'function') {
+                window.switchNearbyCategory(window.__compassApp.activeNearbyCategory || 'drink');
+            }
+            window.__refreshIcons();
+        };
+
+        window.__updateStep1Btn = function () {
+            var btn = document.getElementById('btn-to-step-2');
+            if (btn) btn.disabled = !(window.__compassApp.energy && window.__compassApp.time);
+        };
+
+        window.selectEnergy = function (level, el) {
+            window.__compassApp.energy = level;
+            document.querySelectorAll('.energy-card').forEach(function (card) {
+                card.classList.remove('border-sage-600', 'bg-white', 'ring-2', 'ring-sage-500/20');
+                card.classList.add('border-sage-100', 'bg-white/75');
+            });
+            if (el) {
+                el.classList.remove('border-sage-100', 'bg-white/75');
+                el.classList.add('border-sage-600', 'bg-white', 'ring-2', 'ring-sage-500/20');
+            }
+            window.__updateStep1Btn();
+        };
+
+        window.selectTime = function (timeVal, el) {
+            window.__compassApp.time = timeVal;
+            document.querySelectorAll('.time-pill').forEach(function (pill) {
+                pill.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+                pill.classList.add('bg-white/75', 'text-sage-800', 'border-sage-200');
+            });
+            if (el) {
+                el.classList.remove('bg-white/75', 'text-sage-800', 'border-sage-200');
+                el.classList.add('bg-sage-600', 'text-white', 'border-sage-600');
+            }
+            window.__updateStep1Btn();
+        };
+    </script>
+
+    <script>
+        (function () {
+            var state = window.__compassApp;
+
             try {
-                state.journal = JSON.parse(localStorage.getItem('compass_journal_v1') || '[]');
+                var saved = JSON.parse(localStorage.getItem('compass_journal_v1') || '[]');
+                if (Array.isArray(saved)) state.journal = saved;
             } catch (_) {
                 state.journal = [];
             }
 
-            const CARD_POOL_24 = [
+            var CARD_POOL_24 = [
                 { id: 1, category: 'Xã hội', icon: 'users', title: 'Gặp gỡ nhóm đông người lạ', desc: 'Phải bắt chuyện xã giao, giới thiệu bản thân và giữ nhịp câu chuyện.' },
                 { id: 2, category: 'Tập trung', icon: 'book-open', title: 'Đọc sâu một tài liệu dài', desc: 'Cần giữ sự chú ý liên tục trong nhiều trang mà không bị phân tâm.' },
                 { id: 3, category: 'Sáng tạo', icon: 'palette', title: 'Vẽ, viết hoặc phác thảo tự do', desc: 'Tạo ra thứ gì đó không cần đẹp hay hoàn hảo, chỉ để giải tỏa.' },
@@ -601,14 +674,14 @@
                 { id: 24, category: 'Buông bỏ', icon: 'cloud-off', title: 'Cho phép bản thân chưa cần có câu trả lời', desc: 'Tạm gác việc ép mình phải thông suốt ngay lúc này.' }
             ];
 
-            const CHEERS = [
+            var CHEERS = [
                 'Bạn không cần phải giải quyết cả cuộc đời trong 15 phút—chỉ cần thở đều và làm một việc đủ nhẹ.',
                 'Đi chậm không phải là tụt lại; đôi khi đó là cách duy nhất để nghe rõ mình thật sự muốn gì.',
                 'Hôm nay làm được 10% với sự bình yên vẫn tốt hơn 100% trong trạng thái kiệt sức.',
                 'Mỗi bước nhỏ bạn chọn lúc này đều hợp lệ, kể cả việc chọn nghỉ ngơi.'
             ];
 
-            const DIRECTION_TEMPLATES = [
+            var DIRECTION_TEMPLATES = [
                 {
                     tag: 'Hạ áp lực • 15 phút',
                     title: 'Dọn 1 vùng nhỏ (mặt bàn hoặc 1 ngăn kéo) & hít thở',
@@ -647,7 +720,7 @@
                 }
             ];
 
-            const CATEGORY_LABELS = {
+            var CATEGORY_LABELS = {
                 drink: 'Đồ uống & giải khát',
                 food: 'Ăn uống nhẹ nhàng',
                 play: 'Vui chơi & đổi nhịp',
@@ -657,10 +730,504 @@
                 explore: 'Khám phá góc mới'
             };
 
-            const VIBE_SUGGESTIONS_20 = [
+            var VIBE_SUGGESTIONS_20 = [
                 { title: 'Đứng dậy đổi tư thế & nhìn ra xa', desc: 'Rời ghế hoặc bước ra hiên/cửa sổ, nhìn vật ở xa khoảng 20–30 m để mắt và đầu óc dịu lại.', distM: 10, cats: ['chill', 'walk', 'scenery', 'explore', 'drink', 'food', 'play'] },
                 { title: 'Tìm chỗ ngồi thoáng gió gần nhất', desc: 'Chọn một ghế đá, băng ghế hoặc góc có luồng gió tự nhiên thay vì ngồi lì trong chỗ bí.', distM: 25, cats: ['chill', 'drink', 'walk'] },
                 { title: 'Đi bộ chậm không cầm điện thoại', desc: 'Bước chầm chậm quanh khu vực đứng, chú ý tiếng bước chân và nhịp thở.', distM: 50, cats: ['walk', 'chill', 'explore'] },
                 { title: 'Tìm một ly nước mát hoặc trà ấm', desc: 'Uống chậm một ngụm nước mát hoặc trà ấm để cắt đứt mạch suy nghĩ căng thẳng.', distM: 80, cats: ['drink', 'chill'] },
                 { title: 'Ngước nhìn mây trời & tán cây', desc: 'Quan sát bầu trời, ánh nắng xiên hoặc tán lá để chuyển sự chú ý khỏi áp lực trước mắt.', distM: 120, cats: ['scenery', 'chill', 'walk'] },
-                { title: 'Ăn nhẹ một món vừa bụng',
+                { title: 'Ăn nhẹ một món vừa bụng', desc: 'Chọn một món ăn nhẹ nhàng, ăn chậm để cơ thể được tiếp sức mà không nặng bụng.', distM: 150, cats: ['food', 'drink'] },
+                { title: 'Đi ngang một lối nhỏ yên tĩnh', desc: 'Đổi góc nhìn quen thuộc bằng một lối đi ít ồn ào hơn.', distM: 200, cats: ['walk', 'explore', 'chill'] },
+                { title: 'Ngồi ở góc có ánh sáng tự nhiên dịu', desc: 'Tránh ánh đèn gắt hoặc màn hình liên tục, chọn nơi sáng dịu mắt.', distM: 260, cats: ['chill', 'scenery', 'drink'] },
+                { title: 'Dạo quanh một khoảng sân hoặc mảng xanh', desc: 'Tạo cảm giác mở rộng không gian xung quanh để bớt cảm giác bị bó hẹp.', distM: 350, cats: ['walk', 'scenery', 'play', 'chill'] },
+                { title: 'Ngồi một mình ở góc yên tĩnh', desc: 'Không cần nói chuyện hay làm việc, chỉ ngồi yên và tận hưởng khoảng lặng.', distM: 450, cats: ['drink', 'chill', 'food'] },
+                { title: 'Đi bộ nhanh hơn một chút trong vài phút', desc: 'Đánh thức cơ thể nhẹ nhàng khi thấy uể oải hoặc buồn ngủ giữa chừng.', distM: 600, cats: ['walk', 'play'] },
+                { title: 'Đổi sang khu vực có nhịp sinh hoạt khác', desc: 'Quan sát nhịp sống xung quanh để thấy đầu óc nhẹ hơn.', distM: 750, cats: ['explore', 'walk', 'food'] },
+                { title: 'Tìm một góc nhìn thoáng tầm mắt', desc: 'Nhìn bao quát một đoạn đường hoặc khu vực rộng giúp góc nhìn bớt chi tiết vụn vặt.', distM: 900, cats: ['scenery', 'explore'] },
+                { title: 'Tự thưởng một thức uống hoặc món ngọt nhẹ', desc: 'Tạo một trải nghiệm nhỏ mang tính tự thưởng nhẹ nhàng, không áp lực.', distM: 1100, cats: ['drink', 'food', 'play'] },
+                { title: 'Dạo bước nơi nhiều cây xanh hoặc mặt nước', desc: 'Không gian xanh và mặt nước thường giúp nhịp tim và tâm trí hạ nhiệt nhanh.', distM: 1400, cats: ['scenery', 'chill', 'walk'] },
+                { title: 'Tìm một không gian vui chơi / vận động nhẹ', desc: 'Xem hoặc tham gia một trò chơi nhẹ nhàng để đổi trạng thái tinh thần.', distM: 1800, cats: ['play', 'walk'] },
+                { title: 'Đổi hẳn bối cảnh ngồi / làm việc', desc: 'Thay đổi không gian xung quanh khi chỗ cũ khiến bạn chán nản.', distM: 2200, cats: ['explore', 'drink', 'chill'] },
+                { title: 'Ăn một bữa tử tế chậm rãi', desc: 'Dành trọn thời gian cho bữa ăn mà không vừa ăn vừa lướt tin tức hay lo nghĩ.', distM: 2800, cats: ['food', 'chill'] },
+                { title: 'Đi một vòng ngắn để khép lại phần nặng nề', desc: 'Coi quãng đường đi dạo như một dấu gạch nối trước khi bắt đầu việc mới.', distM: 3500, cats: ['walk', 'explore', 'scenery'] },
+                { title: 'Ra xa thói quen thường ngày để hít thở', desc: 'Khi cần một khoảng cách rõ rệt khỏi nhịp quen thuộc để đầu óc thông thoáng.', distM: 4500, cats: ['explore', 'scenery', 'play', 'chill'] }
+            ];
+
+            function showToast(msg) {
+                var box = document.getElementById('toast-box');
+                var txt = document.getElementById('toast-text');
+                if (!box || !txt) return;
+                txt.textContent = msg;
+                box.classList.remove('opacity-0', 'translate-y-2');
+                box.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(function () {
+                    box.classList.add('opacity-0', 'translate-y-2');
+                    box.classList.remove('opacity-100', 'translate-y-0');
+                }, 2400);
+            }
+
+            function formatMeterOrKm(meters) {
+                if (meters < 1000) return Math.round(meters) + ' m';
+                return (meters / 1000).toFixed(1) + ' km';
+            }
+
+            function shuffleArray(arr) {
+                var copy = arr.slice();
+                for (var i = copy.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var tmp = copy[i];
+                    copy[i] = copy[j];
+                    copy[j] = tmp;
+                }
+                return copy;
+            }
+
+            function setStepper(stepNum) {
+                var inds = [
+                    document.getElementById('step-ind-1'),
+                    document.getElementById('step-ind-2'),
+                    document.getElementById('step-ind-3')
+                ];
+                var line1 = document.getElementById('step-line-1');
+                var line2 = document.getElementById('step-line-2');
+
+                inds.forEach(function (el, idx) {
+                    if (!el) return;
+                    var circle = el.querySelector('span:first-child');
+                    var active = (idx + 1) <= stepNum;
+                    el.classList.toggle('opacity-50', !active);
+                    if (circle) {
+                        circle.className = active
+                            ? 'w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors'
+                            : 'w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors';
+                    }
+                });
+
+                if (line1) line1.style.width = stepNum >= 2 ? '100%' : '0%';
+                if (line2) line2.style.width = stepNum >= 3 ? '100%' : '0%';
+            }
+
+            function updateJournalBadge() {
+                var badge = document.getElementById('journal-badge');
+                if (badge) badge.textContent = String(state.journal.length);
+            }
+
+            function renderJournalList() {
+                var list = document.getElementById('journal-list');
+                if (!list) return;
+                if (!state.journal.length) {
+                    list.innerHTML = '<p class="text-sm text-sage-500 text-center py-10">Chưa có thử nghiệm nào được lưu. Ở Bước 3, hãy bấm "Lưu nhật ký" trên hướng bạn muốn thử.</p>';
+                    return;
+                }
+                list.innerHTML = state.journal.map(function (entry) {
+                    return '<div class="p-4 rounded-2xl bg-sage-50 border border-sage-100">' +
+                        '<div class="flex items-center justify-between text-[11px] text-sage-500 mb-1">' +
+                            '<span class="font-semibold text-sage-700">' + entry.tag + '</span>' +
+                            '<span>' + entry.createdAt + '</span>' +
+                        '</div>' +
+                        '<p class="text-sm font-bold text-sage-900">' + entry.title + '</p>' +
+                    '</div>';
+                }).join('');
+            }
+
+            function renderCurrentCard() {
+                var cardEl = document.getElementById('swipe-card');
+                if (!cardEl) return;
+                cardEl.classList.remove('swipe-left-exit', 'swipe-right-exit', 'swipe-skip-exit');
+                cardEl.style.transform = '';
+                cardEl.style.opacity = '1';
+
+                var avoidStamp = document.getElementById('stamp-avoid');
+                var interestStamp = document.getElementById('stamp-interest');
+                if (avoidStamp) avoidStamp.style.opacity = '0';
+                if (interestStamp) interestStamp.style.opacity = '0';
+
+                var item = state.deck[state.cardIndex];
+                if (!item) return;
+
+                var curNum = document.getElementById('card-current-num');
+                var pctEl = document.getElementById('card-percent');
+                var barEl = document.getElementById('card-progress-bar');
+                var catEl = document.getElementById('card-category-tag');
+                var titleEl = document.getElementById('card-title');
+                var descEl = document.getElementById('card-desc');
+                var iconBox = document.getElementById('card-icon-box');
+
+                if (curNum) curNum.textContent = String(state.cardIndex + 1);
+                var pct = Math.round((state.cardIndex / state.deck.length) * 100);
+                if (pctEl) pctEl.textContent = pct + '%';
+                if (barEl) barEl.style.width = ((state.cardIndex + 1) / state.deck.length * 100) + '%';
+                if (catEl) catEl.textContent = item.category;
+                if (titleEl) titleEl.textContent = item.title;
+                if (descEl) descEl.textContent = item.desc;
+                if (iconBox) iconBox.innerHTML = '<i data-lucide="' + item.icon + '" class="w-8 h-8"></i>';
+                window.__refreshIcons();
+            }
+
+            function startGeneratingDirections() {
+                var s2 = document.getElementById('step-2');
+                var sLoad = document.getElementById('step-loading');
+                var s3 = document.getElementById('step-3');
+                if (s2) s2.classList.add('hidden');
+                if (sLoad) sLoad.classList.remove('hidden');
+
+                setTimeout(function () {
+                    if (sLoad) sLoad.classList.add('hidden');
+                    if (s3) s3.classList.remove('hidden');
+                    setStepper(3);
+                    window.generateDirections();
+                    window.newCheer();
+                }, 600);
+            }
+
+            function build20VibeSuggestions(cat, randomize) {
+                var items = VIBE_SUGGESTIONS_20.map(function (item, idx) {
+                    return {
+                        id: 'vibe-' + idx,
+                        name: item.title,
+                        addr: item.desc,
+                        distM: item.distM,
+                        catMatch: item.cats.indexOf(cat) !== -1 ? 0 : 1
+                    };
+                });
+
+                items.sort(function (a, b) {
+                    return (a.catMatch - b.catMatch) || (a.distM - b.distM);
+                });
+
+                if (randomize) {
+                    var topOne = items[0];
+                    var rest = shuffleArray(items.slice(1)).sort(function (a, b) {
+                        return a.distM - b.distM;
+                    });
+                    return [topOne].concat(rest).slice(0, 20);
+                }
+                return items.slice(0, 20);
+            }
+
+            function renderNearbyList(items, sourceText) {
+                var listEl = document.getElementById('nearby-places-list');
+                var countEl = document.getElementById('nearby-count-label');
+                var sourceEl = document.getElementById('nearby-source-label');
+                var catLabel = CATEGORY_LABELS[state.activeNearbyCategory] || 'Đổi gió';
+
+                if (countEl) countEl.textContent = 'Hiển thị ' + items.length + ' gợi ý • ' + catLabel;
+                if (sourceEl) sourceEl.textContent = sourceText;
+
+                if (listEl) {
+                    listEl.innerHTML = items.map(function (item, idx) {
+                        return '<div class="p-4 rounded-2xl border border-sage-100 bg-white/85 hover:bg-white hover:border-sage-300 transition-all flex items-start justify-between gap-3">' +
+                            '<div class="min-w-0">' +
+                                '<div class="flex items-center gap-2 mb-1">' +
+                                    '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-700">#' + (idx + 1) + '</span>' +
+                                    '<span class="text-xs font-semibold text-amberSoft-600">Tầm ' + formatMeterOrKm(item.distM) + '</span>' +
+                                '</div>' +
+                                '<h4 class="font-display font-bold text-sm text-sage-900">' + item.name + '</h4>' +
+                                '<p class="text-xs text-sage-500 mt-0.5 leading-relaxed">' + item.addr + '</p>' +
+                            '</div>' +
+                            '<span class="p-2 rounded-xl bg-sage-50 text-sage-600 shrink-0">' +
+                                '<i data-lucide="compass" class="w-4 h-4"></i>' +
+                            '</span>' +
+                        '</div>';
+                    }).join('');
+                }
+
+                window.__refreshIcons();
+            }
+
+            window.goToStep2 = function () {
+                if (!state.energy || !state.time) return;
+                var input = document.getElementById('heavy-mind-input');
+                state.heavyMind = input ? input.value.trim() : '';
+                var s1 = document.getElementById('step-1');
+                var s2 = document.getElementById('step-2');
+                if (s1) s1.classList.add('hidden');
+                if (s2) {
+                    s2.classList.remove('hidden');
+                    s2.classList.add('animate-fade-in-up');
+                }
+                setStepper(2);
+                window.shuffleNewQuestionDeck(false);
+            };
+
+            window.backToStep1 = function () {
+                var s2 = document.getElementById('step-2');
+                var s1 = document.getElementById('step-1');
+                if (s2) s2.classList.add('hidden');
+                if (s1) s1.classList.remove('hidden');
+                setStepper(1);
+            };
+
+            window.shuffleNewQuestionDeck = function (showMsg) {
+                state.deck = shuffleArray(CARD_POOL_24).slice(0, 6);
+                state.cardIndex = 0;
+                state.responses = {};
+                renderCurrentCard();
+                if (showMsg) showToast('Đã bốc ngẫu nhiên 6 thẻ mới');
+            };
+
+            window.swipeCard = function (choice) {
+                var item = state.deck[state.cardIndex];
+                if (!item) return;
+
+                state.responses[item.id] = choice;
+                var cardEl = document.getElementById('swipe-card');
+                if (cardEl) {
+                    if (choice === 'avoid') cardEl.classList.add('swipe-left-exit');
+                    else if (choice === 'interest') cardEl.classList.add('swipe-right-exit');
+                    else cardEl.classList.add('swipe-skip-exit');
+                }
+
+                setTimeout(function () {
+                    state.cardIndex++;
+                    if (state.cardIndex < state.deck.length) {
+                        renderCurrentCard();
+                    } else {
+                        var pctEl = document.getElementById('card-percent');
+                        var barEl = document.getElementById('card-progress-bar');
+                        if (pctEl) pctEl.textContent = '100%';
+                        if (barEl) barEl.style.width = '100%';
+                        startGeneratingDirections();
+                    }
+                }, 240);
+            };
+
+            window.newCheer = function () {
+                var el = document.getElementById('cheer-text');
+                if (!el) return;
+                var pool = CHEERS.filter(function (c) { return c !== el.textContent; });
+                var picked = pool[Math.floor(Math.random() * pool.length)] || CHEERS[0];
+                el.textContent = picked;
+            };
+
+            window.generateDirections = function () {
+                var energyMap = {
+                    low: 'đang cạn pin',
+                    medium: 'ở mức bình thường',
+                    high: 'đang đầy năng lượng'
+                };
+                var energyLabel = energyMap[state.energy] || 'hiện tại';
+                var mindNote = state.heavyMind
+                    ? ' Mình nghe thấy bạn đang vướng về "' + state.heavyMind + '".'
+                    : '';
+
+                var empathyEl = document.getElementById('ai-empathy-note');
+                if (empathyEl) {
+                    empathyEl.textContent = 'Bạn đang ' + energyLabel + ' với quỹ thời gian ' + (state.time || '15 phút') + '.' + mindNote + ' Thay vì cố ép mình tìm đáp án lớn lao, hãy chọn một thử nghiệm nhỏ đủ nhẹ để bắt đầu ngay lúc này.';
+                }
+
+                var picked3 = shuffleArray(DIRECTION_TEMPLATES).slice(0, 3);
+                state.currentDirections = picked3;
+
+                var container = document.getElementById('directions-container');
+                if (container) {
+                    container.innerHTML = picked3.map(function (dir, i) {
+                        return '<div class="glass-card rounded-3xl p-5 sm:p-6 border border-sage-100 hover:border-sage-300 transition-all">' +
+                            '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
+                                '<span class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold">' + dir.tag + '</span>' +
+                                '<button type="button" onclick="window.saveDirectionToJournal(' + i + ')" class="text-xs font-semibold text-sage-600 hover:text-sage-900 flex items-center gap-1 px-2.5 py-1 rounded-xl hover:bg-sage-50 transition-all">' +
+                                    '<i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>' +
+                                    '<span>Lưu nhật ký</span>' +
+                                '</button>' +
+                            '</div>' +
+                            '<h3 class="font-display font-bold text-base sm:text-lg text-sage-900 mb-2">' + dir.title + '</h3>' +
+                            '<p class="text-xs sm:text-sm text-sage-600 mb-3"><strong class="text-sage-800">Vì sao hợp lúc này:</strong> ' + dir.why + '</p>' +
+                            '<div class="p-3.5 rounded-2xl bg-sage-50/90 text-xs sm:text-sm text-sage-800">' +
+                                '<strong class="text-sage-900">Cách làm 15 phút:</strong> ' + dir.action +
+                            '</div>' +
+                        '</div>';
+                    }).join('');
+                }
+
+                window.__refreshIcons();
+            };
+
+            window.saveDirectionToJournal = function (idx) {
+                var dir = state.currentDirections[idx];
+                if (!dir) return;
+                state.journal.unshift({
+                    id: Date.now(),
+                    title: dir.title,
+                    tag: dir.tag,
+                    energy: state.energy,
+                    time: state.time,
+                    createdAt: new Date().toLocaleString('vi-VN')
+                });
+                try {
+                    localStorage.setItem('compass_journal_v1', JSON.stringify(state.journal));
+                } catch (_) {}
+                updateJournalBadge();
+                showToast('Đã lưu vào Nhật ký la bàn');
+            };
+
+            window.toggleJournalDrawer = function (open) {
+                var drawer = document.getElementById('journal-drawer');
+                if (!drawer) return;
+                drawer.classList.toggle('hidden', !open);
+                if (open) renderJournalList();
+                window.__refreshIcons();
+            };
+
+            window.clearJournal = function () {
+                state.journal = [];
+                try {
+                    localStorage.removeItem('compass_journal_v1');
+                } catch (_) {}
+                updateJournalBadge();
+                renderJournalList();
+                showToast('Đã xóa nhật ký');
+            };
+
+            window.requestUserLocation = function () {
+                window.fetchNearbyPlaces(true);
+                showToast('Đã làm mới gợi ý đổi gió từ 10 m');
+            };
+
+            window.switchNearbyCategory = function (cat) {
+                state.activeNearbyCategory = cat;
+                document.querySelectorAll('.nearby-subtab').forEach(function (btn) {
+                    var isActive = btn.id === 'subtab-' + cat;
+                    btn.className = isActive
+                        ? 'nearby-subtab py-2 px-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-all'
+                        : 'nearby-subtab py-2 px-2.5 rounded-xl text-sage-700 hover:bg-white/75 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all';
+                });
+                window.fetchNearbyPlaces(false);
+            };
+
+            window.fetchNearbyPlaces = function (randomize) {
+                var list20 = build20VibeSuggestions(state.activeNearbyCategory, Boolean(randomize));
+                renderNearbyList(list20, 'Gợi ý không gian & nhịp đổi gió (bắt đầu từ 10 m)');
+            };
+
+            window.toggleBreathing = function () {
+                var btn = document.getElementById('btn-toggle-breath');
+                var phaseEl = document.getElementById('breath-phase');
+                var timerEl = document.getElementById('breath-timer');
+                var circle = document.getElementById('breath-circle');
+
+                if (state.breathRunning) {
+                    clearInterval(state.breathInterval);
+                    state.breathRunning = false;
+                    if (btn) btn.textContent = 'Bắt đầu thở nhịp';
+                    if (phaseEl) phaseEl.textContent = 'Đã dừng';
+                    if (timerEl) timerEl.textContent = 'Bấm để tiếp tục';
+                    if (circle) circle.classList.remove('scale-110', 'bg-sage-200');
+                    return;
+                }
+
+                state.breathRunning = true;
+                if (btn) btn.textContent = 'Dừng lại';
+
+                var cycle = [
+                    { label: 'Hít vào', secs: 4, scale: true },
+                    { label: 'Giữ nhẹ', secs: 4, scale: true },
+                    { label: 'Thở ra chậm', secs: 6, scale: false }
+                ];
+                var stepIdx = 0;
+                var left = cycle[0].secs;
+
+                var tick = function () {
+                    var cur = cycle[stepIdx];
+                    if (phaseEl) phaseEl.textContent = cur.label;
+                    if (timerEl) timerEl.textContent = left + 's';
+                    if (circle) {
+                        circle.classList.toggle('scale-110', cur.scale);
+                        circle.classList.toggle('bg-sage-200', cur.scale);
+                    }
+
+                    left--;
+                    if (left < 0) {
+                        stepIdx = (stepIdx + 1) % cycle.length;
+                        left = cycle[stepIdx].secs;
+                    }
+                };
+
+                tick();
+                state.breathInterval = setInterval(tick, 1000);
+            };
+
+            window.resetDemoData = function () {
+                state.energy = null;
+                state.time = null;
+                state.heavyMind = '';
+                state.responses = {};
+                var input = document.getElementById('heavy-mind-input');
+                if (input) input.value = '';
+                document.querySelectorAll('.energy-card').forEach(function (c) {
+                    c.classList.remove('border-sage-600', 'bg-white', 'ring-2', 'ring-sage-500/20');
+                    c.classList.add('border-sage-100', 'bg-white/75');
+                });
+                document.querySelectorAll('.time-pill').forEach(function (p) {
+                    p.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+                    p.classList.add('bg-white/75', 'text-sage-800', 'border-sage-200');
+                });
+                window.__updateStep1Btn();
+                setStepper(1);
+
+                ['step-2', 'step-loading', 'step-3'].forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.classList.add('hidden');
+                });
+                var step1 = document.getElementById('step-1');
+                if (step1) step1.classList.remove('hidden');
+                window.switchTopMode('compass');
+                showToast('Đã đặt lại La bàn định hướng');
+            };
+
+            var cardEl = document.getElementById('swipe-card');
+            if (cardEl) {
+                var startX = 0;
+                var currentX = 0;
+                var dragging = false;
+
+                cardEl.addEventListener('pointerdown', function (e) {
+                    dragging = true;
+                    startX = e.clientX;
+                    currentX = 0;
+                    cardEl.style.transition = 'none';
+                });
+
+                window.addEventListener('pointermove', function (e) {
+                    if (!dragging) return;
+                    currentX = e.clientX - startX;
+                    var rot = currentX * 0.06;
+                    cardEl.style.transform = 'translateX(' + currentX + 'px) rotate(' + rot + 'deg)';
+
+                    var avoidStamp = document.getElementById('stamp-avoid');
+                    var interestStamp = document.getElementById('stamp-interest');
+                    if (avoidStamp) avoidStamp.style.opacity = currentX < -30 ? String(Math.min(1, (-currentX - 30) / 70)) : '0';
+                    if (interestStamp) interestStamp.style.opacity = currentX > 30 ? String(Math.min(1, (currentX - 30) / 70)) : '0';
+                });
+
+                window.addEventListener('pointerup', function () {
+                    if (!dragging) return;
+                    dragging = false;
+                    cardEl.style.transition = '';
+                    if (currentX < -85) {
+                        window.swipeCard('avoid');
+                    } else if (currentX > 85) {
+                        window.swipeCard('interest');
+                    } else {
+                        cardEl.style.transform = '';
+                        var avoidStamp = document.getElementById('stamp-avoid');
+                        var interestStamp = document.getElementById('stamp-interest');
+                        if (avoidStamp) avoidStamp.style.opacity = '0';
+                        if (interestStamp) interestStamp.style.opacity = '0';
+                    }
+                });
+            }
+
+            window.addEventListener('keydown', function (e) {
+                var step2 = document.getElementById('step-2');
+                if (!step2 || step2.classList.contains('hidden')) return;
+                if (e.key === 'ArrowLeft') window.swipeCard('avoid');
+                if (e.key === 'ArrowRight') window.swipeCard('interest');
+            });
+
+            updateJournalBadge();
+            window.__refreshIcons();
+        })();
+    </script>
+</body>
+</html>
