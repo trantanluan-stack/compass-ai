@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compass AI — La bàn định hướng cá nhân</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#f4f7f5',
+                            100: '#e3ebe6',
+                            200: '#c5d7cd',
+                            300: '#9ebba9',
+                            400: '#759a84',
+                            500: '#567d67',
+                            600: '#426351',
+                            700: '#365042',
+                            800: '#2d4137',
+                            900: '#26362e',
+                        },
+                        sand: {
+                            50: '#faf9f6',
+                            100: '#f3f0e8',
+                            200: '#e6dfd0',
+                            300: '#d5c7ae',
+                        },
+                        amberSoft: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom soothing background & glassmorphism */
+        body {
+            background: linear-gradient(135deg, #f4f7f5 0%, #faf9f6 50%, #eef2f0 100%);
+            min-height: 100vh;
+            color: #26362e;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px -5px rgba(45, 65, 55, 0.06), 0 4px 12px -2px rgba(45, 65, 55, 0.03);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(197, 215, 205, 0.6);
+        }
+
+        /* Swipe card transitions */
+        .swipe-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+            touch-action: pan-y;
+            user-select: none;
+        }
+
+        .swipe-left-exit {
+            transform: translateX(-120%) rotate(-14deg) !important;
+            opacity: 0 !important;
+        }
+
+        .swipe-right-exit {
+            transform: translateX(120%) rotate(14deg) !important;
+            opacity: 0 !important;
+        }
+
+        .swipe-skip-exit {
+            transform: translateY(-60%) scale(0.92) !important;
+            opacity: 0 !important;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5d7cd;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sage-200 selection:text-sage-900 flex flex-col justify-between">
+
+    <!-- Ambient Decorative Background Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-sage-200/40 rounded-full mix-blend-multiply filter blur-3xl animate-float"></div>
+        <div class="absolute top-1/3 -right-24 w-80 h-80 bg-amberSoft-100/60 rounded-full mix-blend-multiply filter blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-24 left-1/4 w-96 h-96 bg-sage-100/70 rounded-full mix-blend-multiply filter blur-3xl animate-float" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex items-center justify-between z-20">
+        <button onclick="resetApp()" class="flex items-center gap-2.5 group text-left focus:outline-none">
+            <div class="w-10 h-10 rounded-2xl bg-sage-600 text-white flex items-center justify-center shadow-md shadow-sage-600/20 group-hover:scale-105 transition-transform">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <span class="font-display font-bold text-lg tracking-tight text-sage-900 block leading-none">Compass AI</span>
+                <span class="text-xs text-sage-500 font-medium">La bàn định hướng cá nhân</span>
+            </div>
+        </button>
+
+        <!-- Saved Journal Button -->
+        <button onclick="toggleJournalDrawer(true)" class="glass-pill hover:bg-white transition-all px-3.5 py-2 rounded-2xl flex items-center gap-2 text-sm font-medium text-sage-800 shadow-sm relative">
+            <i data-lucide="book-heart" class="w-4 h-4 text-sage-600"></i>
+            <span class="hidden sm:inline">Nhật ký thử nghiệm</span>
+            <span class="sm:hidden">Nhật ký</span>
+            <span id="journal-badge" class="bg-sage-600 text-white text-xs font-semibold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+        </button>
+    </header>
+
+    <!-- Main Application Container -->
+    <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-4 flex-grow flex flex-col justify-center">
+        
+        <!-- Stepper Indicator -->
+        <div id="stepper-bar" class="mb-6 flex items-center justify-center gap-2 sm:gap-4">
+            <div class="flex items-center gap-2" id="step-ind-1">
+                <span class="w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors">1</span>
+                <span class="text-xs sm:text-sm font-semibold text-sage-900">Năng lượng</span>
+            </div>
+            <div class="w-8 sm:w-12 h-0.5 bg-sage-200 rounded-full overflow-hidden">
+                <div id="step-line-1" class="h-full bg-sage-600 w-0 transition-all duration-500"></div>
+            </div>
+            <div class="flex items-center gap-2 opacity-50 transition-opacity" id="step-ind-2">
+                <span class="w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors">2</span>
+                <span class="text-xs sm:text-sm font-semibold text-sage-800">Phễu loại trừ</span>
+            </div>
+            <div class="w-8 sm:w-12 h-0.5 bg-sage-200 rounded-full overflow-hidden">
+                <div id="step-line-2" class="h-full bg-sage-600 w-0 transition-all duration-500"></div>
+            </div>
+            <div class="flex items-center gap-2 opacity-50 transition-opacity" id="step-ind-3">
+                <span class="w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors">3</span>
+                <span class="text-xs sm:text-sm font-semibold text-sage-800">Gợi ý hướng đi</span>
+            </div>
+        </div>
+
+        <!-- ==================== STEP 1: VIBE & ENERGY CHECK ==================== -->
+        <section id="step-1" class="animate-fade-in-up">
+            <div class="glass-card rounded-3xl p-6 sm:p-9">
+                <div class="text-center max-w-lg mx-auto mb-7">
+                    <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide mb-3">
+                        Bước 1 / 3 • Lắng nghe bản thân
+                    </span>
+                    <h1 class="font-display text-2xl sm:text-3xl font-bold text-sage-900 mb-2.5 leading-snug">
+                        Mức năng lượng của bạn lúc này thế nào?
+                    </h1>
+                    <p class="text-sm sm:text-base text-sage-600 leading-relaxed">
+                        Không cần phải ép mình trả lời câu hỏi lớn. Hãy bắt đầu từ cảm giác thực tế ngay giây phút này.
+                    </p>
+                </div>
+
+                <!-- Energy Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-8">
+                    <button type="button" onclick="selectEnergy('low', this)" class="energy-card group text-left p-5 rounded-2xl border-2 border-sage-100 bg-white/70 hover:bg-white hover:border-sage-400 transition-all focus:outline-none">
+                        <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="battery-low" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-sage-900 mb-1">Cạn pin</h3>
+                        <p class="text-xs text-sage-600 leading-relaxed">Mệt mỏi, mông lung, chỉ cần những việc thật nhẹ nhàng và ít áp lực.</p>
+                    </button>
+
+                    <button type="button" onclick="selectEnergy('medium', this)" class="energy-card group text-left p-5 rounded-2xl border-2 border-sage-100 bg-white/70 hover:bg-white hover:border-sage-400 transition-all focus:outline-none">
+                        <div class="w-11 h-11 rounded-2xl bg-sage-100 text-sage-600 flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="battery-medium" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-sage-900 mb-1">Bình thường</h3>
+                        <p class="text-xs text-sage-600 leading-relaxed">Tâm trí ổn định, có thể tập trung làm một việc nho nhỏ có cấu trúc.</p>
+                    </button>
+
+                    <button type="button" onclick="selectEnergy('high', this)" class="energy-card group text-left p-5 rounded-2xl border-2 border-sage-100 bg-white/70 hover:bg-white hover:border-sage-400 transition-all focus:outline-none">
+                        <div class="w-11 h-11 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="battery-charging" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-sage-900 mb-1">Đầy năng lượng</h3>
+                        <p class="text-xs text-sage-600 leading-relaxed">Sẵn sàng trải nghiệm điều mới lạ, tò mò và muốn vận động.</p>
+                    </button>
+                </div>
+
+                <!-- Time Available -->
+                <div class="mb-8">
+                    <label class="block text-sm font-semibold text-sage-800 mb-3 text-center">
+                        Bạn đang có bao nhiêu thời gian rảnh ngay lúc này?
+                    </label>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="selectTime('15 phút', this)" class="time-pill px-5 py-2.5 rounded-2xl border border-sage-200 bg-white/70 hover:bg-white text-sm font-medium text-sage-800 transition-all">
+                            ⏱️ 15 phút
+                        </button>
+                        <button type="button" onclick="selectTime('30 phút', this)" class="time-pill px-5 py-2.5 rounded-2xl border border-sage-200 bg-white/70 hover:bg-white text-sm font-medium text-sage-800 transition-all">
+                            ⏳ 30 phút
+                        </button>
+                        <button type="button" onclick="selectTime('1 tiếng+', this)" class="time-pill px-5 py-2.5 rounded-2xl border border-sage-200 bg-white/70 hover:bg-white text-sm font-medium text-sage-800 transition-all">
+                            🌿 1 tiếng+
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Next Button -->
+                <div class="flex justify-center">
+                    <button id="btn-to-step-2" onclick="goToStep2()" disabled class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-sage-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-sage-600/20 hover:bg-sage-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2">
+                        <span>Tiếp tục sang Phễu lọc</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 2: ANTI-GOAL FILTER ==================== -->
+        <section id="step-2" class="hidden">
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="text-center max-w-lg mx-auto mb-5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold tracking-wide mb-2.5">
+                        Bước 2 / 3 • Phễu lọc loại trừ
+                    </span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-sage-900 mb-2">
+                        Khi chưa biết mình muốn gì, hãy bắt đầu từ những thứ bạn <span class="text-sage-600 underline decoration-sage-300 decoration-2 underline-offset-4">không thích</span>.
+                    </h2>
+                    <p class="text-xs sm:text-sm text-sage-600">
+                        Vuốt trái / phải hoặc bấm nút bên dưới theo phản xạ đầu tiên của bạn.
+                    </p>
+                </div>
+
+                <!-- Card Progress Bar -->
+                <div class="max-w-md mx-auto mb-6">
+                    <div class="flex justify-between text-xs font-medium text-sage-600 mb-1.5">
+                        <span>Thẻ <span id="card-current-num">1</span> / 6</span>
+                        <span id="card-percent">0%</span>
+                    </div>
+                    <div class="w-full h-2 bg-sage-100 rounded-full overflow-hidden">
+                        <div id="card-progress-bar" class="h-full bg-sage-500 rounded-full transition-all duration-300" style="width: 16.6%"></div>
+                    </div>
+                </div>
+
+                <!-- Interactive Swipe Card Stage -->
+                <div class="relative max-w-md mx-auto h-64 sm:h-72 flex items-center justify-center mb-6">
+                    <!-- Decorative background stack card -->
+                    <div class="absolute w-[92%] h-[92%] bg-white/50 rounded-3xl border border-sage-200/60 translate-y-3 scale-95 pointer-events-none"></div>
+                    
+                    <!-- Active Card -->
+                    <div id="swipe-card" class="swipe-card relative w-full h-full bg-white rounded-3xl border border-sage-200 shadow-xl shadow-sage-900/5 p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-grab active:cursor-grabbing">
+                        <!-- Swipe Stamp Overlays -->
+                        <div id="stamp-avoid" class="opacity-0 transition-opacity absolute top-5 left-5 border-2 border-rose-400 text-rose-500 font-bold text-xs px-2.5 py-1 rounded-lg -rotate-12 uppercase tracking-wider">
+                            Né tránh
+                        </div>
+                        <div id="stamp-interest" class="opacity-0 transition-opacity absolute top-5 right-5 border-2 border-emerald-500 text-emerald-600 font-bold text-xs px-2.5 py-1 rounded-lg rotate-12 uppercase tracking-wider">
+                            Hứng thú nhẹ
+                        </div>
+
+                        <div id="card-icon-box" class="w-16 h-16 rounded-2xl bg-sage-50 text-sage-600 flex items-center justify-center mb-4">
+                            <i data-lucide="users" class="w-8 h-8"></i>
+                        </div>
+                        <h3 id="card-title" class="font-display text-lg sm:text-xl font-bold text-sage-900 mb-2 leading-snug">
+                            Làm việc nhóm, giao tiếp liên tục
+                        </h3>
+                        <p id="card-desc" class="text-xs sm:text-sm text-sage-500 max-w-xs">
+                            Trao đổi thường xuyên, họp hành hoặc tương tác trực tiếp với nhiều người.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="max-w-md mx-auto grid grid-cols-3 gap-2.5 sm:gap-3">
+                    <button type="button" onclick="handleCardChoice('avoid')" class="py-3.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all active:scale-95">
+                        <i data-lucide="x-circle" class="w-4 h-4 text-rose-500"></i>
+                        <span>Né tránh</span>
+                    </button>
+
+                    <button type="button" onclick="handleCardChoice('skip')" class="py-3.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 border border-slate-200 font-medium text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all active:scale-95">
+                        <i data-lucide="minus-circle" class="w-4 h-4 text-slate-400"></i>
+                        <span>Bỏ qua</span>
+                    </button>
+
+                    <button type="button" onclick="handleCardChoice('interest')" class="py-3.5 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all active:scale-95">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Hứng thú nhẹ</span>
+                    </button>
+                </div>
+
+                <div class="mt-6 text-center">
+                    <button type="button" onclick="backToStep1()" class="text-xs text-sage-500 hover:text-sage-800 underline underline-offset-4">
+                        ← Quay lại chọn mức năng lượng
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== LOADING STATE ==================== -->
+        <section id="step-loading" class="hidden">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 text-center max-w-lg mx-auto">
+                <div class="relative w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-4 border-sage-100"></div>
+                    <div class="absolute inset-0 rounded-full border-4 border-sage-500 border-t-transparent animate-spin"></div>
+                    <i data-lucide="compass" class="w-8 h-8 text-sage-600 animate-pulse"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-sage-900 mb-2">
+                    La bàn AI đang tổng hợp tín hiệu...
+                </h3>
+                <p id="loading-subtext" class="text-sm text-sage-600 leading-relaxed">
+                    Đang loại bỏ những điều khiến bạn mệt mỏi và tìm kiếm 3 thử nghiệm nhỏ nhẹ nhàng nhất cho bạn.
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 3: AI-GENERATED DIRECTIONS ==================== -->
+        <section id="step-3" class="hidden animate-fade-in-up">
+            <!-- Empathy Note Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-7 mb-6 border-l-4 border-l-sage-500">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sage-500 block mb-1">
+                            Lời nhắn dành cho bạn
+                        </span>
+                        <p id="ai-empathy-note" class="text-sm sm:text-base text-sage-900 font-medium leading-relaxed">
+                            <!-- Filled dynamically -->
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Direction Cards Container -->
+            <div class="mb-4 flex items-center justify-between px-1">
+                <h2 class="font-display text-lg sm:text-xl font-bold text-sage-900">
+                    3 Hướng đi & Thử nghiệm nhỏ dành riêng cho bạn
+                </h2>
+                <span class="text-xs text-sage-500 hidden sm:inline">Chọn 1 việc nhỏ nhất để bắt đầu</span>
+            </div>
+
+            <div id="directions-container" class="space-y-4 mb-8">
+                <!-- Direction cards rendered here -->
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pb-6">
+                <button type="button" onclick="regenerateDirections()" class="w-full sm:w-auto px-6 py-3 rounded-2xl glass-pill hover:bg-white text-sage-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    <span>Đổi 3 gợi ý khác</span>
+                </button>
+                <button type="button" onclick="resetApp()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-sage-800 hover:bg-sage-900 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Làm lại từ đầu</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-4xl mx-auto px-4 py-4 text-center text-xs text-sage-500">
+        Compass AI • Không cần biết đích đến cả đời, chỉ cần biết bước nhỏ tiếp theo trong 15 phút.
+    </footer>
+
+    <!-- ==================== 15-MINUTE FOCUS TIMER MODAL ==================== -->
+    <div id="timer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sage-950/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-sage-100 text-center animate-fade-in-up">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold mb-4">
+                <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                <span>Thử nghiệm tập trung 15 phút</span>
+            </div>
+
+            <h3 id="timer-direction-title" class="font-display font-bold text-lg text-sage-900 mb-2">
+                Tên hướng đi
+            </h3>
+            <p id="timer-action-desc" class="text-sm text-sage-600 bg-sage-50 p-3.5 rounded-2xl mb-6 leading-relaxed">
+                Mô tả hành động 15 phút...
+            </p>
+
+            <!-- Digital Countdown -->
+            <div class="my-6">
+                <div id="timer-display" class="font-display text-5xl sm:text-6xl font-bold tracking-tight text-sage-800 tabular-nums">
+                    15:00
+                </div>
+                <p id="timer-status-text" class="text-xs text-sage-500 mt-2">
+                    Thả lỏng vai, tắt bớt thông báo và thử nghiệm không áp lực.
+                </p>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <button id="timer-toggle-btn" onclick="toggleTimerPause()" class="px-6 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm flex items-center gap-2 transition-all">
+                    <i data-lucide="pause" class="w-4 h-4"></i>
+                    <span>Tạm dừng</span>
+                </button>
+                <button onclick="completeTimerEarly()" class="px-5 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold text-sm flex items-center gap-2 transition-all">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Hoàn thành & Lưu</span>
+                </button>
+            </div>
+
+            <button onclick="closeTimerModal()" class="text-xs text-sage-400 hover:text-sage-700 underline">
+                Đóng bộ đếm giờ
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JOURNAL DRAWER (NHẬT KÝ THỬ NGHIỆM) ==================== -->
+    <div id="journal-drawer-overlay" onclick="toggleJournalDrawer(false)" class="fixed inset-0 z-40 hidden bg-sage-950/30 backdrop-blur-xs transition-opacity"></div>
+    <aside id="journal-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-sand-50 shadow-2xl border-l border-sage-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 sm:p-6 border-b border-sage-200/80 bg-white/80 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center">
+                    <i data-lucide="book-heart" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-base text-sage-900">Nhật ký thử nghiệm</h3>
+                    <p class="text-xs text-sage-500">Đánh giá cảm xúc sau khi thử để hiểu mình hơn</p>
+                </div>
+            </div>
+            <button onclick="toggleJournalDrawer(false)" class="p-2 rounded-xl hover:bg-sage-100 text-sage-600 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="journal-list" class="flex-grow overflow-y-auto p-5 space-y-4">
+            <!-- Saved items rendered here -->
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div class="bg-sage-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toast-message">Đã lưu vào nhật ký!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. STATE MANAGEMENT ---
+        const state = {
+            energy: null, // 'low' | 'medium' | 'high'
+            time: null,   // '15 phút' | '30 phút' | '1 tiếng+'
+            currentCardIndex: 0,
+            dislikes: [],
+            slightInterests: [],
+            skipped: [],
+            generatedResult: null,
+            journal: []
+        };
+
+        // 6 Preference Cards for Step 2
+        const preferenceCards = [
+            {
+                id: 'group_work',
+                title: 'Làm việc nhóm, giao tiếp liên tục',
+                desc: 'Trao đổi thường xuyên, họp hành hoặc tương tác trực tiếp với nhiều người.',
+                icon: 'users'
+            },
+            {
+                id: 'numbers_data',
+                title: 'Xử lý số liệu, bảng tính chi tiết',
+                desc: 'Tính toán, thống kê, kiểm tra từng con số hoặc dữ liệu logic.',
+                icon: 'calculator'
+            },
+            {
+                id: 'organizing',
+                title: 'Sắp xếp, dọn dẹp và tối ưu không gian/dữ liệu',
+                desc: 'Phân loại thư mục, dọn bàn làm việc, lên danh sách gọn gàng.',
+                icon: 'folder-kanban'
+            },
+            {
+                id: 'creative_visual',
+                title: 'Sáng tạo hình ảnh, viết lách hoặc thẩm mỹ',
+                desc: 'Vẽ phác thảo, viết tự do, phối màu, chụp ảnh hoặc trang trí.',
+                icon: 'palette'
+            },
+            {
+                id: 'physical_movement',
+                title: 'Vận động chân tay, rời khỏi màn hình',
+                desc: 'Đi bộ, nấu ăn, chăm cây, giãn cơ hoặc làm đồ thủ công.',
+                icon: 'footprints'
+            },
+            {
+                id: 'deep_research',
+                title: 'Nghiên cứu sâu một chủ đề mới lạ',
+                desc: 'Đọc tài liệu, tìm hiểu nguyên lý hoạt động hoặc khám phá kiến thức mới.',
+                icon: 'microscope'
+            }
+        ];
+
+        // Timer variables
+        let timerInterval = null;
+        let timerSecondsLeft = 15 * 60;
+        let timerPaused = false;
+        let activeTimerDirection = null;
+
+        // --- 2. INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            loadJournalFromStorage();
+            setupSwipeGestures();
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2800);
+        }
+
+        // --- 3. STEP 1 LOGIC ---
+        function selectEnergy(level, btnEl) {
+            state.energy = level;
+            document.querySelectorAll('.energy-card').forEach(card => {
+                card.classList.remove('border-sage-600', 'bg-sage-50/90', 'ring-2', 'ring-sage-500/20');
+                card.classList.add('border-sage-100', 'bg-white/70');
+            });
+            btnEl.classList.remove('border-sage-100', 'bg-white/70');
+            btnEl.classList.add('border-sage-600', 'bg-sage-50/90', 'ring-2', 'ring-sage-500/20');
+            checkStep1Ready();
+        }
+
+        function selectTime(timeStr, btnEl) {
+            state.time = timeStr;
+            document.querySelectorAll('.time-pill').forEach(pill => {
+                pill.classList.remove('bg-sage-600', 'text-white', 'border-sage-600', 'shadow-sm');
+                pill.classList.add('bg-white/70', 'text-sage-800', 'border-sage-200');
+            });
+            btnEl.classList.remove('bg-white/70', 'text-sage-800', 'border-sage-200');
+            btnEl.classList.add('bg-sage-600', 'text-white', 'border-sage-600', 'shadow-sm');
+            checkStep1Ready();
+        }
+
+        function checkStep1Ready() {
+            const nextBtn = document.getElementById('btn-to-step-2');
+            nextBtn.disabled = !(state.energy && state.time);
+        }
+
+        function updateStepper(activeStep) {
+            const ind1 = document.getElementById('step-ind-1');
+            const ind2 = document.getElementById('step-ind-2');
+            const ind3 = document.getElementById('step-ind-3');
+            const line1 = document.getElementById('step-line-1');
+            const line2 = document.getElementById('step-line-2');
+
+            if (activeStep === 1) {
+                ind2.classList.add('opacity-50');
+                ind2.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors';
+                ind3.classList.add('opacity-50');
+                ind3.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors';
+                line1.style.width = '0%';
+                line2.style.width = '0%';
+            } else if (activeStep === 2) {
+                ind2.classList.remove('opacity-50');
+                ind2.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors';
+                ind3.classList.add('opacity-50');
+                line1.style.width = '100%';
+                line2.style.width = '0%';
+            } else if (activeStep === 3) {
+                ind2.classList.remove('opacity-50');
+                ind3.classList.remove('opacity-50');
+                ind3.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors';
+                line1.style.width = '100%';
+                line2.style.width = '100%';
+            }
+        }
+
+        function goToStep2() {
+            state.currentCardIndex = 0;
+            state.dislikes = [];
+            state.slightInterests = [];
+            state.skipped = [];
+
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+            document.getElementById('step-2').classList.add('animate-fade-in-up');
+            updateStepper(2);
+            renderCurrentPreferenceCard();
+        }
+
+        function backToStep1() {
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+            updateStepper(1);
+        }
+
+        // --- 4. STEP 2 SWIPE & CARD LOGIC ---
+        function renderCurrentPreferenceCard() {
+            const total = preferenceCards.length;
+            const idx = state.currentCardIndex;
+            const cardData = preferenceCards[idx];
+
+            document.getElementById('card-current-num').textContent = idx + 1;
+            const pct = Math.round(((idx) / total) * 100);
+            document.getElementById('card-percent').textContent = `${pct}%`;
+            document.getElementById('card-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+
+            const cardEl = document.getElementById('swipe-card');
+            cardEl.classList.remove('swipe-left-exit', 'swipe-right-exit', 'swipe-skip-exit');
+            cardEl.style.transform = '';
+            document.getElementById('stamp-avoid').style.opacity = '0';
+            document.getElementById('stamp-interest').style.opacity = '0';
+
+            document.getElementById('card-title').textContent = cardData.title;
+            document.getElementById('card-desc').textContent = cardData.desc;
+            
+            const iconBox = document.getElementById('card-icon-box');
+            iconBox.innerHTML = `<i data-lucide="${cardData.icon}" class="w-8 h-8"></i>`;
+            lucide.createIcons();
+        }
+
+        let isAnimatingCard = false;
+
+        function handleCardChoice(choice) {
+            if (isAnimatingCard) return;
+            isAnimatingCard = true;
+
+            const currentCard = preferenceCards[state.currentCardIndex];
+            const cardEl = document.getElementById('swipe-card');
+
+            if (choice === 'avoid') {
+                state.dislikes.push(currentCard.title);
+                document.getElementById('stamp-avoid').style.opacity = '1';
+                cardEl.classList.add('swipe-left-exit');
+            } else if (choice === 'interest') {
+                state.slightInterests.push(currentCard.title);
+                document.getElementById('stamp-interest').style.opacity = '1';
+                cardEl.classList.add('swipe-right-exit');
+            } else {
+                state.skipped.push(currentCard.title);
+                cardEl.classList.add('swipe-skip-exit');
+            }
+
+            setTimeout(() => {
+                state.currentCardIndex++;
+                isAnimatingCard = false;
+                if (state.currentCardIndex < preferenceCards.length) {
+                    renderCurrentPreferenceCard();
+                } else {
+                    document.getElementById('card-percent').textContent = '100%';
+                    generateDirections();
+                }
+            }, 300);
+        }
+
+        // Touch / Mouse drag gesture support for the preference card
+        function setupSwipeGestures() {
+            const card = document.getElementById('swipe-card');
+            let startX = 0;
+            let currentX = 0;
+            let isDragging = false;
+
+            const onStart = (clientX) => {
+                if (isAnimatingCard) return;
+                isDragging = true;
+                startX = clientX;
+                card.style.transition = 'none';
+            };
+
+            const onMove = (clientX) => {
+                if (!isDragging) return;
+                currentX = clientX - startX;
+                const rotate = currentX * 0.05;
+                card.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
+
+                const stampAvoid = document.getElementById('stamp-avoid');
+                const stampInterest = document.getElementById('stamp-interest');
+                if (currentX < -30) {
+                    stampAvoid.style.opacity = Math.min(1, Math.abs(currentX) / 100);
+                    stampInterest.style.opacity = '0';
+                } else if (currentX > 30) {
+                    stampInterest.style.opacity = Math.min(1, currentX / 100);
+                    stampAvoid.style.opacity = '0';
+                } else {
+                    stampAvoid.style.opacity = '0';
+                    stampInterest.style.opacity = '0';
+                }
+            };
+
+            const onEnd = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                card.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
+
+                if (currentX < -95) {
+                    handleCardChoice('avoid');
+                } else if (currentX > 95) {
+                    handleCardChoice('interest');
+                } else {
+                    card.style.transform = '';
+                    document.getElementById('stamp-avoid').style.opacity = '0';
+                    document.getElementById('stamp-interest').style.opacity = '0';
+                }
+                currentX = 0;
+            };
+
+            card.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+            card.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+            card.addEventListener('touchend', onEnd);
+
+            card.addEventListener('mousedown', (e) => onStart(e.clientX));
+            window.addEventListener('mousemove', (e) => onMove(e.clientX));
+            window.addEventListener('mouseup', onEnd);
+        }
+
+        // --- 5. GEMINI API INTEGRATION & FALLBACK ---
+        async function generateDirections() {
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-loading').classList.remove('hidden');
+            updateStepper(3);
+
+            const energyMap = {
+                low: 'Cạn pin (mệt mỏi, cần sự nhẹ nhàng, ít kích thích)',
+                medium: 'Bình thường (ổn định, có thể tập trung nhẹ nhàng)',
+                high: 'Đầy năng lượng (hào hứng, sẵn sàng khám phá)'
+            };
+
+            const userSummary = `
+Trạng thái hiện tại của người dùng:
+- Mức năng lượng: ${energyMap[state.energy] || state.energy}
+- Thời gian rảnh hiện có: ${state.time}
+- Những điều người dùng NÉ TRÁNH (không thích lúc này): ${state.dislikes.length > 0 ? state.dislikes.join(', ') : 'Không có điều gì đặc biệt'}
+- Những điều người dùng có HỨNG THÚ NHẸ: ${state.slightInterests.length > 0 ? state.slightInterests.join(', ') : 'Chưa rõ, đang để ngỏ'}
+            `.trim();
+
+            const systemPrompt = `Bạn là Compass AI — một chuyên gia tâm lý học hành vi và định hướng cuộc sống theo phương pháp "Designing Your Life" của Đại học Stanford.
+Nhiệm vụ của bạn là giúp một người đang cảm thấy mông lung, không biết mình muốn gì tìm ra 3 hướng đi thử nghiệm nhỏ (low-stakes experiments) cực kỳ nhẹ nhàng, thực tế và không gây áp lực.
+
+Quy tắc bắt buộc:
+1. Ngôn ngữ: Tiếng Việt tự nhiên, ấm áp, chữa lành, đồng cảm và KHÔNG phán xét.
+2. Tôn trọng tuyệt đối những điều người dùng NÉ TRÁNH (không đề xuất việc đòi hỏi thứ họ đang né tránh) và điều chỉnh độ khó theo Mức năng lượng của họ.
+3. Mỗi hướng đi phải đi kèm một "micro_action_15m": một hành động cụ thể, siêu nhỏ có thể làm ngay lập tức trong 15 phút để kiểm chứng cảm giác thực tế thay vì chỉ suy nghĩ trong đầu.
+4. Trả về đúng định dạng JSON theo schema yêu cầu.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userSummary }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            empathy_note: {
+                                type: "STRING",
+                                description: "Một đoạn đồng cảm ngắn gọn (2-3 câu), ấm áp về trạng thái hiện tại của họ."
+                            },
+                            directions: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        title: {
+                                            type: "STRING",
+                                            description: "Tên hướng đi mang tính gợi mở, truyền cảm hứng (VD: Người kiến tạo không gian tĩnh)"
+                                        },
+                                        why_it_fits: {
+                                            type: "STRING",
+                                            description: "Lý do ngắn gọn tại sao hướng này hợp với mức năng lượng và bộ lọc né tránh của họ."
+                                        },
+                                        micro_action_15m: {
+                                            type: "STRING",
+                                            description: "Hành động cụ thể làm ngay trong 15 phút (bắt đầu bằng động từ)."
+                                        },
+                                        reflection_question: {
+                                            type: "STRING",
+                                            description: "Một câu hỏi tự vấn nhẹ nhàng sau khi làm xong để đo lường cảm xúc."
+                                        }
+                                    },
+                                    required: ["title", "why_it_fits", "micro_action_15m", "reflection_question"]
+                                }
+                            }
+                        },
+                        required: ["empathy_note", "directions"]
+                    }
+                }
+            };
+
+            const apiKey = ""; // Canvas environment provides key at runtime
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            try {
+                const data = await fetchWithBackoff(apiUrl, payload, 2);
+                const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawText) throw new Error("Empty AI response");
+                const parsed = JSON.parse(rawText);
+                if (!parsed.directions || parsed.directions.length === 0) throw new Error("Invalid schema");
+                
+                state.generatedResult = parsed;
+                renderStep3(parsed);
+            } catch (err) {
+                // Graceful fallback so the app works 100% smoothly offline or if API limits occur
+                const fallbackData = buildSmartFallback();
+                state.generatedResult = fallbackData;
+                renderStep3(fallbackData);
+            }
+        }
+
+        async function fetchWithBackoff(url, payload, maxRetries = 2) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 14000);
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                        signal: controller.signal
+                    });
+                    clearTimeout(timeoutId);
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    return await response.json();
+                } catch (error) {
+                    if (attempt === maxRetries) throw error;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function buildSmartFallback() {
+            const isLowEnergy = state.energy === 'low';
+            const avoidsGroup = state.dislikes.some(d => d.includes('nhóm'));
+            const likesOrganizing = state.slightInterests.some(d => d.includes('Sắp xếp'));
+            const likesCreative = state.slightInterests.some(d => d.includes('Sáng tạo'));
+            const likesPhysical = state.slightInterests.some(d => d.includes('Vận động'));
+
+            const empathy_note = isLowEnergy
+                ? "Không sao cả nếu hôm nay bạn thấy cạn pin và chưa nhìn rõ con đường phía trước. Khi năng lượng thấp, việc không biết mình muốn gì là phản ứng tự vệ rất tự nhiên của tâm trí. Chúng ta sẽ chỉ thử những bước cực kỳ nhỏ, không cần kết quả hoàn hảo."
+                : "Việc bạn nhận ra mình đang mông lung thực chất là dấu hiệu cho thấy bạn đang muốn sống có chủ đích hơn. Thay vì ngồi đoán xem đam mê là gì, hãy dùng 15 phút tới như một nhà khoa học thử nghiệm xem hoạt động nào mang lại cho bạn cảm giác dễ chịu nhất.";
+
+            const directions = [];
+
+            if (likesOrganizing || avoidsGroup) {
+                directions.push({
+                    title: "Người kiến tạo trật tự & không gian tĩnh",
+                    why_it_fits: "Phù hợp với nhu cầu làm việc độc lập, không ồn ào và giúp bạn lấy lại cảm giác kiểm soát thông qua việc sắp xếp hữu hình.",
+                    micro_action_15m: "Chọn duy nhất 1 góc nhỏ (mặt bàn làm việc, ngăn kéo, hoặc màn hình Desktop) và dọn dẹp, phân loại lại cho thật gọn gàng trong 15 phút.",
+                    reflection_question: "Nhìn không gian vừa gọn lại, tâm trí bạn có thấy nhẹ đi được chút nào không?"
+                });
+            }
+
+            if (likesCreative || isLowEnergy) {
+                directions.push({
+                    title: "Người ghi chép & quan sát tự do",
+                    why_it_fits: "Không đòi hỏi tính toán khô khan hay giao tiếp xã hội; cho phép bạn giải tỏa suy nghĩ rối rắm ra bên ngoài một cách tự nhiên.",
+                    micro_action_15m: "Mở một trang giấy trắng hoặc ứng dụng ghi chú, viết liên tục trong 15 phút về 'Những điều làm mình mệt gần đây' mà không cần chỉnh sửa câu chữ.",
+                    reflection_question: "Sau khi viết ra hết, điều gì hiện lên rõ nhất mà trước đó bạn chưa để ý?"
+                });
+            }
+
+            if (likesPhysical || directions.length < 3) {
+                directions.push({
+                    title: "Người kết nối lại với nhịp điệu cơ thể",
+                    why_it_fits: "Khi đầu óc quá tải vì suy nghĩ, rời khỏi màn hình và vận động nhẹ giúp tái tạo dopamine tự nhiên mà không cần ép buộc.",
+                    micro_action_15m: "Đặt điện thoại ở nhà hoặc để chế độ im lặng, đi bộ chậm quanh khu vực bạn sống trong 15 phút và chỉ tập trung quan sát 5 màu sắc xung quanh.",
+                    reflection_question: "Cơ thể bạn cảm thấy thế nào khi được tạm ngắt kết nối khỏi màn hình?"
+                });
+            }
+
+            if (directions.length < 3) {
+                directions.push({
+                    title: "Người khám phá tri thức vi mô",
+                    why_it_fits: "Kích thích sự tò mò tự nhiên ở quy mô nhỏ, giúp bạn tìm thấy niềm vui từ việc hiểu thêm một điều mới mẻ.",
+                    micro_action_15m: "Chọn một chủ đề bất kỳ bạn từng thoáng tò mò (pha cà phê, tâm lý học, kiến trúc...) và xem/đọc một bài giải thích ngắn trong 15 phút.",
+                    reflection_question: "Chủ đề này có khiến bạn muốn tìm hiểu thêm 15 phút nữa vào ngày mai không?"
+                });
+            }
+
+            return { empathy_note, directions: directions.slice(0, 3) };
+        }
+
+        function regenerateDirections() {
+            generateDirections();
+        }
+
+        // --- 6. RENDER STEP 3 ---
+        function renderStep3(data) {
+            document.getElementById('step-loading').classList.add('hidden');
+            document.getElementById('step-3').classList.remove('hidden');
+
+            document.getElementById('ai-empathy-note').textContent = data.empathy_note;
+
+            const container = document.getElementById('directions-container');
+            container.innerHTML = '';
+
+            const badgeColors = [
+                'bg-sage-100 text-sage-700',
+                'bg-amberSoft-100 text-amberSoft-600',
+                'bg-sky-100 text-sky-700'
+            ];
+
+            data.directions.forEach((dir, index) => {
+                const alreadySaved = state.journal.some(item => item.title === dir.title && item.action === dir.micro_action_15m);
+                const cardHtml = `
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 transition-all hover:shadow-xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeColors[index % badgeColors.length]}">
+                                Hướng gợi ý #${index + 1}
+                            </span>
+                            <span class="text-xs text-sage-500 flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3.5 h-3.5"></i> Thử nghiệm 15 phút
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-sage-900 mb-2">
+                            ${escapeHtml(dir.title)}
+                        </h3>
+
+                        <p class="text-xs sm:text-sm text-sage-600 mb-4 leading-relaxed">
+                            <strong class="text-sage-800 font-semibold">Tại sao phù hợp:</strong> ${escapeHtml(dir.why_it_fits)}
+                        </p>
+
+                        <!-- Micro Action Highlight Box -->
+                        <div class="bg-sage-50/90 border border-sage-200/80 rounded-2xl p-4 mb-4">
+                            <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sage-700 mb-1.5">
+                                <i data-lucide="zap" class="w-3.5 h-3.5 text-amberSoft-500"></i>
+                                <span>Hành động nhỏ ngay bây giờ (15 phút)</span>
+                            </div>
+                            <p class="text-sm font-medium text-sage-900 leading-relaxed">
+                                ${escapeHtml(dir.micro_action_15m)}
+                            </p>
+                        </div>
+
+                        <!-- Reflection Question -->
+                        <div class="flex items-start gap-2 text-xs sm:text-sm text-sage-600 italic mb-5 px-1">
+                            <i data-lucide="help-circle" class="w-4 h-4 text-sage-400 shrink-0 mt-0.5"></i>
+                            <span>Tự vấn sau khi làm: "${escapeHtml(dir.reflection_question)}"</span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2 border-t border-sage-100">
+                            <button type="button" onclick="openTimerModal(${index})" class="flex-1 py-2.5 px-4 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                                <span>Bắt đầu bấm giờ 15 phút</span>
+                            </button>
+
+                            <button type="button" id="save-btn-${index}" onclick="markAsTried(${index})" ${alreadySaved ? 'disabled' : ''} class="py-2.5 px-4 rounded-xl ${alreadySaved ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-white hover:bg-sage-50 text-sage-800 border-sage-200'} border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
+                                <i data-lucide="${alreadySaved ? 'check-circle-2' : 'bookmark-plus'}" class="w-4 h-4"></i>
+                                <span>${alreadySaved ? 'Đã lưu nhật ký' : 'Đánh dấu đã thử'}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+
+            lucide.createIcons();
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // --- 7. 15-MINUTE FOCUS TIMER MODAL ---
+        function openTimerModal(dirIndex) {
+            const dir = state.generatedResult.directions[dirIndex];
+            activeTimerDirection = dir;
+
+            document.getElementById('timer-direction-title').textContent = dir.title;
+            document.getElementById('timer-action-desc').textContent = dir.micro_action_15m;
+
+            timerSecondsLeft = 15 * 60;
+            timerPaused = false;
+            updateTimerDisplay();
+            updatePauseButtonUI();
+
+            const modal = document.getElementById('timer-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (!timerPaused) {
+                    timerSecondsLeft--;
+                    updateTimerDisplay();
+                    if (timerSecondsLeft <= 0) {
+                        clearInterval(timerInterval);
+                        completeTimerEarly();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSecondsLeft / 60);
+            const secs = timerSecondsLeft % 60;
+            document.getElementById('timer-display').textContent = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function toggleTimerPause() {
+            timerPaused = !timerPaused;
+            updatePauseButtonUI();
+        }
+
+        function updatePauseButtonUI() {
+            const btn = document.getElementById('timer-toggle-btn');
+            if (timerPaused) {
+                btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i><span>Tiếp tục</span>`;
+                document.getElementById('timer-status-text').textContent = "Đang tạm dừng. Bạn có thể tiếp tục bất cứ lúc nào.";
+            } else {
+                btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i><span>Tạm dừng</span>`;
+                document.getElementById('timer-status-text').textContent = "Thả lỏng vai, tắt bớt thông báo và thử nghiệm không áp lực.";
+            }
+            lucide.createIcons();
+        }
+
+        function closeTimerModal() {
+            clearInterval(timerInterval);
+            const modal = document.getElementById('timer-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function completeTimerEarly() {
+            clearInterval(timerInterval);
+            if (activeTimerDirection) {
+                saveToJournal(activeTimerDirection);
+                // Update button in step 3 if visible
+                const idx = state.generatedResult.directions.findIndex(d => d.title === activeTimerDirection.title);
+                if (idx !== -1) {
+                    const btn = document.getElementById(`save-btn-${idx}`);
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.className = "py-2.5 px-4 rounded-xl bg-emerald-100 text-emerald-800 border-emerald-200 border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all";
+                        btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Đã lưu nhật ký</span>`;
+                        lucide.createIcons();
+                    }
+                }
+            }
+            closeTimerModal();
+            toggleJournalDrawer(true);
+            showToast("Tuyệt vời! Bạn đã hoàn thành thử nghiệm nhỏ.");
+        }
+
+        // --- 8. JOURNAL / SAVED EXPERIMENTS LOGIC ---
+        function markAsTried(dirIndex) {
+            const dir = state.generatedResult.directions[dirIndex];
+            saveToJournal(dir);
+
+            const btn = document.getElementById(`save-btn-${dirIndex}`);
+            if (btn) {
+                btn.disabled = true;
+                btn.className = "py-2.5 px-4 rounded-xl bg-emerald-100 text-emerald-800 border-emerald-200 border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all";
+                btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Đã lưu nhật ký</span>`;
+                lucide.createIcons();
+            }
+            showToast("Đã lưu vào Nhật ký thử nghiệm!");
+        }
+
+        function saveToJournal(dir) {
+            const exists = state.journal.some(item => item.title === dir.title && item.action === dir.micro_action_15m);
+            if (exists) return;
+
+            const entry = {
+                id: Date.now().toString(),
+                title: dir.title,
+                action: dir.micro_action_15m,
+                reflection: dir.reflection_question,
+                rating: 0,
+                date: new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+            };
+            state.journal.unshift(entry);
+            persistJournal();
+            renderJournalList();
+        }
+
+        function rateJournalEntry(id, stars) {
+            const entry = state.journal.find(item => item.id === id);
+            if (entry) {
+                entry.rating = stars;
+                persistJournal();
+                renderJournalList();
+                showToast(`Đã đánh giá ${stars} sao cho trải nghiệm này!`);
+            }
+        }
+
+        function deleteJournalEntry(id) {
+            state.journal = state.journal.filter(item => item.id !== id);
+            persistJournal();
+            renderJournalList();
+        }
+
+        function persistJournal() {
+            try {
+                localStorage.setItem('compass_ai_journal', JSON.stringify(state.journal));
+            } catch (e) {}
+            document.getElementById('journal-badge').textContent = state.journal.length;
+        }
+
+        function loadJournalFromStorage() {
+            try {
+                const raw = localStorage.getItem('compass_ai_journal');
+                if (raw) {
+                    state.journal = JSON.parse(raw);
+                }
+            } catch (e) {
+                state.journal = [];
+            }
+            document.getElementById('journal-badge').textContent = state.journal.length;
+            renderJournalList();
+        }
+
+        function renderJournalList() {
+            const listEl = document.getElementById('journal-list');
+            if (state.journal.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <div class="w-14 h-14 rounded-2xl bg-sage-100 text-sage-500 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="feather" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-sage-800 text-sm mb-1">Chưa có thử nghiệm nào được lưu</h4>
+                        <p class="text-xs text-sage-500 leading-relaxed">
+                            Sau khi hoàn thành một hành động 15 phút, hãy lưu lại đây và chấm điểm xem bạn thấy dễ chịu hay hứng thú ra sao.
+                        </p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            listEl.innerHTML = state.journal.map(item => {
+                const starsHtml = [1, 2, 3, 4, 5].map(star => `
+                    <button type="button" onclick="rateJournalEntry('${item.id}', ${star})" class="p-1 focus:outline-none transition-transform hover:scale-125" title="${star} sao">
+                        <svg class="w-5 h-5 ${star <= item.rating ? 'text-amber-400 fill-amber-400' : 'text-sage-200'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </button>
+                `).join('');
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 border border-sage-200/80 shadow-xs">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <span class="text-[11px] font-medium text-sage-400">${item.date}</span>
+                            <button onclick="deleteJournalEntry('${item.id}')" class="text-sage-400 hover:text-rose-500 transition-colors" title="Xóa">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        <h4 class="font-display font-bold text-sm text-sage-900 mb-1">${escapeHtml(item.title)}</h4>
+                        <p class="text-xs text-sage-600 mb-3 leading-relaxed">${escapeHtml(item.action)}</p>
+                        
+                        <div class="pt-2.5 border-t border-sage-100 flex items-center justify-between">
+                            <span class="text-xs font-medium text-sage-600">Cảm giác sau khi thử:</span>
+                            <div class="flex items-center">
+                                ${starsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function toggleJournalDrawer(open) {
+            const drawer = document.getElementById('journal-drawer');
+            const overlay = document.getElementById('journal-drawer-overlay');
+            if (open) {
+                renderJournalList();
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // --- 9. RESET APP ---
+        function resetApp() {
+            state.energy = null;
+            state.time = null;
+            state.currentCardIndex = 0;
+            state.dislikes = [];
+            state.slightInterests = [];
+            state.skipped = [];
+
+            document.querySelectorAll('.energy-card').forEach(card => {
+                card.classList.remove('border-sage-600', 'bg-sage-50/90', 'ring-2', 'ring-sage-500/20');
+                card.classList.add('border-sage-100', 'bg-white/70');
+            });
+            document.querySelectorAll('.time-pill').forEach(pill => {
+                pill.classList.remove('bg-sage-600', 'text-white', 'border-sage-600', 'shadow-sm');
+                pill.classList.add('bg-white/70', 'text-sage-800', 'border-sage-200');
+            });
+            document.getElementById('btn-to-step-2').disabled = true;
+
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-loading').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+            updateStepper(1);
+        }
+    </script>
+</body>
+</html>
