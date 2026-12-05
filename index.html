@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compass AI — La bàn định hướng cá nhân</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Be Vietnam Pro -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
@@ -124,14 +121,12 @@
 </head>
 <body class="antialiased selection:bg-sage-200 selection:text-sage-900 flex flex-col justify-between min-h-screen">
 
-    <!-- Ambient Background Blobs -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
         <div class="absolute -top-24 -left-24 w-96 h-96 bg-sage-200/40 rounded-full mix-blend-multiply filter blur-3xl animate-float"></div>
         <div class="absolute top-1/3 -right-24 w-80 h-80 bg-amberSoft-100/60 rounded-full mix-blend-multiply filter blur-3xl animate-float" style="animation-delay: 2.5s;"></div>
         <div class="absolute -bottom-24 left-1/4 w-96 h-96 bg-sage-100/75 rounded-full mix-blend-multiply filter blur-3xl animate-float" style="animation-delay: 4.5s;"></div>
     </div>
 
-    <!-- Header Navigation -->
     <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex items-center justify-between gap-2 z-20">
         <button type="button" onclick="window.resetDemoData()" class="flex items-center gap-2.5 group text-left focus:outline-none">
             <div class="w-10 h-10 rounded-2xl bg-sage-600 text-white flex items-center justify-center shadow-md shadow-sage-600/20 group-hover:scale-105 transition-transform shrink-0">
@@ -153,7 +148,6 @@
         </div>
     </header>
 
-    <!-- Main Mode Switcher -->
     <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-2 z-10">
         <div class="glass-pill p-1.5 rounded-2xl grid grid-cols-3 gap-1.5 max-w-xl mx-auto shadow-xs">
             <button type="button" id="mode-tab-compass" onclick="window.switchTopMode('compass')" class="py-2.5 px-3 rounded-xl bg-sage-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all">
@@ -171,12 +165,8 @@
         </div>
     </div>
 
-    <!-- Main Container -->
     <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-4 flex-grow flex flex-col justify-center">
-
-        <!-- ==================== COMPASS MODE WRAPPER ==================== -->
         <div id="compass-mode-wrapper">
-            <!-- Stepper Progress -->
             <div class="mb-6 flex items-center justify-center gap-2 sm:gap-4">
                 <div class="flex items-center gap-2" id="step-ind-1">
                     <span class="w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors">1</span>
@@ -198,7 +188,6 @@
                 </div>
             </div>
 
-            <!-- ==================== STEP 1: STATE DIAGNOSIS ==================== -->
             <section id="step-1" class="animate-fade-in-up">
                 <div class="glass-card rounded-3xl p-6 sm:p-9">
                     <div class="text-center max-w-lg mx-auto mb-7">
@@ -213,7 +202,6 @@
                         </p>
                     </div>
 
-                    <!-- Energy Selection -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-7">
                         <button type="button" onclick="window.selectEnergy('low', this)" class="energy-card group text-left p-5 rounded-2xl border-2 border-sage-100 bg-white/75 hover:bg-white hover:border-sage-400 transition-all focus:outline-none">
                             <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform">
@@ -240,7 +228,6 @@
                         </button>
                     </div>
 
-                    <!-- Time Available -->
                     <div class="mb-7">
                         <label class="block text-sm font-semibold text-sage-800 mb-3 text-center">
                             Quỹ thời gian rảnh hiện có của bạn:
@@ -258,7 +245,6 @@
                         </div>
                     </div>
 
-                    <!-- Optional Brain Dump Input -->
                     <div class="max-w-lg mx-auto mb-8">
                         <label for="heavy-mind-input" class="text-xs font-semibold text-sage-700 mb-2 flex items-center justify-between">
                             <span>Có điều gì đang làm bạn nặng đầu không? (Không bắt buộc)</span>
@@ -267,7 +253,6 @@
                         <input id="heavy-mind-input" type="text" maxlength="160" placeholder="VD: Phân vân giữa nhiều lựa chọn, chán công việc hiện tại, mất động lực..." class="w-full px-4 py-3 rounded-2xl border border-sage-200 bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500 text-sm text-sage-900 placeholder:text-sage-400 transition-all">
                     </div>
 
-                    <!-- Continue Button -->
                     <div class="flex justify-center">
                         <button type="button" id="btn-to-step-2" onclick="window.goToStep2()" disabled class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-sage-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-sage-600/20 hover:bg-sage-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2">
                             <span>Tiếp tục sang Phễu lọc</span>
@@ -277,7 +262,6 @@
                 </div>
             </section>
 
-            <!-- ==================== STEP 2: ANTI-GOAL FILTER ==================== -->
             <section id="step-2" class="hidden">
                 <div class="glass-card rounded-3xl p-6 sm:p-8">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -362,7 +346,6 @@
                 </div>
             </section>
 
-            <!-- ==================== LOADING STATE ==================== -->
             <section id="step-loading" class="hidden">
                 <div class="glass-card rounded-3xl p-8 sm:p-12 text-center max-w-lg mx-auto">
                     <div class="relative w-20 h-20 mx-auto mb-6 flex items-center justify-center">
@@ -379,7 +362,6 @@
                 </div>
             </section>
 
-            <!-- ==================== STEP 3: 3 TAILORED DIRECTIONS ==================== -->
             <section id="step-3" class="hidden animate-fade-in-up">
                 <div class="glass-card rounded-3xl p-6 sm:p-7 mb-6 border-l-4 border-l-sage-500">
                     <div class="flex items-start gap-3.5">
@@ -426,7 +408,7 @@
                             <i data-lucide="map-pin" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h4 class="font-display font-bold text-sm text-sage-900">Muốn ra ngoài đổi không khí thực tế?</h4>
+                            <h4 class="font-display font-bold text-sm text-sage-900">Muốn đổi không khí ngay lúc này?</h4>
                             <p class="text-xs text-sage-600 mt-0.5">Xem 20 gợi ý không gian và nhịp đổi gió quanh bạn bắt đầu từ 10 m.</p>
                         </div>
                     </div>
@@ -449,7 +431,6 @@
             </section>
         </div>
 
-        <!-- ==================== NEARBY HANGOUTS ("ĐỔI GIÓ GẦN ĐÂY") ==================== -->
         <section id="nearby-mode-wrapper" class="hidden animate-fade-in-up">
             <div class="glass-card rounded-3xl p-6 sm:p-8">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
@@ -460,4 +441,6 @@
                         <h2 class="font-display text-2xl font-bold text-sage-900">
                             Đổi gió gần đây
                         </h2>
-                        <p id="location-status-text" class="text-xs sm:text-sm text-sage-60
+                        <p id="location-status-text" class="text-xs sm:text-sm text-sage-600 mt-1 flex items-center gap-1.5">
+                            <i data-lucide="navigation" class="w-3.5 h-3.5 text-sage-600 shrink-0"></i>
+                            <span>Gợi ý không gian & cách đổi gió linh hoạt quanh bạn, bắt đầu từ
