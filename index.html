@@ -122,7 +122,7 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-sage-200 selection:text-sage-900 flex flex-col justify-between">
+<body class="antialiased selection:bg-sage-200 selection:text-sage-900 flex flex-col justify-between min-h-screen">
 
     <!-- Ambient Background Blobs -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
@@ -144,7 +144,6 @@
         </button>
 
         <div class="flex items-center gap-2">
-            <!-- Journal Button -->
             <button type="button" onclick="window.toggleJournalDrawer(true)" class="glass-pill hover:bg-white transition-all px-3.5 py-2 rounded-2xl flex items-center gap-2 text-xs sm:text-sm font-medium text-sage-800 shadow-xs">
                 <i data-lucide="book-heart" class="w-4 h-4 text-sage-600"></i>
                 <span class="hidden sm:inline">Nhật ký la bàn</span>
@@ -154,7 +153,7 @@
         </div>
     </header>
 
-    <!-- Main Mode Switcher (La bàn định hướng vs Đổi gió gần đây) -->
+    <!-- Main Mode Switcher -->
     <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-2 z-10">
         <div class="glass-pill p-1.5 rounded-2xl grid grid-cols-3 gap-1.5 max-w-xl mx-auto shadow-xs">
             <button type="button" id="mode-tab-compass" onclick="window.switchTopMode('compass')" class="py-2.5 px-3 rounded-xl bg-sage-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all">
@@ -278,7 +277,7 @@
                 </div>
             </section>
 
-            <!-- ==================== STEP 2: ANTI-GOAL FILTER (24-CARD POOL -> 6 RANDOM CARDS) ==================== -->
+            <!-- ==================== STEP 2: ANTI-GOAL FILTER ==================== -->
             <section id="step-2" class="hidden">
                 <div class="glass-card rounded-3xl p-6 sm:p-8">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -291,7 +290,6 @@
                             </h2>
                         </div>
 
-                        <!-- Shuffle Random Deck Button -->
                         <button type="button" onclick="window.shuffleNewQuestionDeck(true)" class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-2xl bg-sage-100/85 hover:bg-sage-200/85 text-sage-800 text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95" title="Bốc ngẫu nhiên 6 thẻ mới từ kho 24 tình huống">
                             <i data-lucide="shuffle" class="w-3.5 h-3.5 text-sage-700"></i>
                             <span>Đổi bộ thẻ</span>
@@ -302,7 +300,6 @@
                         Vuốt sang trái (<strong class="text-rose-600">Né tránh</strong>), vuốt sang phải (<strong class="text-emerald-700">Hứng thú nhẹ</strong>), bấm nút hoặc dùng phím mũi tên ← / →.
                     </p>
 
-                    <!-- Card Progress -->
                     <div class="max-w-md mx-auto mb-5">
                         <div class="flex justify-between text-xs font-medium text-sage-600 mb-1.5">
                             <span>Thẻ <span id="card-current-num">1</span> / 6 <span class="text-sage-400">(Ngẫu nhiên từ 24 thẻ)</span></span>
@@ -313,12 +310,10 @@
                         </div>
                     </div>
 
-                    <!-- Swipeable Card Stage -->
                     <div class="relative max-w-md mx-auto h-64 sm:h-72 flex items-center justify-center mb-6">
                         <div class="absolute w-[92%] h-[92%] bg-white/55 rounded-3xl border border-sage-200/60 translate-y-3 scale-95 pointer-events-none"></div>
 
                         <div id="swipe-card" class="swipe-card relative w-full h-full bg-white rounded-3xl border border-sage-200 shadow-xl shadow-sage-900/5 p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-grab active:cursor-grabbing">
-                            <!-- Stamp Overlays -->
                             <div id="stamp-avoid" class="opacity-0 transition-opacity absolute top-5 left-5 border-2 border-rose-400 text-rose-500 font-bold text-xs px-2.5 py-1 rounded-lg -rotate-12 uppercase tracking-wider pointer-events-none">
                                 Né tránh
                             </div>
@@ -342,7 +337,6 @@
                         </div>
                     </div>
 
-                    <!-- Bottom Action Buttons -->
                     <div class="max-w-md mx-auto grid grid-cols-3 gap-2.5 sm:gap-3">
                         <button type="button" onclick="window.swipeCard('avoid')" class="py-3.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all active:scale-95">
                             <i data-lucide="x-circle" class="w-4 h-4 text-rose-500"></i>
@@ -387,7 +381,6 @@
 
             <!-- ==================== STEP 3: 3 TAILORED DIRECTIONS ==================== -->
             <section id="step-3" class="hidden animate-fade-in-up">
-                <!-- Empathy Note Card -->
                 <div class="glass-card rounded-3xl p-6 sm:p-7 mb-6 border-l-4 border-l-sage-500">
                     <div class="flex items-start gap-3.5">
                         <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 mt-0.5">
@@ -402,7 +395,6 @@
                     </div>
                 </div>
 
-                <!-- Fun cheer -->
                 <div class="glass-card rounded-3xl p-5 sm:p-6 mb-6 bg-amberSoft-50/60 border border-amberSoft-200/80">
                     <div class="flex items-start gap-3.5">
                         <div class="w-10 h-10 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center shrink-0">
@@ -419,7 +411,6 @@
                     </div>
                 </div>
 
-                <!-- Section Heading -->
                 <div class="mb-4 flex items-center justify-between px-1">
                     <h2 class="font-display text-lg sm:text-xl font-bold text-sage-900">
                         3 Thử nghiệm nhỏ 15 phút dành cho bạn
@@ -427,10 +418,8 @@
                     <span class="text-xs text-sage-500 hidden sm:inline">Chọn 1 việc nhẹ nhất để thử ngay</span>
                 </div>
 
-                <!-- 3 Direction Cards -->
                 <div id="directions-container" class="space-y-4 mb-6"></div>
 
-                <!-- Shortcut to Nearby Hangouts -->
                 <div class="glass-card rounded-3xl p-5 mb-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-amberSoft-200/80 bg-amberSoft-50/45">
                     <div class="flex items-start gap-3">
                         <div class="w-10 h-10 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center shrink-0">
@@ -438,7 +427,7 @@
                         </div>
                         <div>
                             <h4 class="font-display font-bold text-sm text-sage-900">Muốn ra ngoài đổi không khí thực tế?</h4>
-                            <p class="text-xs text-sage-600 mt-0.5">Khám phá quán ăn, khu vui chơi và cảnh đẹp gần đây theo vị trí của bạn.</p>
+                            <p class="text-xs text-sage-600 mt-0.5">Khám phá 20 địa điểm ăn uống, vui chơi và cảnh đẹp gần đây theo vị trí của bạn.</p>
                         </div>
                     </div>
                     <button type="button" onclick="window.switchTopMode('nearby')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amberSoft-500 hover:bg-amberSoft-600 text-white font-semibold text-xs sm:text-sm shrink-0 transition-all flex items-center justify-center gap-1.5">
@@ -447,7 +436,6 @@
                     </button>
                 </div>
 
-                <!-- Bottom Actions -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pb-6">
                     <button type="button" onclick="window.generateDirections()" class="w-full sm:w-auto px-6 py-3 rounded-2xl glass-pill hover:bg-white text-sage-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
@@ -467,2483 +455,716 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                     <div>
                         <span class="inline-block px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold tracking-wide mb-2">
-                            La bàn ngoài đời thực • Quanh đây
+                            La bàn ngoài đời thực • Tối đa 20 địa điểm quanh đây
                         </span>
                         <h2 class="font-display text-2xl font-bold text-sage-900">
                             Đổi gió gần đây
                         </h2>
                         <p id="location-status-text" class="text-xs sm:text-sm text-sage-600 mt-1 flex items-center gap-1.5">
                             <i data-lucide="navigation" class="w-3.5 h-3.5 text-sage-600 shrink-0"></i>
-                            <span>Mặc định tại Vĩnh Tân, TP. Hồ Chí Minh • Bấm "Lấy vị trí của tôi" để sắp xếp theo khoảng cách thực tế.</span>
+                            <span>Mặc định tại Vĩnh Tân, TP. Hồ Chí Minh • Bấm "Lấy vị trí của tôi" để quét 20 địa điểm gần bạn.</span>
                         </p>
                     </div>
 
-                    <button type="button" id="btn-get-location" onclick="window.requestUserLocation()" class="px-4 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-sage-600/20 flex items-center justify-center gap-2 shrink-0 transition-all active:scale-95">
-                        <i data-lucide="locate-fixed" class="w-4 h-4"></i>
-                        <span>Lấy vị trí của tôi</span>
-                    </button>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="window.fetchNearbyPlaces(true)" class="px-3.5 py-3 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95" title="Tải lại danh sách 20 địa điểm">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            <span class="hidden sm:inline">Làm mới</span>
+                        </button>
+                        <button type="button" id="btn-get-location" onclick="window.requestUserLocation()" class="px-4 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-sage-600/20 flex items-center justify-center gap-2 transition-all active:scale-95">
+                            <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+                            <span>Lấy vị trí của tôi</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- 3 Sub-tabs: Quán ăn, Khu vui chơi, Cảnh đẹp -->
+                <!-- Category Sub-tabs -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
-                    <button type="button" id="subtab-drink" onclick="window.switchExploreCategory('drink')" class="nearby-subtab py-2.5 px-2.5 rounded-xl bg-white text-sage-900 font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all">
-                        <i data-lucide="cup-soda" class="w-3.5 h-3.5 text-sky-600 shrink-0"></i>
-                        <span>Thức uống</span>
+                    <button type="button" id="subtab-drink" onclick="window.switchNearbyCategory('drink')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="coffee" class="w-3.5 h-3.5"></i>
+                        <span>Đồ uống</span>
                     </button>
-                    <button type="button" id="subtab-food" onclick="window.switchExploreCategory('food')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="utensils" class="w-3.5 h-3.5 text-amberSoft-600 shrink-0"></i>
+                    <button type="button" id="subtab-food" onclick="window.switchNearbyCategory('food')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
                         <span>Quán ăn</span>
                     </button>
-                    <button type="button" id="subtab-play" onclick="window.switchExploreCategory('play')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-sage-600 shrink-0"></i>
-                        <span>Khu vui chơi</span>
+                    <button type="button" id="subtab-play" onclick="window.switchNearbyCategory('play')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Vui chơi</span>
                     </button>
-                    <button type="button" id="subtab-scenic" onclick="window.switchExploreCategory('scenic')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="trees" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                    <button type="button" id="subtab-scenery" onclick="window.switchNearbyCategory('scenery')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="camera" class="w-3.5 h-3.5"></i>
                         <span>Cảnh đẹp</span>
                     </button>
-                    <button type="button" id="subtab-cinema" onclick="window.switchExploreCategory('cinema')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="clapperboard" class="w-3.5 h-3.5 text-rose-500 shrink-0"></i>
-                        <span>Rạp phim</span>
+                    <button type="button" id="subtab-chill" onclick="window.switchNearbyCategory('chill')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="wind" class="w-3.5 h-3.5"></i>
+                        <span>Thư giãn</span>
                     </button>
-                    <button type="button" id="subtab-solo_stay" onclick="window.switchExploreCategory('solo_stay')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="bed-single" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>
-                        <span>Nhà nghỉ 1 mình</span>
+                    <button type="button" id="subtab-walk" onclick="window.switchNearbyCategory('walk')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="footprints" class="w-3.5 h-3.5"></i>
+                        <span>Dạo bộ</span>
                     </button>
-                    <button type="button" id="subtab-gaming" onclick="window.switchExploreCategory('gaming')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="monitor" class="w-3.5 h-3.5 text-purple-600 shrink-0"></i>
-                        <span>Quán game</span>
+                    <button type="button" id="subtab-explore" onclick="window.switchNearbyCategory('explore')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                        <span>Khám phá</span>
                     </button>
                 </div>
 
-                <!-- Places List Container -->
-                <div id="nearby-places-list" class="space-y-3.5"></div>
+                <!-- Status / Count Bar -->
+                <div class="flex items-center justify-between text-xs text-sage-600 mb-4 px-1">
+                    <span id="nearby-count-label">Đang tải địa điểm...</span>
+                    <span id="nearby-source-label" class="text-sage-400">Sắp xếp theo khoảng cách</span>
+                </div>
+
+                <!-- Places Grid -->
+                <div id="nearby-places-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
             </div>
         </section>
 
-        <!-- ==================== GAMES ("GIẢI TỎA") ==================== -->
+        <!-- ==================== GAMES / CALMING MODE ("GIẢI TỎA") ==================== -->
         <section id="games-mode-wrapper" class="hidden animate-fade-in-up">
-            <div class="glass-card rounded-3xl p-6 sm:p-8">
-                <div class="flex items-start justify-between gap-3 mb-5">
-                    <div>
-                        <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-semibold tracking-wide mb-2">Góc thư giãn • Không điểm số, không áp lực</span>
-                        <h2 class="font-display text-2xl font-bold text-sage-900">Giải tỏa nhẹ nhàng</h2>
-                        <p class="text-xs sm:text-sm text-sage-600 mt-1">Chơi 3–5 phút để đầu óc nhẹ lại, rồi quay về La bàn.</p>
+            <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-semibold tracking-wide mb-2">
+                    Góc hạ nhiệt tâm trí
+                </span>
+                <h2 class="font-display text-2xl font-bold text-sage-900 mb-2">
+                    Thở chậm 60 giây cùng La bàn
+                </h2>
+                <p class="text-sm text-sage-600 max-w-md mx-auto mb-6">
+                    Khi đầu óc quá tải, hãy thả lỏng vai, hít vào 4 giây, giữ 4 giây và thở ra 6 giây.
+                </p>
+
+                <div class="max-w-xs mx-auto my-6 flex flex-col items-center">
+                    <div id="breath-circle" class="w-36 h-36 rounded-full bg-sage-100 border-4 border-sage-400 flex flex-col items-center justify-center transition-all duration-1000 shadow-inner">
+                        <span id="breath-phase" class="font-display font-bold text-base text-sage-800">Sẵn sàng</span>
+                        <span id="breath-timer" class="text-xs text-sage-500 mt-1">Bấm Bắt đầu</span>
                     </div>
-                    <button type="button" id="game-sound-btn" onclick="window.toggleGameSound()" class="shrink-0 px-3 py-2 rounded-2xl glass-pill text-xs font-semibold text-sage-800 flex items-center gap-1.5">
-                        <span id="game-sound-label">🔊 Âm thanh: Bật</span>
+                    <button type="button" id="btn-toggle-breath" onclick="window.toggleBreathing()" class="mt-6 px-6 py-2.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm transition-all">
+                        Bắt đầu thở nhịp
                     </button>
                 </div>
-        
-                <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
-                    <button type="button" id="gametab-bubble" onclick="window.switchGame('bubble')" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition-all">🫧 Nổ bong bóng</button>
-                    <button type="button" id="gametab-memory" onclick="window.switchGame('memory')" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition-all">🃏 Lật thẻ</button>
-                    <button type="button" id="gametab-breath" onclick="window.switchGame('breath')" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition-all">🌬️ Hít thở</button>
-                </div>
-        
-                <div id="game-stage" class="min-h-[320px]"></div>
             </div>
         </section>
-
     </main>
 
-    <!-- Footer -->
-    <footer class="w-full max-w-4xl mx-auto px-4 py-4 text-center text-xs text-sage-500">
-        Compass AI • Không cần nhìn thấy cả con đường, chỉ cần thử bước nhỏ 15 phút tiếp theo.
-    </footer>
-
-    <!-- ==================== GEMINI API KEY SETTINGS MODAL ==================== -->
-    <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sage-950/40 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-sage-100 animate-fade-in-up">
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center">
-                        <i data-lucide="key-round" class="w-5 h-5"></i>
+    <!-- Journal Drawer -->
+    <div id="journal-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="window.toggleJournalDrawer(false)" class="fixed inset-0 bg-sage-900/30 backdrop-blur-xs"></div>
+        <div class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-sage-100 mb-5">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="book-heart" class="w-5 h-5 text-sage-600"></i>
+                        <h3 class="font-display font-bold text-lg text-sage-900">Nhật ký la bàn</h3>
                     </div>
-                    <h3 class="font-display font-bold text-lg text-sage-900">Cài đặt Gemini API Key</h3>
-                </div>
-                <button type="button" onclick="window.closeSettingsModal()" class="p-1.5 rounded-xl hover:bg-sage-100 text-sage-500">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <p class="text-xs sm:text-sm text-sage-600 leading-relaxed mb-4">
-                Khi chưa có API Key, ứng dụng chạy ở <strong>Chế độ Demo thông minh</strong>. Bạn có thể dán Gemini API Key miễn phí để AI phân tích sâu sắc hơn. Key chỉ được lưu cục bộ trong trình duyệt của bạn.
-            </p>
-
-            <div class="bg-sage-50 rounded-2xl p-3.5 mb-4 text-xs text-sage-700 space-y-1.5 border border-sage-200/70">
-                <p class="font-semibold text-sage-900">Lấy Key miễn phí tại Google AI Studio:</p>
-                <ol class="list-decimal list-inside space-y-1 text-sage-600">
-                    <li>Truy cập <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-sage-700 font-semibold underline hover:text-sage-900">Google AI Studio</a>.</li>
-                    <li>Tạo API Key và sao chép mã <code>AIza...</code></li>
-                    <li>Dán vào ô bên dưới rồi bấm <strong>Lưu cài đặt</strong>.</li>
-                </ol>
-            </div>
-
-            <div class="mb-5">
-                <label for="api-key-input" class="block text-xs font-semibold text-sage-800 mb-1.5">Gemini API Key</label>
-                <input id="api-key-input" type="password" placeholder="AIzaSy..." class="w-full px-4 py-2.5 rounded-xl border border-sage-200 focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500 text-sm font-mono">
-            </div>
-
-            <div class="flex items-center justify-between gap-2">
-                <button type="button" onclick="window.clearApiKey()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors">
-                    Xóa Key (Dùng Demo)
-                </button>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="window.closeSettingsModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-sage-600 hover:bg-sage-100 transition-colors">
-                        Đóng
-                    </button>
-                    <button type="button" onclick="window.saveSettings()" class="px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold shadow-sm transition-all">
-                        Lưu cài đặt
+                    <button type="button" onclick="window.toggleJournalDrawer(false)" class="p-2 rounded-xl hover:bg-sage-100 text-sage-600">
+                        <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
+                <div id="journal-list" class="space-y-3"></div>
             </div>
-        </div>
-    </div>
-
-    <!-- ==================== 15-MINUTE FOCUS TIMER & REFLECTION MODAL ==================== -->
-    <div id="timer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sage-950/40 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-sage-100 text-center animate-fade-in-up max-h-[92vh] overflow-y-auto">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold mb-3">
-                <i data-lucide="timer" class="w-3.5 h-3.5"></i>
-                <span>Đồng hồ tập trung 15 phút</span>
-            </div>
-
-            <h3 id="timer-direction-title" class="font-display font-bold text-lg text-sage-900 mb-2">
-                Tên hướng đi
-            </h3>
-            <p id="timer-action-desc" class="text-xs sm:text-sm text-sage-600 bg-sage-50 p-3.5 rounded-2xl mb-5 leading-relaxed">
-                Mô tả hành động 15 phút...
-            </p>
-
-            <!-- Countdown Display -->
-            <div class="my-4">
-                <div id="timer-display" class="font-display text-5xl sm:text-6xl font-bold tracking-tight text-sage-800 tabular-nums">
-                    15:00
-                </div>
-                <p id="timer-status-text" class="text-xs text-sage-500 mt-1.5">
-                    Thả lỏng vai và thử nghiệm nhẹ nhàng, không cần hoàn hảo.
-                </p>
-            </div>
-
-            <!-- Start / Pause / Reset Controls -->
-            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-                <button type="button" onclick="window.adjustTimerMinutes(-5)" class="px-3 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 font-semibold text-xs border border-sage-200/80 transition-all" title="Giảm 5 phút">
-                    -5p
-                </button>
-                <button type="button" id="timer-toggle-btn" onclick="window.toggleTimer()" class="px-5 py-2.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all">
-                    <i data-lucide="pause" class="w-4 h-4"></i>
-                    <span>Tạm dừng</span>
-                </button>
-                <button type="button" onclick="window.resetTimer()" class="px-4 py-2.5 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Đặt lại 15:00">
-                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                    <span>Đặt lại</span>
-                </button>
-                <button type="button" onclick="window.adjustTimerMinutes(5)" class="px-3 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 font-semibold text-xs border border-sage-200/80 transition-all" title="Thêm 5 phút">
-                    +5p
-                </button>
-            </div>
-
-            <!-- 1-5 Star Rating + Reflection Note -->
-            <div class="border-t border-sage-100 pt-4 text-left">
-                <label class="block text-xs font-semibold text-sage-800 mb-1.5 text-center">
-                    Đánh giá cảm giác của bạn (1 - 5 sao) & ghi chú ngắn:
-                </label>
-                <div id="modal-star-picker" class="flex items-center justify-center gap-1 mb-3"></div>
-                <input id="modal-reflection-note" type="text" maxlength="140" placeholder="Ghi chú cảm nhận sau thử nghiệm (VD: Thấy nhẹ đầu hơn...)" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-200 text-xs sm:text-sm text-sage-900 placeholder:text-sage-400 focus:outline-none focus:border-sage-500 mb-4">
-
-                <button type="button" onclick="window.saveReflectionLog()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
-                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                    <span>Lưu vào Nhật ký la bàn</span>
-                </button>
-            </div>
-
-            <button type="button" onclick="window.closeTimerModal()" class="mt-4 text-xs text-sage-400 hover:text-sage-700 underline">
-                Đóng cửa sổ
+            <button type="button" onclick="window.clearJournal()" class="mt-6 w-full py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition-all">
+                Xóa toàn bộ nhật ký
             </button>
         </div>
     </div>
-
-    <!-- ==================== COMPASS JOURNAL DRAWER ==================== -->
-    <div id="journal-drawer-overlay" onclick="window.toggleJournalDrawer(false)" class="fixed inset-0 z-40 hidden bg-sage-950/30 backdrop-blur-xs transition-opacity"></div>
-    <aside id="journal-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-sand-50 shadow-2xl border-l border-sage-200 transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="p-5 sm:p-6 border-b border-sage-200/80 bg-white/85 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center">
-                    <i data-lucide="book-heart" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <h3 class="font-display font-bold text-base text-sage-900">Nhật ký la bàn</h3>
-                    <p class="text-xs text-sage-500">Lưu trữ thử nghiệm, sao đánh giá & ghi chú</p>
-                </div>
-            </div>
-            <button type="button" onclick="window.toggleJournalDrawer(false)" class="p-2 rounded-xl hover:bg-sage-100 text-sage-600 transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-        </div>
-
-        <div id="journal-list" class="flex-grow overflow-y-auto p-5 space-y-4"></div>
-    </aside>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
         <div class="bg-sage-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2">
-            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
-            <span id="toast-message">Đã lưu!</span>
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toast-text">Đã cập nhật</span>
         </div>
     </div>
 
-    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
     <script>
-        // ============================================================
-        // DÀNH CHO CHỦ TRANG (chỉ làm 1 lần): dán Google Maps API Key vào giữa hai dấu nháy bên dưới
-        // để mọi người dùng đều thấy quán đầy đủ kèm ảnh thật, đánh giá, giờ mở cửa.
-        // Để trống = trang tự dùng dữ liệu bản đồ miễn phí (ít quán hơn).
-        // ============================================================
-        const GOOGLE_PLACES_API_KEY = '';
+        (function () {
+            const DEFAULT_COORDS = { lat: 10.8700, lon: 106.8030, label: 'Vĩnh Tân, TP. Hồ Chí Minh' };
 
-        // --- 1. 24-CARD POOL FOR ANTI-GOAL FILTER ---
-        const MASTER_CARD_POOL = [
-            // Giao tiếp & Con người
-            { id: 'group_comm', category: 'Giao tiếp & Con người', title: 'Họp hành, trao đổi nhóm liên tục', desc: 'Tương tác trực tiếp, thảo luận hoặc làm việc cùng nhiều người.', icon: 'users', tag: 'social' },
-            { id: 'solo_deep', category: 'Giao tiếp & Con người', title: 'Làm việc độc lập trong không gian yên tĩnh', desc: 'Tự mình xử lý công việc từ đầu đến cuối mà không bị ai làm phiền.', icon: 'headphones', tag: 'solo' },
-            { id: 'helping_1on1', category: 'Giao tiếp & Con người', title: 'Lắng nghe và hỗ trợ 1-1 cho người khác', desc: 'Chia sẻ kinh nghiệm, giải đáp thắc mắc hoặc giúp một người tháo gỡ vấn đề.', icon: 'heart-handshake', tag: 'empathy' },
-            { id: 'persuasion', category: 'Giao tiếp & Con người', title: 'Thuyết phục, đàm phán hoặc bán hàng', desc: 'Trình bày ý tưởng để người khác đồng thuận hoặc ra quyết định.', icon: 'megaphone', tag: 'social' },
-
-            // Tư duy & Dữ liệu
-            { id: 'numbers_excel', category: 'Tư duy & Dữ liệu', title: 'Xử lý con số, bảng tính và thống kê', desc: 'Làm việc với dữ liệu định lượng, tài chính hoặc kiểm tra độ chính xác.', icon: 'calculator', tag: 'logic' },
-            { id: 'deep_research', category: 'Tư duy & Dữ liệu', title: 'Đào sâu nghiên cứu một chủ đề mới lạ', desc: 'Đọc tài liệu, tìm hiểu nguyên lý vận hành của một lĩnh vực chưa biết.', icon: 'microscope', tag: 'curiosity' },
-            { id: 'problem_solving', category: 'Tư duy & Dữ liệu', title: 'Gỡ rối một bài toán kỹ thuật hoặc quy trình', desc: 'Tìm nguyên nhân gốc rễ của sự cố và sửa cho nó chạy trơn tru.', icon: 'wrench', tag: 'logic' },
-            { id: 'strategic_plan', category: 'Tư duy & Dữ liệu', title: 'Lập kế hoạch tổng thể và chia nhỏ mục tiêu', desc: 'Vẽ lộ trình các bước cần làm từ bức tranh lớn đến hành động nhỏ.', icon: 'map', tag: 'organize' },
-
-            // Sáng tạo & Thẩm mỹ
-            { id: 'visual_design', category: 'Sáng tạo & Thẩm mỹ', title: 'Chỉnh sửa hình ảnh, màu sắc hoặc bố cục', desc: 'Thiết kế slide, chụp ảnh, phối màu hoặc làm đẹp một sản phẩm thị giác.', icon: 'palette', tag: 'creative' },
-            { id: 'writing_words', category: 'Sáng tạo & Thẩm mỹ', title: 'Viết lách, kể chuyện hoặc ghi chép tự do', desc: 'Diễn đạt suy nghĩ thành câu chữ, viết blog, nhật ký hoặc nội dung ngắn.', icon: 'pen-tool', tag: 'creative' },
-            { id: 'brainstorm_wild', category: 'Sáng tạo & Thẩm mỹ', title: 'Nghĩ ý tưởng mới không giới hạn khuôn khổ', desc: 'Động não tự do, thử nghiệm những cách làm khác lạ chưa từng có.', icon: 'lightbulb', tag: 'creative' },
-            { id: 'curating_content', category: 'Sáng tạo & Thẩm mỹ', title: 'Sưu tầm và tổng hợp những điều hay ho', desc: 'Chọn lọc bài viết, nhạc, phim hoặc tài nguyên hữu ích thành bộ sưu tập.', icon: 'library', tag: 'curiosity' },
-
-            // Trật tự & Hệ thống
-            { id: 'declutter_space', category: 'Trật tự & Hệ thống', title: 'Dọn dẹp, sắp xếp lại không gian xung quanh', desc: 'Thu gọn bàn làm việc, tủ đồ, phòng ốc cho ngăn nắp và thoáng đãng.', icon: 'sparkles', tag: 'organize' },
-            { id: 'digital_cleanup', category: 'Trật tự & Hệ thống', title: 'Phân loại tệp tin, email và ghi chú số', desc: 'Xóa rác điện thoại, sắp xếp thư mục máy tính theo hệ thống rõ ràng.', icon: 'folder-kanban', tag: 'organize' },
-            { id: 'routine_checklist', category: 'Trật tự & Hệ thống', title: 'Làm theo danh sách việc rõ ràng từng bước', desc: 'Có sẵn hướng dẫn cụ thể, chỉ cần làm tuần tự và đánh dấu hoàn thành.', icon: 'list-checks', tag: 'organize' },
-            { id: 'optimizing_speed', category: 'Trật tự & Hệ thống', title: 'Cải tiến cách làm cũ cho nhanh và gọn hơn', desc: 'Tìm mẹo, công cụ hoặc lối tắt giúp tiết kiệm thời gian lặp lại.', icon: 'zap', tag: 'logic' },
-
-            // Cơ thể & Đời sống
-            { id: 'away_from_screen', category: 'Cơ thể & Đời sống', title: 'Rời xa màn hình và vận động ngoài trời', desc: 'Đi bộ, hít thở không khí, giãn cơ hoặc thay đổi không gian vật lý.', icon: 'footprints', tag: 'physical' },
-            { id: 'hands_on_craft', category: 'Cơ thể & Đời sống', title: 'Làm việc thủ công bằng đôi tay', desc: 'Nấu một món đơn giản, pha chế, chăm cây hoặc lắp ráp đồ vật.', icon: 'sprout', tag: 'physical' },
-            { id: 'new_environment', category: 'Cơ thể & Đời sống', title: 'Đổi sang một quán cà phê hoặc góc ngồi mới', desc: 'Thoát khỏi sự quen thuộc nhàm chán bằng việc thay đổi bối cảnh xung quanh.', icon: 'coffee', tag: 'physical' },
-            { id: 'sensory_relax', category: 'Cơ thể & Đời sống', title: 'Nghe nhạc không lời và nghỉ ngơi chủ động', desc: 'Cho phép não bộ tạm dừng tiếp nhận thông tin mới trong vài chục phút.', icon: 'music', tag: 'rest' },
-
-            // Nhịp độ & Áp lực
-            { id: 'tight_deadline', category: 'Nhịp độ & Áp lực', title: 'Chạy đua với thời hạn gấp rút, nhịp độ cao', desc: 'Làm việc dưới áp lực thời gian nhanh và cần phản ứng tức thì.', icon: 'flame', tag: 'fast_pace' },
-            { id: 'slow_no_kpi', category: 'Nhịp độ & Áp lực', title: 'Thử nghiệm chậm rãi, không chấm điểm đúng sai', desc: 'Làm một việc chỉ để xem cảm giác thế nào mà không cần tạo ra kết quả.', icon: 'feather', tag: 'rest' },
-            { id: 'leading_decision', category: 'Nhịp độ & Áp lực', title: 'Đứng ra điều phối và chịu trách nhiệm quyết định', desc: 'Làm người dẫn dắt, phân công và chốt phương án cho cả nhóm.', icon: 'crown', tag: 'social' },
-            { id: 'learning_skill', category: 'Nhịp độ & Áp lực', title: 'Học thử một kỹ năng mới ở mức nhập môn', desc: 'Xem video hướng dẫn cơ bản và thực hành ngay một thao tác đầu tiên.', icon: 'graduation-cap', tag: 'curiosity' }
-        ];
-
-        // --- 2. NEARBY PLACES DATA (DEFAULT: VĨNH TÂN, TP. HỒ CHÍ MINH) ---
-        const DEFAULT_BASE_COORDS = { lat: 11.0667, lng: 106.7167 };
-
-        function createFallbackThumbDataUrl(label, bgHex, accentHex) {
-            const safeLabel = String(label || 'Compass AI').slice(0, 26).replace(/[<>&"]/g, '');
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
-                <defs>
-                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="${bgHex}"/>
-                        <stop offset="100%" stop-color="${accentHex}"/>
-                    </linearGradient>
-                </defs>
-                <rect width="320" height="200" rx="18" fill="url(#g)"/>
-                <circle cx="270" cy="42" r="36" fill="rgba(255,255,255,0.16)"/>
-                <circle cx="52" cy="168" r="46" fill="rgba(255,255,255,0.12)"/>
-                <text x="20" y="174" font-family="sans-serif" font-size="14" font-weight="700" fill="#ffffff">${safeLabel}</text>
-            </svg>`;
-            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-        }
-
-        const NEARBY_PLACES_DB = {
-            drink: [
-                {
-                    name: 'Trà Sữa 60s',
-                    lat: 11.072,
-                    lng: 106.745,
-                    address: '14 Nguyễn Văn Thành, Ấp 3, Tân Bình, Tân Uyên',
-                    rating: 'Chưa có dữ liệu',
-                    hours: 'Xem giờ trên Google Maps',
-                    note: 'Tiệm trà sữa ở khu vực Tân Bình, Tân Uyên, phù hợp khi muốn đi xa hơn một chút.',
-                    image: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Trà Sữa 60s', '#db2777', '#831843'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tr%C3%A0%20S%E1%BB%AFa%2060s%2014%20Nguy%E1%BB%85n%20V%C4%83n%20Th%C3%A0nh%20T%C3%A2n%20B%C3%ACnh%20T%C3%A2n%20Uy%C3%AAn'
-                },
-                {
-                    name: 'Effoc Cafe — AEON Mall Bình Dương',
-                    lat: 10.9355,
-                    lng: 106.7145,
-                    address: 'S-22, Tầng 2 AEON Mall Bình Dương, 1 Đại lộ Bình Dương, Thuận Giao',
-                    rating: 'Chưa có dữ liệu',
-                    hours: 'Theo giờ mở cửa AEON Mall',
-                    note: 'Quán cà phê trong trung tâm thương mại, mát mẻ, tiện kết hợp dạo mua sắm hoặc xem phim.',
-                    image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Effoc Cafe', '#78350f', '#292524'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Effoc%20Cafe%20AEON%20Mall%20B%C3%ACnh%20D%C6%B0%C6%A1ng'
-                },
-                {
-                    name: 'The Tín Coffee Tea',
-                    lat: 10.94,
-                    lng: 106.704,
-                    address: '222/3 Khu phố Thạnh Hòa B, đường 22 tháng 12, An Thạnh, Thuận An',
-                    rating: 'Chưa có dữ liệu',
-                    hours: 'Xem giờ trên Google Maps',
-                    note: 'Quán cà phê view đẹp ở rìa Thuận An, có cả cà phê phin lẫn cà phê pha máy.',
-                    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('The Tín Coffee Tea', '#b45309', '#78350f'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=The%20T%C3%ADn%20Coffee%20Tea%20222/3%20Th%E1%BA%A1nh%20H%C3%B2a%20B%20An%20Th%E1%BA%A1nh%20Thu%E1%BA%ADn%20An'
-                },
-                {
-                    name: 'Nâu Trà và Cafe',
-                    lat: 10.904,
-                    lng: 106.769,
-                    address: '299 Nguyễn Thị Minh Khai, Dĩ An',
-                    rating: 'Chưa có dữ liệu',
-                    hours: '07:00 – 22:30',
-                    note: 'Tiệm nhỏ tối giản, nhiều cây xanh, giá khoảng 18.000 – 55.000đ/món. Hợp để ngồi yên tĩnh một mình.',
-                    image: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Nâu Trà và Cafe', '#365042', '#1e2f26'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=N%C3%A2u%20Tr%C3%A0%20v%C3%A0%20Cafe%20299%20Nguy%E1%BB%85n%20Th%E1%BB%8B%20Minh%20Khai%20D%C4%A9%20An'
-                }
-            ],
-            food: [
-                {
-                    name: 'BBQ Việt Trung 家常菜',
-                    lat: 11.0682,
-                    lng: 106.7185,
-                    address: 'Dân Chủ, Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: '4.8/5',
-                    hours: '10:00 – 22:00',
-                    note: 'Món nướng & cơm gia đình Việt - Trung ấm cúng, hợp đổi bữa nhẹ.',
-                    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('BBQ Việt Trung', '#d97706', '#92400e'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=BBQ+Vi%E1%BB%87t+Trung+%E5%AE%B6%E5%B8%B8%E8%8F%9C+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'chay Đắc',
-                    lat: 11.0655,
-                    lng: 106.7152,
-                    address: 'Đường NB7A, Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: '4.7/5',
-                    hours: '06:30 – 20:00',
-                    note: 'Món chay thanh đạm, nhẹ bụng, phù hợp khi muốn tâm trí lắng lại.',
-                    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('chay Đắc', '#426351', '#26362e'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=chay+%C4%90%E1%BA%AFc+%C4%90%C6%B0%E1%BB%9Dng+NB7A+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'BÒ NÉ 3 NGON',
-                    lat: 11.0679,
-                    lng: 106.7144,
-                    address: 'Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: '4.1/5',
-                    hours: '06:30 – 12:30, 15:30 – 22:30',
-                    note: 'Bò né nóng hổi, nhanh gọn cho buổi sáng hoặc chiều đổi vị.',
-                    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Bò Né 3 Ngon', '#b45309', '#78350f'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%92+N%C3%89+3+NGON+%C4%90%C6%B0%E1%BB%9Dng+DB4+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'Cơm Niêu Đại Hải Phát',
-                    lat: 11.0691,
-                    lng: 106.7158,
-                    address: '114 Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: '4.1/5',
-                    hours: 'Mở cửa 24/24',
-                    note: 'Cơm niêu truyền thống, tiện ghé bất cứ lúc nào khi cần nạp năng lượng.',
-                    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Cơm Niêu 24/7', '#567d67', '#2d4137'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Ni%C3%AAu+%C4%90%E1%BA%A1i+H%E1%BA%A3i+Ph%C3%A1t+114+%C4%90%C6%B0%E1%BB%9Dng+DB4+V%C4%A9nh+T%C3%A2n'
-                },
-                {
-                    name: 'Ẩm Thực Út Đãi',
-                    lat: 11.1040,
-                    lng: 106.6880,
-                    address: 'Khu vực Bình Cơ, TP. Hồ Chí Minh',
-                    rating: '4.5/5',
-                    hours: '09:00 – 22:00',
-                    note: 'Quán ăn địa phương thoáng đãng, hợp đi cùng nhóm bạn hoặc gia đình.',
-                    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Ẩm Thực Út Đãi', '#d97706', '#78350f'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%E1%BA%A8m+Th%E1%BB%B1c+%C3%9At+%C4%90%C3%A3i+B%C3%ACnh+C%C6%A1+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                }
-            ],
-            play: [
-                {
-                    name: 'Khu Vui Chơi Trẻ Em Minh Tuấn',
-                    lat: 11.0695,
-                    lng: 106.7190,
-                    address: 'VSIP2 A - Đường số 19, Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: '4.3/5',
-                    hours: '08:00 – 21:00',
-                    note: 'Điểm vui chơi gần ngay khu vực VSIP2 A, thuận tiện ghé nhanh.',
-                    image: 'https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Khu Vui Chơi Minh Tuấn', '#567d67', '#365042'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+Vui+Ch%C6%A1i+Tr%E1%BA%BB+Em+Minh+Tu%E1%BA%A5n+VSIP2+A+V%C4%A9nh+T%C3%A2n'
-                },
-                {
-                    name: 'Khu vui chơi trẻ em Gấu Coffee Kids',
-                    lat: 11.0720,
-                    lng: 106.7130,
-                    address: 'DT742 Tổ 2 KP4, Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: '4.9/5',
-                    hours: '07:30 – 21:30',
-                    note: 'Kết hợp không gian cà phê thư giãn và khu vui chơi thân thiện.',
-                    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Gấu Coffee Kids', '#d97706', '#92400e'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+vui+ch%C6%A1i+tr%E1%BA%BB+em+G%E1%BA%A5u+Coffee+Kids+DT742+V%C4%A9nh+T%C3%A2n'
-                },
-                {
-                    name: 'Khu vui chơi Vinpearl Kids',
-                    lat: 11.0710,
-                    lng: 106.7205,
-                    address: 'VSIP2 A - Đường số 19, Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: '4.4/5',
-                    hours: '16:00 – 22:00',
-                    note: 'Sôi động vào khung giờ chiều tối, thích hợp đổi không khí cuối ngày.',
-                    image: 'https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Vinpearl Kids', '#426351', '#1e293b'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+vui+ch%C6%A1i+Vinpearl+Kids+VSIP2+A+V%C4%A9nh+T%C3%A2n'
-                },
-                {
-                    name: 'Khu Ẩm Thực Vui Vui Chơi Chơi Hồ Bơi Giải Trí',
-                    lat: 11.0450,
-                    lng: 106.6620,
-                    address: 'Khu vực Hòa Lợi, TP. Hồ Chí Minh',
-                    rating: '4.4/5',
-                    hours: '06:00 – 22:00',
-                    note: 'Tổ hợp ăn uống, hồ bơi và giải trí để xả hơi cuối tuần.',
-                    image: 'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Hồ Bơi Giải Trí', '#0f766e', '#115e59'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+%E1%BA%A8m+Th%E1%BB%B1c+Vui+Vui+Ch%C6%A1i+Ch%C6%A1i+H%E1%BB%93+B%C6%A1i+Gi%E1%BA%A3i+Tr%C3%AD+H%C3%B2a+L%E1%BB%A3i'
-                }
-            ],
-            scenic: [
-                {
-                    name: 'Khu du lịch Đại Nam',
-                    lat: 11.0280,
-                    lng: 106.6340,
-                    address: '1765A QL13, Phú An, TP. Hồ Chí Minh',
-                    rating: '4.4/5',
-                    hours: '08:00 – 17:00',
-                    note: 'Quần thể tham quan, kiến trúc và giải trí quy mô lớn để đi dạo cả buổi.',
-                    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Khu du lịch Đại Nam', '#2d6a4f', '#1b4332'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+du+l%E1%BB%8Bch+%C4%90%E1%BA%A1i+Nam+1765A+QL13+Ph%C3%BA+An'
-                },
-                {
-                    name: 'Làng tre Phú An',
-                    lat: 11.0420,
-                    lng: 106.6150,
-                    address: '124 ĐT744, Phú An, TP. Hồ Chí Minh',
-                    rating: '4.2/5',
-                    hours: '08:00 – 18:00',
-                    note: 'Không gian xanh mát với nhiều hàng tre trúc, rất hợp để tản bộ và tĩnh tâm.',
-                    image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Làng tre Phú An', '#365042', '#1e2f26'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%C3%A0ng+tre+Ph%C3%BA+An+124+%C4%90T744+Ph%C3%BA+An'
-                },
-                {
-                    name: 'Di tích lịch sử Cầu Sông Bé',
-                    lat: 11.1750,
-                    lng: 106.7650,
-                    address: 'Khu vực Phước Hòa, TP. Hồ Chí Minh',
-                    rating: '4.6/5',
-                    hours: 'Mở cửa tự do',
-                    note: 'Khung cảnh sông nước và dấu ấn lịch sử, phù hợp chuyến đi ngắn đổi gió.',
-                    image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Cầu Sông Bé', '#2b5876', '#4e4376'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Di+t%C3%ADch+l%E1%BB%8Bch+s%E1%BB%AD+C%E1%BA%A7u+S%C3%B4ng+B%C3%A9+Ph%C6%B0%E1%BB%9Bc+H%C3%B2a'
-                },
-                {
-                    name: 'bán đảo Long Sơn',
-                    lat: 10.9550,
-                    lng: 106.8550,
-                    address: 'Khu vực Trấn Biên, Đồng Nai',
-                    rating: '4.1/5',
-                    hours: 'Mở cửa tự do',
-                    note: 'Không gian ven sông thoáng đãng, lý tưởng cho chuyến đi đổi gió xa hơn.',
-                    image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Bán đảo Long Sơn', '#1d4ed8', '#1e3a8a'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=b%C3%A1n+%C4%91%E1%BA%A3o+Long+S%C6%A1n+Tr%E1%BA%A5n+Bi%C3%AAn+%C4%90%E1%BB%93ng+Nai'
-                },
-                {
-                    name: 'Khu du lịch Bửu Long',
-                    lat: 10.9630,
-                    lng: 106.8140,
-                    address: 'Khu phố Bửu Long, Huỳnh Văn Nghệ, Trấn Biên, Đồng Nai',
-                    rating: '4.2/5',
-                    hours: '07:00 – 17:00',
-                    note: 'Cảnh hồ, núi đá và cây xanh nên thơ, thường được ví như vịnh Hạ Long thu nhỏ.',
-                    image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Khu du lịch Bửu Long', '#15803d', '#14532d'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Khu+du+l%E1%BB%8Bch+B%E1%BB%ADu+Long+Tr%E1%BA%A5n+Bi%C3%AAn+%C4%90%E1%BB%93ng+Nai'
-                }
-            ],
-            cinema: [
-                {
-                    name: 'CGV SORA Gardens SC',
-                    lat: 11.0528,
-                    lng: 106.6665,
-                    address: 'Lô C19, Đường Hùng Vương, Hòa Phú, TP. Hồ Chí Minh',
-                    rating: '4.6/5',
-                    hours: '09:00 – 23:30',
-                    note: 'Rạp chiếu phim hiện đại gần khu vực trung tâm mới, dễ chìm vào thế giới điện ảnh để quên âu lo.',
-                    image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('CGV SORA Gardens', '#be123c', '#881337'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=CGV+SORA+Gardens+SC+H%C3%B2a+Ph%C3%BA+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'CGV Bình Dương Square',
-                    lat: 10.9854,
-                    lng: 106.6632,
-                    address: '19 Đường 30/4, Phú Thọ, TP. Hồ Chí Minh',
-                    rating: '4.4/5',
-                    hours: '09:00 – 23:00',
-                    note: 'Không gian xem phim quen thuộc, có thể đi một mình chọn suất chiếu tối yên tĩnh.',
-                    image: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('CGV Bình Dương Square', '#9f1239', '#4c0519'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=CGV+B%C3%ACnh+D%C6%B0%C6%A1ng+Square+Ph%C3%BA+Th%E1%BB%8D+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'Lotte Cinema Bình Dương',
-                    lat: 10.9462,
-                    lng: 106.7125,
-                    address: 'Tầng 3 Lotte Mart, 1B Đại lộ Bình Dương, Lái Thiêu, TP. Hồ Chí Minh',
-                    rating: '4.5/5',
-                    hours: '08:30 – 23:00',
-                    note: 'Tiện kết hợp ăn uống, dạo trung tâm thương mại và xem phim giải trí.',
-                    image: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Lotte Cinema', '#b91c1c', '#7f1d1d'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lotte+Cinema+B%C3%ACnh+D%C6%B0%C6%A1ng+L%C3%A1i+Thi%C3%AAu+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'Galaxy Cinema Aeon Mall Bình Dương',
-                    lat: 10.9355,
-                    lng: 106.7145,
-                    address: 'Tầng 2 Aeon Mall Bình Dương Canary, Lái Thiêu, TP. Hồ Chí Minh',
-                    rating: '4.6/5',
-                    hours: '09:00 – 23:30',
-                    note: 'Phòng chiếu rộng rãi, âm thanh rõ, hợp đổi gió sau những ngày làm việc căng thẳng.',
-                    image: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Galaxy Cinema', '#991b1b', '#450a0a'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Galaxy+Cinema+Aeon+Mall+B%C3%ACnh+D%C6%B0%C6%A1ng+L%C3%A1i+Thi%C3%AAu'
-                }
-            ],
-            solo_stay: [
-                {
-                    name: 'Phòng Nghỉ Riêng Tư Vĩnh Tân — Góc Tĩnh Lặng',
-                    lat: 11.0675,
-                    lng: 106.7172,
-                    address: 'Khu vực Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: '4.7/5',
-                    hours: 'Nhận phòng linh hoạt / Theo giờ & qua đêm',
-                    note: 'Không gian riêng tư 1 mình để chợp mắt, đọc sách hoặc sắp xếp lại suy nghĩ trong yên tĩnh.',
-                    image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Nhà nghỉ 1 mình Vĩnh Tân', '#4338ca', '#1e1b4b'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=nh%C3%A0+ngh%E1%BB%89+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'Chỗ Nghỉ Yên Tĩnh VSIP II — Nghỉ Ngơi Một Mình',
-                    lat: 11.0735,
-                    lng: 106.7220,
-                    address: 'Gần VSIP II, Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: '4.5/5',
-                    hours: 'Mở cửa 24/24',
-                    note: 'Phù hợp khi cần một căn phòng kín đáo để nạp lại pin sau chặng đường dài.',
-                    image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Nghỉ Ngơi VSIP II', '#3730a3', '#1e293b'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=nh%C3%A0+ngh%E1%BB%89+VSIP+2+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'Homestay & Phòng Đơn Thành Phố Mới',
-                    lat: 11.0540,
-                    lng: 106.6710,
-                    address: 'Khu vực Hòa Phú, TP. Hồ Chí Minh',
-                    rating: '4.6/5',
-                    hours: 'Nhận phòng linh hoạt',
-                    note: 'Không gian gọn gàng, sạch sẽ, lý tưởng để ở 1 mình đổi gió 1 đêm.',
-                    image: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Phòng Đơn Hòa Phú', '#4f46e5', '#312e81'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=homestay+ph%C3%B2ng+%C4%91%C6%A1n+H%C3%A0+Ph%C3%BA+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                }
-            ],
-            gaming: [
-                {
-                    name: 'Cyber Gaming Vĩnh Tân — Góc Giải Trí PC',
-                    lat: 11.0688,
-                    lng: 106.7150,
-                    address: 'Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: '4.6/5',
-                    hours: '08:00 – 23:30',
-                    note: 'Dàn máy cấu hình cao, tai nghe cách âm giúp xả stress nhanh qua vài ván game nhẹ.',
-                    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Cyber Gaming Vĩnh Tân', '#6d28d9', '#3b0764'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+game+cyber+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'Gaming Lounge Hòa Phú — Khu Máy Cá Nhân',
-                    lat: 11.0552,
-                    lng: 106.6695,
-                    address: 'Khu vực Hòa Phú, TP. Hồ Chí Minh',
-                    rating: '4.5/5',
-                    hours: 'Mở cửa 24/24',
-                    note: 'Không gian mát mẻ, có khu ghế ngồi thoải mái để thư giãn đầu óc.',
-                    image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Gaming Lounge Hòa Phú', '#7e22ce', '#2e1065'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+game+H%C3%B2a+Ph%C3%BA+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                },
-                {
-                    name: 'Cyber Core Thủ Dầu Một — Giải Trí Đổi Gió',
-                    lat: 10.9890,
-                    lng: 106.6660,
-                    address: 'Khu vực Phú Thọ, TP. Hồ Chí Minh',
-                    rating: '4.7/5',
-                    hours: 'Mở cửa 24/24',
-                    note: 'Rộng rãi, nhiều khu vực chơi đơn hoặc chơi cùng bạn bè để giải tỏa áp lực.',
-                    image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Cyber Core Phú Thọ', '#581c87', '#1e1b4b'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=cyber+game+Ph%C3%BA+Th%E1%BB%8D+TP.+H%E1%BB%93+Ch%C3%AD+Minh'
-                }
-            ]
-        };
-
-        // --- 3. GLOBAL APPLICATION STATE ---
-        const state = {
-            topMode: 'compass',
-            nearbyCategory: 'drink',
-            userCoords: null,
-            energy: null,
-            time: null,
-            heavyMind: '',
-            activeDeck: [],
-            currentCardIndex: 0,
-            dislikes: [],
-            slightInterests: [],
-            skipped: [],
-            generatedResult: null,
-            isDemoMode: false,
-            apiKey: '',
-            journal: []
-        };
-
-        let timerInterval = null;
-        let timerSecondsLeft = 15 * 60;
-        let timerPaused = false;
-        let activeTimerDirection = null;
-        let modalRating = 4;
-        let isAnimatingCard = false;
-
-        // --- 4. HELPER FUNCTIONS ---
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('opacity-0', 'translate-y-3');
-            setTimeout(function () {
-                toast.classList.add('opacity-0', 'translate-y-3');
-            }, 2800);
-        }
-
-        // --- 5. TOP MODE SWITCHER ---
-        function switchTopMode(mode) {
-            state.topMode = mode;
-            const base = 'py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ';
-            const inactive = base + 'text-sage-700 hover:bg-white/70';
-            const tabs = {
-                compass: { tab: 'mode-tab-compass', wrap: 'compass-mode-wrapper', on: base + 'bg-sage-600 text-white shadow-xs' },
-                nearby:  { tab: 'mode-tab-nearby',  wrap: 'nearby-mode-wrapper',  on: base + 'bg-amberSoft-500 text-white shadow-xs' },
-                games:   { tab: 'mode-tab-games',   wrap: 'games-mode-wrapper',   on: base + 'bg-purple-600 text-white shadow-xs' }
+            const state = {
+                energy: null,
+                time: null,
+                heavyMind: '',
+                deck: [],
+                cardIndex: 0,
+                responses: {}, // cardId -> 'avoid' | 'interest' | 'skip'
+                currentDirections: [],
+                userCoords: { ...DEFAULT_COORDS },
+                activeNearbyCategory: 'drink',
+                nearbyCache: {},
+                journal: JSON.parse(localStorage.getItem('compass_journal_v1') || '[]'),
+                breathInterval: null,
+                breathRunning: false
             };
-            Object.keys(tabs).forEach(function (key) {
-                const t = tabs[key];
-                document.getElementById(t.tab).className = key === mode ? t.on : inactive;
-                document.getElementById(t.wrap).classList.toggle('hidden', key !== mode);
-            });
-        
-            if (mode === 'nearby') {
-                switchExploreCategory('drink', true);
-                if (!state.userCoords && !locationAsked) {
-                    locationAsked = true;
-                    requestUserLocation();
-                } else {
-                    renderNearbyPlaces();
+
+            const CARD_POOL_24 = [
+                { id: 1, category: 'Xã hội', icon: 'users', title: 'Gặp gỡ nhóm đông người lạ', desc: 'Phải bắt chuyện xã giao, giới thiệu bản thân và giữ nhịp câu chuyện.' },
+                { id: 2, category: 'Tập trung', icon: 'book-open', title: 'Đọc sâu một tài liệu dài', desc: 'Cần giữ sự chú ý liên tục trong nhiều trang mà không bị phân tâm.' },
+                { id: 3, category: 'Sáng tạo', icon: 'palette', title: 'Vẽ, viết hoặc phác thảo tự do', desc: 'Tạo ra thứ gì đó không cần đẹp hay hoàn hảo, chỉ để giải tỏa.' },
+                { id: 4, category: 'Vận động', icon: 'footprints', title: 'Đi bộ ngoài trời một mình', desc: 'Rời khỏi màn hình, bước chậm và quan sát xung quanh.' },
+                { id: 5, category: 'Quyết định', icon: 'git-branch', title: 'Chốt một kế hoạch dài hạn', desc: 'Phải cân nhắc nhiều biến số và cam kết cho tương lai xa.' },
+                { id: 6, category: 'Dọn dẹp', icon: 'sparkles', title: 'Sắp xếp lại góc bàn làm việc', desc: 'Loại bỏ bớt đồ lặt vặt để không gian gọn gàng, thoáng mắt.' },
+                { id: 7, category: 'Kết nối', icon: 'message-circle', title: 'Nhắn tin hỏi thăm một người bạn cũ', desc: 'Một tin nhắn ngắn gọn, không áp lực phải nói chuyện dài.' },
+                { id: 8, category: 'Học hỏi', icon: 'lightbulb', title: 'Xem 1 video giải thích ý tưởng mới', desc: 'Tiếp nhận một góc nhìn lạ mà không cần ghi chép nhiều.' },
+                { id: 9, category: 'Tĩnh lặng', icon: 'headphones', title: 'Nghe nhạc không lời & nhắm mắt', desc: 'Cho hệ thần kinh nghỉ ngơi khỏi thông tin và tiếng ồn.' },
+                { id: 10, category: 'Ẩm thực', icon: 'coffee', title: 'Tự pha một món uống ấm/mát tử tế', desc: 'Chậm lại vài phút để chăm sóc vị giác và nhịp thở.' },
+                { id: 11, category: 'Tài chính', icon: 'wallet', title: 'Rà soát chi tiêu vài ngày qua', desc: 'Nhìn lại các khoản nhỏ để thấy rõ dòng tiền hiện tại.' },
+                { id: 12, category: 'Tự phản tư', icon: 'feather', title: 'Viết 3 dòng về điều đang vướng mắc', desc: 'Đưa suy nghĩ rối rắm ra giấy để bớt giữ trong đầu.' },
+                { id: 13, category: 'Cạnh tranh', icon: 'trophy', title: 'Thử thách tính điểm hoặc đua thành tích', desc: 'Cần so kè, đạt mốc cao hoặc vượt qua người khác.' },
+                { id: 14, category: 'Kỹ thuật', icon: 'cpu', title: 'Chỉnh sửa cài đặt hoặc công cụ số', desc: 'Tối ưu quy trình, phím tắt hoặc giao diện làm việc.' },
+                { id: 15, category: 'Thiên nhiên', icon: 'trees', title: 'Ngắm cây xanh, mây trời hoặc mặt nước', desc: 'Tìm một khoảng mở để mắt và tâm trí dịu lại.' },
+                { id: 16, category: 'Trình bày', icon: 'mic', title: 'Nói to ý tưởng để tự nghe lại', desc: 'Thử diễn đạt suy nghĩ thành lời mạch lạc trong vài phút.' },
+                { id: 17, category: 'Thủ công', icon: 'wrench', title: 'Sửa một món đồ nhỏ bị lỏng/hỏng', desc: 'Làm một việc cụ thể, sờ nắm được và thấy kết quả ngay.' },
+                { id: 18, category: 'Khám phá', icon: 'map', title: 'Đi một con đường chưa từng đi qua', desc: 'Thay đổi lộ trình quen thuộc trong bán kính gần.' },
+                { id: 19, category: 'Đặt ranh giới', icon: 'shield', title: 'Từ chối bớt một việc không khẩn cấp', desc: 'Giữ lại khoảng trống cho bản thân hôm nay.' },
+                { id: 20, category: 'Cảm hứng', icon: 'flame', title: 'Liệt kê 5 điều khiến bạn thấy hào hứng', desc: 'Tìm lại những tia lửa nhỏ dù chưa làm ngay được.' },
+                { id: 21, category: 'Chăm sóc thân thể', icon: 'heart-pulse', title: 'Giãn cơ cổ, vai, lưng nhẹ nhàng', desc: 'Giải tỏa độ căng tích tụ do ngồi lâu.' },
+                { id: 22, category: 'Giải trí nhẹ', icon: 'smile', title: 'Xem clip hài nhẹ hoặc truyện ngắn', desc: 'Cười một chút để hạ độ căng thẳng mà không tốn sức.' },
+                { id: 23, category: 'Phân loại', icon: 'layers', title: 'Chia việc lớn thành 3 bước siêu nhỏ', desc: 'Giảm cảm giác ngợp bằng cách thu nhỏ mục tiêu.' },
+                { id: 24, category: 'Buông bỏ', icon: 'cloud-off', title: 'Cho phép bản thân chưa cần có câu trả lời', desc: 'Tạm gác việc ép mình phải thông suốt ngay lúc này.' }
+            ];
+
+            const CHEERS = [
+                'Bạn không cần phải giải quyết cả cuộc đời trong 15 phút—chỉ cần thở đều và làm một việc đủ nhẹ.',
+                'Đi chậm không phải là tụt lại; đôi khi đó là cách duy nhất để nghe rõ mình thật sự muốn gì.',
+                'Hôm nay làm được 10% với sự bình yên vẫn tốt hơn 100% trong trạng thái kiệt sức.',
+                'Mỗi bước nhỏ bạn chọn lúc này đều hợp lệ, kể cả việc chọn nghỉ ngơi.'
+            ];
+
+            const DIRECTION_TEMPLATES = [
+                {
+                    tag: 'Hạ áp lực • 15 phút',
+                    title: 'Dọn 1 vùng nhỏ (mặt bàn hoặc 1 ngăn kéo) & hít thở',
+                    why: 'Khi tâm trí phân vân hoặc quá tải, sắp xếp một không gian nhỏ giúp não cảm nhận quyền kiểm soát nhẹ nhàng.',
+                    action: 'Đặt hẹn giờ 15 phút, chỉ nhặt ra những món không thuộc chỗ này, sau đó ngồi yên 1 phút hít thở sâu.'
+                },
+                {
+                    tag: 'Đổi góc nhìn • 15 phút',
+                    title: 'Viết nhanh 3 dòng: "Điều mình đang né tránh là gì?"',
+                    why: 'Gọi tên sự né tránh giúp tách cảm xúc nặng nề khỏi thực tế, dễ thấy bước tiếp theo hơn.',
+                    action: 'Không sửa chính tả, không phán xét—chỉ viết tự nhiên trong 5–10 phút rồi gấp sổ lại.'
+                },
+                {
+                    tag: 'Tiếp năng lượng nhẹ • 15 phút',
+                    title: 'Ra ngoài hít thở hoặc pha một ly nước ấm/mát chậm rãi',
+                    why: 'Thay đổi giác quan nhẹ nhàng giúp cắt đứt vòng suy nghĩ quẩn quanh trước khi quyết định.',
+                    action: 'Để điện thoại ở chế độ im lặng trong 15 phút, tập trung vào cảm giác nhiệt độ, mùi hương và âm thanh.'
+                },
+                {
+                    tag: 'Khám phá vi mô • 15 phút',
+                    title: 'Thử 1 ý tưởng hoặc công cụ mới ở mức tò mò',
+                    why: 'Khi có hứng thú nhẹ, một thử nghiệm ngắn không ràng buộc giúp bạn biết mình hợp đến đâu.',
+                    action: 'Dành đúng 15 phút khám phá và ghi lại 1 điều thấy hay—hết giờ thì dừng, không ép làm tiếp.'
+                },
+                {
+                    tag: 'Thu nhỏ mục tiêu • 15 phút',
+                    title: 'Chia 1 việc đang trì hoãn thành "bước đầu tiên 5 phút"',
+                    why: 'Sự trì hoãn thường đến từ việc bước đầu quá lớn, không phải do bạn lười.',
+                    action: 'Viết ra đúng 1 hành động nhỏ nhất có thể làm ngay bây giờ và làm thử trong 15 phút.'
+                },
+                {
+                    tag: 'Tái tạo tĩnh lặng • 15 phút',
+                    title: 'Nghe 3 bản nhạc không lời & giãn cơ cổ vai gáy',
+                    why: 'Cơ thể căng cứng khiến đầu óc càng khó đưa ra lựa chọn sáng suốt.',
+                    action: 'Xoay vai, duỗi lưng nhẹ nhàng và nghe trọn 3 bản nhạc không làm thêm việc gì khác.'
                 }
+            ];
+
+            // 20 địa điểm dự phòng quanh Vĩnh Tân / TP.HCM để đảm bảo luôn có đủ 20 địa điểm khi cần
+            const FALLBACK_PLACES_20 = [
+                { name: 'Khu Du Lịch Văn Hóa Suối Tiên', addr: '120 Xa lộ Hà Nội, TP. Thủ Đức', lat: 10.8655, lon: 106.9012, cats: ['play', 'scenery', 'explore'] },
+                { name: 'Công Viên Lịch Sử Văn Hóa Dân Tộc', addr: 'Đường Nguyễn Xiển, TP. Thủ Đức', lat: 10.8782, lon: 106.8355, cats: ['scenery', 'walk', 'chill'] },
+                { name: 'Khu Công Nghệ Cao TP.HCM (SHTP)', addr: 'Xa lộ Hà Nội, Hiệp Phú, TP. Thủ Đức', lat: 10.8548, lon: 106.7945, cats: ['walk', 'explore'] },
+                { name: 'Làng Đại Học Quốc Gia TP.HCM', addr: 'P. Linh Trung, TP. Thủ Đức', lat: 10.8778, lon: 106.8015, cats: ['walk', 'chill', 'drink', 'food'] },
+                { name: 'Hồ Đá Làng Đại Học', addr: 'Khu vực ĐHQG TP.HCM, Thủ Đức', lat: 10.8805, lon: 106.7940, cats: ['scenery', 'chill', 'explore'] },
+                { name: 'Vincom Mega Mall Grand Park', addr: 'Nguyễn Xiển, Long Thạnh Mỹ, TP. Thủ Đức', lat: 10.8425, lon: 106.8285, cats: ['play', 'food', 'drink', 'chill'] },
+                { name: 'Công Viên Grand Park (36ha)', addr: 'Nguyễn Xiển, TP. Thủ Đức', lat: 10.8385, lon: 106.8295, cats: ['scenery', 'walk', 'chill', 'play'] },
+                { name: 'Khu Du Lịch Suối Mơ', addr: 'Trà Cổ, Tân Phú, Đồng Nai', lat: 10.9780, lon: 107.2840, cats: ['scenery', 'play', 'chill'] },
+                { name: 'Chùa Bửu Long (Chùa Thái Lan)', addr: '81 Nguyễn Xiển, Long Bình, TP. Thủ Đức', lat: 10.8628, lon: 106.8378, cats: ['scenery', 'explore', 'chill'] },
+                { name: 'Bến Du Thuyền & Công Viên Bờ Sông Thủ Đức', addr: 'Khu đô thị Sala / Thủ Thiêm', lat: 10.7735, lon: 106.7235, cats: ['scenery', 'walk', 'chill'] },
+                { name: 'Phố Ẩm Thực Linh Trung', addr: 'Đường Hoàng Diệu 2 / Tô Vĩnh Diện, Thủ Đức', lat: 10.8615, lon: 106.7685, cats: ['food', 'drink'] },
+                { name: 'Khu Ăn Uống & Cafe Thảo Điền', addr: 'Thảo Điền, TP. Thủ Đức', lat: 10.8035, lon: 106.7345, cats: ['food', 'drink', 'chill'] },
+                { name: 'Giga Mall Thủ Đức', addr: '240–242 Phạm Văn Đồng, Hiệp Bình Chánh', lat: 10.8278, lon: 106.7212, cats: ['play', 'food', 'drink'] },
+                { name: 'Công Viên Gia Định', addr: 'Đường Hoàng Minh Giám, Phú Nhuận', lat: 10.8135, lon: 106.6785, cats: ['walk', 'chill', 'scenery'] },
+                { name: 'Phố Đi Bộ Nguyễn Huệ', addr: 'Bến Nghé, Quận 1, TP.HCM', lat: 10.7758, lon: 106.7032, cats: ['walk', 'play', 'explore', 'drink'] },
+                { name: 'Công Viên Bến Bạch Đằng', addr: 'Tôn Đức Thắng, Quận 1, TP.HCM', lat: 10.7768, lon: 106.7068, cats: ['scenery', 'walk', 'chill'] },
+                { name: 'Bảo Tàng Áo Dài', addr: '206/19/30 Long Thuận, Long Phước, Thủ Đức', lat: 10.8165, lon: 106.8545, cats: ['explore', 'scenery'] },
+                { name: 'Khu Sinh Thái & Cafe Sân Vườn Thủ Đức', addr: 'Khu vực Phạm Văn Đồng, TP. Thủ Đức', lat: 10.8410, lon: 106.7420, cats: ['drink', 'chill', 'food'] },
+                { name: 'Khu Ẩm Thực Bình Triệu / Quốc Lộ 13', addr: 'Hiệp Bình Phước, TP. Thủ Đức', lat: 10.8315, lon: 106.7155, cats: ['food', 'drink'] },
+                { name: 'Khu Vui Chơi & Thể Thao Rạch Chiếc', addr: 'An Phú, TP. Thủ Đức', lat: 10.7985, lon: 106.7645, cats: ['play', 'walk', 'explore'] }
+            ];
+
+            const CATEGORY_META = {
+                drink: { label: 'Đồ uống & Cafe', osmFilter: '["amenity"~"cafe|tea|juice_bar|bar"]' },
+                food: { label: 'Quán ăn', osmFilter: '["amenity"~"restaurant|fast_food|food_court"]' },
+                play: { label: 'Khu vui chơi', osmFilter: '["leisure"~"amusement_arcade|bowling_alley|sports_centre|water_park"]' },
+                scenery: { label: 'Cảnh đẹp', osmFilter: '["tourism"~"viewpoint|attraction|artwork"]' },
+                chill: { label: 'Thư giãn', osmFilter: '["leisure"~"park|garden"]' },
+                walk: { label: 'Dạo bộ', osmFilter: '["leisure"~"park|track"]' },
+                explore: { label: 'Khám phá', osmFilter: '["tourism"~"museum|gallery|attraction"]' }
+            };
+
+            function showToast(msg) {
+                const box = document.getElementById('toast-box');
+                const txt = document.getElementById('toast-text');
+                txt.textContent = msg;
+                box.classList.remove('opacity-0', 'translate-y-2');
+                box.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    box.classList.add('opacity-0', 'translate-y-2');
+                    box.classList.remove('opacity-100', 'translate-y-0');
+                }, 2600);
             }
-            if (mode === 'games') switchGame(currentGame);
-            else stopCurrentGame();
-            lucide.createIcons();
-        }
 
-        // --- 6. NEARBY HANGOUTS & HAVERSINE DISTANCE ---
-        function calculateHaversineKm(lat1, lon1, lat2, lon2) {
-            const toRad = function (deg) { return (deg * Math.PI) / 180; };
-            const R = 6371;
-            const dLat = toRad(lat2 - lat1);
-            const dLon = toRad(lon2 - lon1);
-            const a =
-                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-                Math.sin(dLon / 2) * Math.sin(dLon / 2);
-            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-            return R * c;
-        }
-
-        function formatDistanceKm(km) {
-            if (km < 1) {
-                return Math.round(km * 1000) + ' m';
+            function haversineKm(lat1, lon1, lat2, lon2) {
+                const R = 6371;
+                const dLat = (lat2 - lat1) * Math.PI / 180;
+                const dLon = (lon2 - lon1) * Math.PI / 180;
+                const a =
+                    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+                return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
             }
-            return km.toFixed(1) + ' km';
-        }
 
-        function requestUserLocation() {
-            const btn = document.getElementById('btn-get-location');
-            const statusEl = document.getElementById('location-status-text');
+            function shuffleArray(arr) {
+                const copy = [...arr];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
 
-            if (!navigator.geolocation) {
-                state.userCoords = { lat: DEFAULT_BASE_COORDS.lat, lng: DEFAULT_BASE_COORDS.lng, isRealGPS: false };
-                statusEl.innerHTML = '<i data-lucide="info" class="w-3.5 h-3.5 text-amberSoft-600 shrink-0"></i><span>Trình duyệt không hỗ trợ GPS — dùng mặc định Vĩnh Tân, TP. Hồ Chí Minh.</span>';
-                renderNearbyPlaces();
+            // ==================== TOP MODE SWITCHER ====================
+            window.switchTopMode = function (mode) {
+                const compassEl = document.getElementById('compass-mode-wrapper');
+                const nearbyEl = document.getElementById('nearby-mode-wrapper');
+                const gamesEl = document.getElementById('games-mode-wrapper');
+
+                compassEl.classList.toggle('hidden', mode !== 'compass');
+                nearbyEl.classList.toggle('hidden', mode !== 'nearby');
+                gamesEl.classList.toggle('hidden', mode !== 'games');
+
+                const tabs = {
+                    compass: document.getElementById('mode-tab-compass'),
+                    nearby: document.getElementById('mode-tab-nearby'),
+                    games: document.getElementById('mode-tab-games')
+                };
+
+                Object.entries(tabs).forEach(([key, btn]) => {
+                    if (key === mode) {
+                        btn.className = 'py-2.5 px-3 rounded-xl bg-sage-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all';
+                    } else {
+                        btn.className = 'py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/70 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all';
+                    }
+                });
+
+                if (mode === 'nearby') {
+                    window.switchNearbyCategory(state.activeNearbyCategory);
+                }
                 lucide.createIcons();
-                showToast('Đang dùng vị trí mặc định Vĩnh Tân, TP. Hồ Chí Minh.');
-                return;
-            }
-
-            btn.disabled = true;
-            btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang định vị...</span>';
-            lucide.createIcons();
-
-            navigator.geolocation.getCurrentPosition(
-                function (position) {
-                    state.userCoords = {
-                        lat: position.coords.latitude,
-                        lng: position.coords.longitude,
-                        isRealGPS: true
-                    };
-                    btn.disabled = false;
-                    btn.innerHTML = '<i data-lucide="locate-fixed" class="w-4 h-4"></i><span>Cập nhật vị trí</span>';
-                    statusEl.innerHTML = '<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span>Đã lấy GPS (' + state.userCoords.lat.toFixed(3) + ', ' + state.userCoords.lng.toFixed(3) + ') — sắp xếp từ gần nhất.</span>';
-                    renderNearbyPlaces();
-                    lucide.createIcons();
-                    showToast('Đã cập nhật khoảng cách theo vị trí của bạn!');
-                },
-                function () {
-                    state.userCoords = { lat: DEFAULT_BASE_COORDS.lat, lng: DEFAULT_BASE_COORDS.lng, isRealGPS: false };
-                    btn.disabled = false;
-                    btn.innerHTML = '<i data-lucide="locate-fixed" class="w-4 h-4"></i><span>Lấy vị trí của tôi</span>';
-                    statusEl.innerHTML = '<i data-lucide="map-pin" class="w-3.5 h-3.5 text-amberSoft-600 shrink-0"></i><span>Chưa bật/cho phép GPS — tự động dự phòng quanh Vĩnh Tân, TP. Hồ Chí Minh.</span>';
-                    renderNearbyPlaces();
-                    lucide.createIcons();
-                    showToast('Đang dùng khu vực mặc định Vĩnh Tân, TP. Hồ Chí Minh.');
-                },
-                { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
-            );
-        }
-
-        function switchExploreCategory(category, skipRender) {
-            state.nearbyCategory = category;
-            const categories = ['drink', 'food', 'play', 'scenic', 'cinema', 'solo_stay', 'gaming'];
-
-            categories.forEach(function (key) {
-                const tabEl = document.getElementById('subtab-' + key);
-                if (!tabEl) return;
-                if (key === category) {
-                    tabEl.className = 'nearby-subtab py-2.5 px-2.5 rounded-xl bg-white text-sage-900 font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all';
-                } else {
-                    tabEl.className = 'nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all';
-                }
-            });
-
-            if (!skipRender) renderNearbyPlaces();
-            lucide.createIcons();
-        }
-
-        // --- 6b. QUÁN THẬT TỪ OPENSTREETMAP (Overpass API) — có tọa độ, xếp từ gần đến xa ---
-        const MAX_PLACES = 20;
-        const SEARCH_RADII = [6000, 20000];
-        const OVERPASS_ENDPOINTS = [
-            'https://overpass-api.de/api/interpreter',
-            'https://overpass.kumi.systems/api/interpreter',
-            'https://overpass.private.coffee/api/interpreter',
-            'https://lz4.overpass-api.de/api/interpreter',
-            'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
-        ];
-        const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-        const KEEP_TAGS = ['name', 'name:vi', 'amenity', 'leisure', 'tourism', 'shop', 'historic', 'cuisine', 'opening_hours', 'phone', 'addr:housenumber', 'addr:street', 'addr:suburb', 'addr:subdistrict', 'addr:quarter', 'addr:district', 'addr:city'];
-        const OSM_FILTERS = {
-            drink: ['["amenity"~"^(cafe|ice_cream)$"]', '["shop"~"^(tea|coffee|beverages)$"]', '["cuisine"~"bubble_tea|coffee_shop|tea"]'],
-            food: ['["amenity"~"^(restaurant|fast_food|food_court)$"]'],
-            play: ['["leisure"~"^(playground|amusement_arcade|bowling_alley|swimming_pool|water_park|sports_centre|fitness_centre|miniature_golf|escape_game|trampoline_park|dance|ice_rink)$"]', '["tourism"="theme_park"]', '["amenity"="karaoke_box"]'],
-            scenic: ['["tourism"~"^(attraction|viewpoint|zoo|museum|theme_park)$"]', '["leisure"~"^(park|garden|nature_reserve)$"]', '["historic"]'],
-            cinema: ['["amenity"="cinema"]'],
-            solo_stay: ['["tourism"~"^(hotel|motel|guest_house|hostel|apartment|chalet)$"]'],
-            gaming: ['["amenity"="internet_cafe"]', '["leisure"="amusement_arcade"]', '["shop"="video_games"]']
-        };
-        const OSM_TYPE_LABELS = {
-            cafe: 'Quán cà phê', ice_cream: 'Tiệm kem', tea: 'Tiệm trà', coffee: 'Cà phê', beverages: 'Đồ uống',
-            restaurant: 'Nhà hàng / quán ăn', fast_food: 'Quán ăn nhanh', food_court: 'Khu ẩm thực',
-            playground: 'Sân chơi', amusement_arcade: 'Khu game / giải trí', bowling_alley: 'Bowling', swimming_pool: 'Hồ bơi',
-            water_park: 'Công viên nước', sports_centre: 'Trung tâm thể thao', fitness_centre: 'Phòng tập', miniature_golf: 'Golf mini',
-            escape_game: 'Escape room', trampoline_park: 'Khu nhún nhảy', dance: 'Lớp / sàn nhảy', ice_rink: 'Sân trượt băng', karaoke_box: 'Karaoke',
-            theme_park: 'Khu vui chơi', attraction: 'Điểm tham quan', viewpoint: 'Điểm ngắm cảnh', zoo: 'Sở thú', museum: 'Bảo tàng',
-            park: 'Công viên', garden: 'Vườn', nature_reserve: 'Khu thiên nhiên',
-            cinema: 'Rạp chiếu phim', hotel: 'Khách sạn', motel: 'Nhà nghỉ', guest_house: 'Nhà nghỉ / nhà khách', hostel: 'Hostel',
-            apartment: 'Căn hộ dịch vụ', chalet: 'Chalet / bungalow', internet_cafe: 'Quán net', video_games: 'Cửa hàng game'
-        };
-        const CATEGORY_COLORS = {
-            drink: ['#0369a1', '#0c4a6e'], food: ['#d97706', '#78350f'], play: ['#567d67', '#365042'],
-            scenic: ['#2d6a4f', '#1b4332'], cinema: ['#be123c', '#881337'], solo_stay: ['#4338ca', '#1e1b4b'], gaming: ['#6d28d9', '#3b0764']
-        };
-
-        const CATEGORY_IMAGES = {
-            drink: ['photo-1509042239860-f550ce710b93', 'photo-1495474472287-4d71bcdd2085', 'photo-1442512595331-e89e73853f31', 'photo-1461023058943-07fcbe16d735', 'photo-1544787219-7f47ccb76574', 'photo-1558857563-b371033873b8'],
-            food: ['photo-1555939594-58d7cb561ad1', 'photo-1512621776951-a57141f2eefd', 'photo-1544025162-d76694265947', 'photo-1504674900247-0877df9cc836', 'photo-1565299624946-b28f40a0ae38'],
-            play: ['photo-1511882150382-421056c89033', 'photo-1513883049090-d0b7439799bf', 'photo-1575429198097-0414ec08e8cd'],
-            scenic: ['photo-1506744038136-46273834b3fb', 'photo-1441974231531-c6227db76b6e', 'photo-1470071459604-3b5ec3a7fe05', 'photo-1501785888041-af3ef285b470', 'photo-1469474968028-56623f02e42e'],
-            cinema: ['photo-1489599849927-2ee91cede3ba', 'photo-1517604931442-7e0c8ed2963c', 'photo-1536440136628-849c177e76a1', 'photo-1478720568477-152d9b164e26'],
-            solo_stay: ['photo-1522771739844-6a9f6d5f14af', 'photo-1505693416388-ac5ce068fe85', 'photo-1540518614846-7eded433c457'],
-            gaming: ['photo-1542751371-adc38448a05e', 'photo-1511512578047-dfb367046420', 'photo-1538481199705-c710c4e965fc']
-        };
-
-        function pickCategoryImage(category, name) {
-            const pool = CATEGORY_IMAGES[category] || [];
-            if (!pool.length) return '';
-            let hash = 0;
-            for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
-            return 'https://images.unsplash.com/' + pool[hash % pool.length] + '?auto=format&fit=crop&w=480&q=75';
-        }
-
-        let locationAsked = false;
-        const memCache = {};
-        const prefetchedBases = {};
-        let nearbyRequestId = 0;
-
-        function buildOverpassQuery(category, lat, lng, radius) {
-            const parts = [];
-            (OSM_FILTERS[category] || []).forEach(function (filter) {
-                ['node', 'way'].forEach(function (type) {
-                    parts.push(type + filter + '["name"](around:' + radius + ',' + lat + ',' + lng + ');');
-                });
-            });
-            return '[out:json][timeout:10];(' + parts.join('') + ');out center 120;';
-        }
-
-        // Gọi song song nhiều máy chủ Overpass, lấy máy chủ trả lời nhanh nhất
-        async function fetchOverpass(query) {
-            const controllers = [];
-            const attempts = OVERPASS_ENDPOINTS.map(function (endpoint) {
-                const controller = new AbortController();
-                controllers.push(controller);
-                const timeoutId = setTimeout(function () { controller.abort(); }, 9000);
-                return fetch(endpoint + '?data=' + encodeURIComponent(query), { signal: controller.signal })
-                    .then(function (res) {
-                        clearTimeout(timeoutId);
-                        if (!res.ok) throw new Error('HTTP ' + res.status);
-                        return res.text();
-                    })
-                    .then(function (text) {
-                        if (text.trim().charAt(0) !== '{') throw new Error('Máy chủ bản đồ đang bận');
-                        const data = JSON.parse(text);
-                        if (!data || !Array.isArray(data.elements)) throw new Error('Dữ liệu không hợp lệ');
-                        return data;
-                    });
-            });
-            try {
-                const data = await Promise.any(attempts);
-                controllers.forEach(function (c) { try { c.abort(); } catch (e) {} });
-                return data;
-            } catch (aggregate) {
-                const msgs = (aggregate.errors || [aggregate]).map(function (e) { return e && e.message ? e.message : String(e); });
-                throw new Error(msgs.filter(function (m, i) { return msgs.indexOf(m) === i; }).join(' / '));
-            }
-        }
-
-        // Nguồn nhanh: Nominatim (trả lời ~1 giây). Dùng để hiện kết quả đầu tiên ngay.
-        const NOMINATIM_TERMS = {
-            drink: ['cafe', 'bubble tea', 'ice cream'],
-            food: ['restaurant', 'fast food'],
-            play: ['playground', 'swimming pool', 'sports centre'],
-            scenic: ['park', 'attraction', 'museum'],
-            cinema: ['cinema'],
-            solo_stay: ['hotel', 'guest house', 'hostel'],
-            gaming: ['internet cafe', 'arcade']
-        };
-
-        async function fetchNominatim(category, base) {
-            const d = 0.09;
-            const viewbox = [base.lng - d, base.lat + d, base.lng + d, base.lat - d].join(',');
-            const terms = NOMINATIM_TERMS[category] || [];
-            const results = await Promise.all(terms.map(function (term, i) {
-                return new Promise(function (resolve) { setTimeout(resolve, i * 300); }).then(function () {
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(function () { controller.abort(); }, 8000);
-                    const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=40&bounded=1&accept-language=vi' +
-                        '&viewbox=' + viewbox + '&q=' + encodeURIComponent(term);
-                    return fetch(url, { signal: controller.signal })
-                        .then(function (res) { clearTimeout(timeoutId); if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-                        .catch(function () { clearTimeout(timeoutId); return []; });
-                });
-            }));
-
-            const elements = [];
-            results.forEach(function (list) {
-                (Array.isArray(list) ? list : []).forEach(function (r) {
-                    const name = r.name || (r.display_name ? r.display_name.split(',')[0] : '');
-                    if (!name) return;
-                    const addr = r.address || {};
-                    const tags = {
-                        name: name,
-                        'addr:housenumber': addr.house_number,
-                        'addr:street': addr.road,
-                        'addr:suburb': addr.suburb || addr.quarter || addr.neighbourhood,
-                        'addr:city': addr.city || addr.town || addr.county
-                    };
-                    tags[r.category || 'amenity'] = r.type;
-                    elements.push({ lat: parseFloat(r.lat), lon: parseFloat(r.lon), tags: tags });
-                });
-            });
-            if (elements.length === 0) throw new Error('Nominatim không có kết quả');
-            return elements;
-        }
-
-        function slimElements(elements) {
-            return (elements || []).map(function (el) {
-                const tags = {};
-                const src = el.tags || {};
-                KEEP_TAGS.forEach(function (k) { if (src[k]) tags[k] = src[k]; });
-                return {
-                    lat: el.lat !== undefined ? el.lat : (el.center && el.center.lat),
-                    lon: el.lon !== undefined ? el.lon : (el.center && el.center.lon),
-                    tags: tags
-                };
-            }).filter(function (el) { return el.lat !== undefined && el.lon !== undefined && !isNaN(el.lat) && !isNaN(el.lon); });
-        }
-
-        function readCache(key) {
-            try {
-                const raw = localStorage.getItem('compass_osm2_' + key);
-                if (!raw) return null;
-                const entry = JSON.parse(raw);
-                return (Date.now() - entry.t < CACHE_TTL_MS) ? entry : null;
-            } catch (e) { return null; }
-        }
-
-        function writeCache(key, entry) {
-            try { localStorage.setItem('compass_osm2_' + key, JSON.stringify(entry)); } catch (e) {}
-        }
-
-        async function fetchOverpassElements(category, base) {
-            let elements = [];
-            let radius = SEARCH_RADII[0];
-            for (let i = 0; i < SEARCH_RADII.length; i++) {
-                radius = SEARCH_RADII[i];
-                const data = await fetchOverpass(buildOverpassQuery(category, base.lat, base.lng, radius));
-                elements = slimElements(data.elements);
-                if (normalizeOsmPlaces(elements, category, base).length >= MAX_PLACES) break;
-            }
-            return { elements: elements, radius: radius };
-        }
-
-        // Nominatim cho kết quả nhanh (hiện ngay), Overpass cho kết quả đầy đủ (cập nhật sau)
-        async function loadNearbyPlaces(category, base, onPartial) {
-            const key = category + ':' + base.lat.toFixed(2) + ',' + base.lng.toFixed(2);
-            let entry = memCache[key] || readCache(key);
-
-            if (!entry) {
-                let fastEls = [];
-                const fastP = fetchNominatim(category, base).then(function (els) {
-                    fastEls = slimElements(els);
-                    const items = normalizeOsmPlaces(fastEls, category, base).slice(0, MAX_PLACES);
-                    if (onPartial && items.length) onPartial({ items: items, radiusKm: 10, partial: true });
-                }).catch(function () {});
-                const fullP = fetchOverpassElements(category, base).catch(function (err) { return { error: err }; });
-
-                const fullResult = await fullP;
-                await fastP;
-
-                if (fullResult && fullResult.elements) {
-                    entry = { t: Date.now(), radius: fullResult.radius, elements: fullResult.elements.concat(fastEls) };
-                } else if (fastEls.length) {
-                    entry = { t: Date.now() - (CACHE_TTL_MS - 15 * 60 * 1000), radius: 10000, elements: fastEls };
-                } else {
-                    throw (fullResult && fullResult.error) || new Error('Không có dữ liệu');
-                }
-                writeCache(key, entry);
-            }
-            memCache[key] = entry;
-
-            return {
-                items: normalizeOsmPlaces(entry.elements, category, base).slice(0, MAX_PLACES),
-                radiusKm: entry.radius / 1000
             };
-        }
 
-        function normalizeOsmPlaces(elements, category, base) {
-            const seen = {};
-            const out = [];
-            const colors = CATEGORY_COLORS[category] || ['#567d67', '#365042'];
-
-            (elements || []).forEach(function (el) {
-                const tags = el.tags || {};
-                const name = tags['name:vi'] || tags.name;
-                const lat = el.lat !== undefined ? el.lat : (el.center && el.center.lat);
-                const lng = el.lon !== undefined ? el.lon : (el.center && el.center.lon);
-                if (!name || lat === undefined || lng === undefined) return;
-
-                const key = name.toLowerCase() + '|' + lat.toFixed(3) + ',' + lng.toFixed(3);
-                if (seen[key]) return;
-                seen[key] = true;
-
-                const typeKey = tags.amenity || tags.leisure || tags.tourism || tags.shop || tags.historic || '';
-                const typeLabel = OSM_TYPE_LABELS[typeKey] || (tags.historic ? 'Di tích' : 'Địa điểm');
-                const addrParts = [
-                    [tags['addr:housenumber'], tags['addr:street']].filter(Boolean).join(' '),
-                    tags['addr:suburb'] || tags['addr:subdistrict'] || tags['addr:quarter'],
-                    tags['addr:district'] || tags['addr:city']
-                ].filter(Boolean);
-                const distanceKm = calculateHaversineKm(base.lat, base.lng, lat, lng);
-                const cuisine = tags.cuisine ? ' • ' + tags.cuisine.replace(/_/g, ' ').replace(/;/g, ', ') : '';
-                const thumb = createFallbackThumbDataUrl(name, colors[0], colors[1]);
-
-                out.push({
-                    name: name,
-                    lat: lat,
-                    lng: lng,
-                    distanceKm: distanceKm,
-                    address: addrParts.length ? addrParts.join(', ') : 'Cách vị trí của bạn khoảng ' + formatDistanceKm(distanceKm) + ' (xem chính xác trên bản đồ)',
-                    rating: '',
-                    hours: tags.opening_hours || 'Chưa có giờ — xem trên Google Maps',
-                    note: typeLabel + cuisine + (tags.phone ? ' • ĐT: ' + tags.phone : ''),
-                    image: pickCategoryImage(category, name) || thumb,
-                    fallbackImage: thumb,
-                    mapsUrl: 'https://www.google.com/maps/search/' + encodeURIComponent(name) + '/@' + lat + ',' + lng + ',18z'
+            // ==================== STEP 1 LOGIC ====================
+            window.selectEnergy = function (level, el) {
+                state.energy = level;
+                document.querySelectorAll('.energy-card').forEach(card => {
+                    card.classList.remove('border-sage-600', 'bg-white', 'ring-2', 'ring-sage-500/20');
+                    card.classList.add('border-sage-100', 'bg-white/75');
                 });
-            });
+                el.classList.remove('border-sage-100', 'bg-white/75');
+                el.classList.add('border-sage-600', 'bg-white', 'ring-2', 'ring-sage-500/20');
+                updateStep1Button();
+            };
 
-            out.sort(function (a, b) { return a.distanceKm - b.distanceKm; });
-            return out;
-        }
-
-        function drawPlaceCards(listEl, items, introHtml) {
-            listEl.innerHTML = introHtml + items.map(function (place, idx) {
-                const safeImg = escapeHtml(place.image || place.fallbackImage || '');
-                const safeFallback = escapeHtml(place.fallbackImage || '');
-                const directionsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + place.lat + ',' + place.lng;
-                const ratingHtml = place.rating
-                    ? '<span class="text-xs font-semibold text-amberSoft-600 flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><span>' + escapeHtml(place.rating) + '</span></span>'
-                    : '';
-                return `
-                    <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-sage-200/80 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 flex-grow">
-                            <div class="w-full sm:w-32 h-36 sm:h-24 rounded-2xl overflow-hidden bg-sage-100 shrink-0 border border-sage-200/60">
-                                <img src="${safeImg}" alt="${escapeHtml(place.name)}" loading="lazy" onerror="this.onerror=null;this.src='${safeFallback}';" class="w-full h-full object-cover">
-                            </div>
-
-                            <div class="space-y-1.5 flex-grow">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sage-100 text-sage-700">
-                                        #${idx + 1} • ${idx === 0 ? 'Gần nhất • ' : ''}${formatDistanceKm(place.distanceKm)}
-                                    </span>
-                                    ${ratingHtml}
-                                    <span class="text-xs text-sage-500">• ${escapeHtml(place.hours)}</span>
-                                </div>
-
-                                <h4 class="font-display font-bold text-base sm:text-lg text-sage-900">
-                                    ${escapeHtml(place.name)}
-                                </h4>
-                                <p class="text-xs text-sage-600 flex items-start gap-1.5">
-                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sage-400 shrink-0 mt-0.5"></i>
-                                    <span>${escapeHtml(place.address)}</span>
-                                </p>
-                                <p class="text-xs text-sage-700 bg-sage-50/80 px-3 py-2 rounded-xl leading-relaxed">
-                                    ${escapeHtml(place.note)}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="shrink-0 flex sm:flex-col items-stretch sm:items-end justify-end gap-2">
-                            <a href="${escapeHtml(place.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none sm:w-full px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs transition-all">
-                                <i data-lucide="map" class="w-4 h-4"></i>
-                                <span>Xem quán</span>
-                            </a>
-                            <a href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none sm:w-full px-4 py-2.5 rounded-xl bg-white hover:bg-sage-50 border border-sage-200 text-sage-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
-                                <i data-lucide="navigation" class="w-4 h-4"></i>
-                                <span>Chỉ đường</span>
-                            </a>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        // --- 6c. GOOGLE PLACES (tùy chọn, cần API key) ---
-        const GOOGLE_QUERIES = {
-            drink: 'quán cà phê trà sữa',
-            food: 'quán ăn',
-            play: 'khu vui chơi giải trí',
-            scenic: 'công viên địa điểm tham quan cảnh đẹp',
-            cinema: 'rạp chiếu phim',
-            solo_stay: 'nhà nghỉ khách sạn',
-            gaming: 'quán net game'
-        };
-        const googleKey = GOOGLE_PLACES_API_KEY.trim();
-        const googleCache = {};
-
-        async function fetchGooglePlaces(category, base) {
-            const cacheKey = category + ':' + base.lat.toFixed(3) + ',' + base.lng.toFixed(3);
-            const hit = googleCache[cacheKey];
-            if (hit && Date.now() - hit.t < 10 * 60 * 1000) return hit.items;
-
-            const controller = new AbortController();
-            const timeoutId = setTimeout(function () { controller.abort(); }, 10000);
-            let res;
-            try {
-                res = await fetch('https://places.googleapis.com/v1/places:searchText', {
-                    method: 'POST',
-                    signal: controller.signal,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Goog-Api-Key': googleKey,
-                        'X-Goog-FieldMask': 'places.displayName,places.formattedAddress,places.location,places.rating,places.userRatingCount,places.regularOpeningHours.weekdayDescriptions,places.currentOpeningHours.openNow,places.photos.name,places.googleMapsUri,places.primaryTypeDisplayName'
-                    },
-                    body: JSON.stringify({
-                        textQuery: GOOGLE_QUERIES[category] || 'quán',
-                        languageCode: 'vi',
-                        regionCode: 'VN',
-                        pageSize: 20,
-                        rankPreference: 'DISTANCE',
-                        locationBias: { circle: { center: { latitude: base.lat, longitude: base.lng }, radius: 3000 } }
-                    })
+            window.selectTime = function (timeVal, el) {
+                state.time = timeVal;
+                document.querySelectorAll('.time-pill').forEach(pill => {
+                    pill.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+                    pill.classList.add('bg-white/75', 'text-sage-800', 'border-sage-200');
                 });
-            } finally {
-                clearTimeout(timeoutId);
-            }
-            if (!res.ok) {
-                let detail = '';
-                try { const j = await res.json(); detail = j && j.error && j.error.message ? j.error.message : ''; } catch (e) {}
-                throw new Error('Google ' + res.status + (detail ? ': ' + detail.slice(0, 120) : ''));
-            }
-            const data = await res.json();
-            const colors = CATEGORY_COLORS[category] || ['#567d67', '#365042'];
-            const dayIdx = (new Date().getDay() + 6) % 7;
+                el.classList.remove('bg-white/75', 'text-sage-800', 'border-sage-200');
+                el.classList.add('bg-sage-600', 'text-white', 'border-sage-600');
+                updateStep1Button();
+            };
 
-            const items = (data.places || []).filter(function (p) { return p.location; }).map(function (p) {
-                const name = (p.displayName && p.displayName.text) || 'Địa điểm';
-                const lat = p.location.latitude;
-                const lng = p.location.longitude;
-                const distanceKm = calculateHaversineKm(base.lat, base.lng, lat, lng);
-                const thumb = createFallbackThumbDataUrl(name, colors[0], colors[1]);
-                const photoName = p.photos && p.photos[0] && p.photos[0].name;
-                const weekdays = p.regularOpeningHours && p.regularOpeningHours.weekdayDescriptions;
-                let hours = weekdays && weekdays[dayIdx] ? weekdays[dayIdx] : 'Xem giờ trên Google Maps';
-                if (p.currentOpeningHours && typeof p.currentOpeningHours.openNow === 'boolean') {
-                    hours = (p.currentOpeningHours.openNow ? 'Đang mở' : 'Đang đóng') + ' • ' + hours;
-                }
-                return {
-                    name: name,
-                    lat: lat,
-                    lng: lng,
-                    distanceKm: distanceKm,
-                    address: p.formattedAddress || 'Xem địa chỉ trên Google Maps',
-                    rating: p.rating ? p.rating.toFixed(1) + '/5' + (p.userRatingCount ? ' (' + p.userRatingCount + ')' : '') : '',
-                    hours: hours,
-                    note: (p.primaryTypeDisplayName && p.primaryTypeDisplayName.text) || 'Địa điểm',
-                    image: photoName ? 'https://places.googleapis.com/v1/' + photoName + '/media?maxWidthPx=480&key=' + encodeURIComponent(googleKey) : (pickCategoryImage(category, name) || thumb),
-                    fallbackImage: thumb,
-                    mapsUrl: p.googleMapsUri || ('https://www.google.com/maps/search/' + encodeURIComponent(name) + '/@' + lat + ',' + lng + ',18z')
-                };
-            }).sort(function (a, b) { return a.distanceKm - b.distanceKm; });
-
-            googleCache[cacheKey] = { t: Date.now(), items: items };
-            return items;
-        }
-
-        async function renderNearbyPlaces() {
-            const listEl = document.getElementById('nearby-places-list');
-            if (!listEl) return;
-
-            const requestId = ++nearbyRequestId;
-            const category = state.nearbyCategory;
-            const base = state.userCoords || DEFAULT_BASE_COORDS;
-
-            function show(payload, stillLoading) {
-                if (requestId !== nearbyRequestId) return;
-                if (payload.items.length === 0) {
-                    listEl.innerHTML = '<div class="text-center py-10 px-4 text-sm text-sage-600">Chưa tìm thấy địa điểm loại này quanh khu vực của bạn . Thử chọn tab khác nhé.</div>';
-                    return;
-                }
-                const where = (state.userCoords && state.userCoords.isRealGPS)
-                    ? ' quanh vị trí của bạn'
-                    : ' (bấm "Lấy vị trí của tôi" để chính xác hơn)';
-                const status = stillLoading ? ' Đang tìm thêm...' : '';
-                const intro = '<p class="text-xs text-sage-500 px-1">Có ' + payload.items.length + ' địa điểm, xếp từ gần đến xa' + where + '.' + status + '</p>';
-                drawPlaceCards(listEl, payload.items, intro);
+            function updateStep1Button() {
+                const btn = document.getElementById('btn-to-step-2');
+                btn.disabled = !(state.energy && state.time);
             }
 
-            listEl.innerHTML = '<div class="text-center py-12"><div class="w-10 h-10 mx-auto mb-3 rounded-full border-4 border-sage-200 border-t-sage-600 animate-spin"></div><p class="text-sm text-sage-600">Đang tìm các địa điểm thật quanh bạn...</p></div>';
+            function setStepper(stepNum) {
+                const ind1 = document.getElementById('step-ind-1');
+                const ind2 = document.getElementById('step-ind-2');
+                const ind3 = document.getElementById('step-ind-3');
+                const line1 = document.getElementById('step-line-1');
+                const line2 = document.getElementById('step-line-2');
 
-            let googleWarning = '';
-            if (googleKey) {
-                try {
-                    const gItems = await fetchGooglePlaces(category, base);
-                    if (requestId !== nearbyRequestId) return;
-                    show({ items: gItems, radiusKm: 3, source: 'google' }, false);
-                    return;
-                } catch (gErr) {
-                    googleWarning = '';
-                }
+                [ind1, ind2, ind3].forEach((el, idx) => {
+                    const circle = el.querySelector('span:first-child');
+                    const active = (idx + 1) <= stepNum;
+                    el.classList.toggle('opacity-50', !active);
+                    if (active) {
+                        circle.className = 'w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors';
+                    } else {
+                        circle.className = 'w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors';
+                    }
+                });
+
+                line1.style.width = stepNum >= 2 ? '100%' : '0%';
+                line2.style.width = stepNum >= 3 ? '100%' : '0%';
             }
 
-            try {
-                const payload = await loadNearbyPlaces(category, base, function (partial) { partial.warning = googleWarning; show(partial, true); });
-                payload.warning = googleWarning;
-                show(payload, false);
-            } catch (err) {
-                if (requestId !== nearbyRequestId) return;
-
-                const fallbackItems = (NEARBY_PLACES_DB[category] || []).map(function (place) {
-                    return Object.assign({}, place, { distanceKm: calculateHaversineKm(base.lat, base.lng, place.lat, place.lng) });
-                }).sort(function (a, b) { return a.distanceKm - b.distanceKm; });
-
-                const intro = '<div class="px-4 py-3 rounded-2xl bg-amberSoft-50 border border-amberSoft-200 text-xs text-amberSoft-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
-                    '<span>Chưa tải được địa điểm mới. Bạn kiểm tra kết nối mạng rồi bấm Thử lại nhé. Tạm thời hiện vài gợi ý có sẵn.</span>' +
-                    '<button type="button" onclick="window.renderNearbyPlaces()" class="font-semibold underline text-left sm:text-right shrink-0">Thử lại</button></div>';
-
-                if (fallbackItems.length === 0) {
-                    listEl.innerHTML = intro;
-                } else {
-                    drawPlaceCards(listEl, fallbackItems, intro);
-                }
-            }
-        }
-
-        // --- 7. API KEY & SETTINGS MODAL ---
-        function loadApiKeyFromStorage() {
-            try {
-                state.apiKey = (localStorage.getItem('compass_gemini_api_key') || '').trim();
-            } catch (e) {
-                state.apiKey = '';
-            }
-            updateApiStatusUI();
-        }
-
-        function updateApiStatusUI() {
-            const dot = document.getElementById('api-status-dot');
-            const label = document.getElementById('api-status-label');
-            const input = document.getElementById('api-key-input');
-
-            if (state.apiKey) {
-                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-                if (label) label.textContent = 'Gemini AI sẵn sàng';
-                if (input) input.value = state.apiKey;
-            } else {
-                if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
-                if (label) label.textContent = 'Chế độ Demo';
-                if (input) input.value = '';
-            }
-        }
-
-        function openApiModal() {
-            updateApiStatusUI();
-            const modal = document.getElementById('api-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeApiModal() {
-            const modal = document.getElementById('api-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function saveApiKey() {
-            const val = document.getElementById('api-key-input').value.trim();
-            state.apiKey = val;
-            try {
-                localStorage.setItem('compass_gemini_api_key', val);
-            } catch (e) {}
-            updateApiStatusUI();
-            closeApiModal();
-            showToast(val ? 'Đã lưu cài đặt Gemini API Key!' : 'Đã chuyển sang Chế độ Demo.');
-        }
-
-        function clearApiKey() {
-            state.apiKey = '';
-            try {
-                localStorage.removeItem('compass_gemini_api_key');
-            } catch (e) {}
-            updateApiStatusUI();
-            closeApiModal();
-            showToast('Đã xóa API Key. Đang dùng Chế độ Demo.');
-        }
-
-        // --- 8. STEP 1 LOGIC ---
-        function setEnergy(level, btnEl) {
-            state.energy = level;
-            document.querySelectorAll('.energy-card').forEach(function (card) {
-                card.classList.remove('border-sage-600', 'bg-sage-50/90', 'ring-2', 'ring-sage-500/20');
-                card.classList.add('border-sage-100', 'bg-white/75');
-            });
-            if (btnEl) {
-                btnEl.classList.remove('border-sage-100', 'bg-white/75');
-                btnEl.classList.add('border-sage-600', 'bg-sage-50/90', 'ring-2', 'ring-sage-500/20');
-            }
-            checkStep1Ready();
-        }
-
-        function setTime(timeStr, btnEl) {
-            state.time = timeStr;
-            document.querySelectorAll('.time-pill').forEach(function (pill) {
-                pill.classList.remove('bg-sage-600', 'text-white', 'border-sage-600', 'shadow-sm');
-                pill.classList.add('bg-white/75', 'text-sage-800', 'border-sage-200');
-            });
-            if (btnEl) {
-                btnEl.classList.remove('bg-white/75', 'text-sage-800', 'border-sage-200');
-                btnEl.classList.add('bg-sage-600', 'text-white', 'border-sage-600', 'shadow-sm');
-            }
-            checkStep1Ready();
-        }
-
-        function checkStep1Ready() {
-            document.getElementById('btn-to-step-2').disabled = !(state.energy && state.time);
-        }
-
-        function updateStepper(activeStep) {
-            const ind2 = document.getElementById('step-ind-2');
-            const ind3 = document.getElementById('step-ind-3');
-            const line1 = document.getElementById('step-line-1');
-            const line2 = document.getElementById('step-line-2');
-
-            if (activeStep === 1) {
-                ind2.classList.add('opacity-50');
-                ind2.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors';
-                ind3.classList.add('opacity-50');
-                ind3.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors';
-                line1.style.width = '0%';
-                line2.style.width = '0%';
-            } else if (activeStep === 2) {
-                ind2.classList.remove('opacity-50');
-                ind2.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors';
-                ind3.classList.add('opacity-50');
-                line1.style.width = '100%';
-                line2.style.width = '0%';
-            } else if (activeStep === 3) {
-                ind2.classList.remove('opacity-50');
-                ind3.classList.remove('opacity-50');
-                ind3.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors';
-                line1.style.width = '100%';
-                line2.style.width = '100%';
-            }
-        }
-
-        function goToStep(stepNumber) {
-            if (stepNumber === 2) {
+            window.goToStep2 = function () {
+                if (!state.energy || !state.time) return;
                 state.heavyMind = document.getElementById('heavy-mind-input').value.trim();
-                shuffleNewQuestionDeck(false);
-
                 document.getElementById('step-1').classList.add('hidden');
-                document.getElementById('step-3').classList.add('hidden');
-                document.getElementById('step-loading').classList.add('hidden');
                 document.getElementById('step-2').classList.remove('hidden');
                 document.getElementById('step-2').classList.add('animate-fade-in-up');
-                updateStepper(2);
-            } else if (stepNumber === 1) {
+                setStepper(2);
+                window.shuffleNewQuestionDeck(false);
+            };
+
+            window.backToStep1 = function () {
                 document.getElementById('step-2').classList.add('hidden');
-                document.getElementById('step-3').classList.add('hidden');
-                document.getElementById('step-loading').classList.add('hidden');
                 document.getElementById('step-1').classList.remove('hidden');
-                updateStepper(1);
-            } else if (stepNumber === 3) {
-                generateDirections();
-            }
-        }
-
-        function backToStep1() {
-            goToStep(1);
-        }
-
-        // --- 9. STEP 2: 24-CARD POOL -> 6 RANDOM CARDS & SWIPE ---
-        function shuffleNewQuestionDeck(notifyUser) {
-            const poolCopy = MASTER_CARD_POOL.slice();
-            for (let i = poolCopy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                const temp = poolCopy[i];
-                poolCopy[i] = poolCopy[j];
-                poolCopy[j] = temp;
-            }
-            state.activeDeck = poolCopy.slice(0, 6);
-            state.currentCardIndex = 0;
-            state.dislikes = [];
-            state.slightInterests = [];
-            state.skipped = [];
-
-            renderCurrentPreferenceCard();
-            if (notifyUser) {
-                showToast('Đã bốc ngẫu nhiên 6 thẻ mới từ kho 24 thẻ!');
-            }
-        }
-
-        function renderCurrentPreferenceCard() {
-            const total = state.activeDeck.length;
-            const idx = state.currentCardIndex;
-            const cardData = state.activeDeck[idx];
-            if (!cardData) return;
-
-            document.getElementById('card-current-num').textContent = idx + 1;
-            const pct = Math.round((idx / total) * 100);
-            document.getElementById('card-percent').textContent = pct + '%';
-            document.getElementById('card-progress-bar').style.width = (((idx + 1) / total) * 100) + '%';
-
-            const cardEl = document.getElementById('swipe-card');
-            cardEl.classList.remove('swipe-left-exit', 'swipe-right-exit', 'swipe-skip-exit');
-            cardEl.style.transform = '';
-            document.getElementById('stamp-avoid').style.opacity = '0';
-            document.getElementById('stamp-interest').style.opacity = '0';
-
-            document.getElementById('card-category-tag').textContent = cardData.category;
-            document.getElementById('card-title').textContent = cardData.title;
-            document.getElementById('card-desc').textContent = cardData.desc;
-
-            const iconBox = document.getElementById('card-icon-box');
-            iconBox.innerHTML = '<i data-lucide="' + cardData.icon + '" class="w-8 h-8"></i>';
-            lucide.createIcons();
-        }
-
-        function handleSwipeAction(choice) {
-            if (isAnimatingCard || !state.activeDeck[state.currentCardIndex]) return;
-            isAnimatingCard = true;
-
-            const currentCard = state.activeDeck[state.currentCardIndex];
-            const cardEl = document.getElementById('swipe-card');
-
-            if (choice === 'avoid' || choice === 'left') {
-                state.dislikes.push(currentCard);
-                document.getElementById('stamp-avoid').style.opacity = '1';
-                cardEl.classList.add('swipe-left-exit');
-            } else if (choice === 'interest' || choice === 'right') {
-                state.slightInterests.push(currentCard);
-                document.getElementById('stamp-interest').style.opacity = '1';
-                cardEl.classList.add('swipe-right-exit');
-            } else {
-                state.skipped.push(currentCard);
-                cardEl.classList.add('swipe-skip-exit');
-            }
-
-            setTimeout(function () {
-                state.currentCardIndex++;
-                isAnimatingCard = false;
-                if (state.currentCardIndex < state.activeDeck.length) {
-                    renderCurrentPreferenceCard();
-                } else {
-                    document.getElementById('card-percent').textContent = '100%';
-                    generateDirections();
-                }
-            }, 280);
-        }
-
-        function setupSwipeGestures() {
-            const card = document.getElementById('swipe-card');
-            let startX = 0;
-            let currentX = 0;
-            let isDragging = false;
-
-            const onStart = function (clientX) {
-                if (isAnimatingCard) return;
-                isDragging = true;
-                startX = clientX;
-                card.style.transition = 'none';
+                setStepper(1);
             };
 
-            const onMove = function (clientX) {
-                if (!isDragging) return;
-                currentX = clientX - startX;
-                const rotate = currentX * 0.05;
-                card.style.transform = 'translateX(' + currentX + 'px) rotate(' + rotate + 'deg)';
-
-                const stampAvoid = document.getElementById('stamp-avoid');
-                const stampInterest = document.getElementById('stamp-interest');
-                if (currentX < -30) {
-                    stampAvoid.style.opacity = String(Math.min(1, Math.abs(currentX) / 100));
-                    stampInterest.style.opacity = '0';
-                } else if (currentX > 30) {
-                    stampInterest.style.opacity = String(Math.min(1, currentX / 100));
-                    stampAvoid.style.opacity = '0';
-                } else {
-                    stampAvoid.style.opacity = '0';
-                    stampInterest.style.opacity = '0';
-                }
+            // ==================== STEP 2: SWIPE CARDS ====================
+            window.shuffleNewQuestionDeck = function (showMsg) {
+                state.deck = shuffleArray(CARD_POOL_24).slice(0, 6);
+                state.cardIndex = 0;
+                state.responses = {};
+                renderCurrentCard();
+                if (showMsg) showToast('Đã bốc ngẫu nhiên 6 thẻ mới');
             };
 
-            const onEnd = function () {
-                if (!isDragging) return;
-                isDragging = false;
-                card.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
-
-                if (currentX < -90) {
-                    handleSwipeAction('avoid');
-                } else if (currentX > 90) {
-                    handleSwipeAction('interest');
-                } else {
-                    card.style.transform = '';
-                    document.getElementById('stamp-avoid').style.opacity = '0';
-                    document.getElementById('stamp-interest').style.opacity = '0';
-                }
-                currentX = 0;
-            };
-
-            card.addEventListener('touchstart', function (e) { onStart(e.touches[0].clientX); }, { passive: true });
-            card.addEventListener('touchmove', function (e) { onMove(e.touches[0].clientX); }, { passive: true });
-            card.addEventListener('touchend', onEnd);
-
-            card.addEventListener('mousedown', function (e) { onStart(e.clientX); });
-            window.addEventListener('mousemove', function (e) { onMove(e.clientX); });
-            window.addEventListener('mouseup', onEnd);
-
-            document.addEventListener('keydown', function (e) {
-                if (state.topMode !== 'compass') return;
-                const step2Visible = !document.getElementById('step-2').classList.contains('hidden');
-                if (!step2Visible || isAnimatingCard) return;
-
-                if (e.key === 'ArrowLeft') {
-                    handleSwipeAction('avoid');
-                } else if (e.key === 'ArrowRight') {
-                    handleSwipeAction('interest');
-                }
-            });
-        }
-
-        // --- 10. GEMINI API & SMART DEMO FALLBACK ---
-        async function generateDirections() {
-            document.getElementById('step-2').classList.add('hidden');
-            document.getElementById('step-3').classList.add('hidden');
-            document.getElementById('step-loading').classList.remove('hidden');
-            updateStepper(3);
-
-            if (!state.apiKey) {
-                setTimeout(function () {
-                    state.isDemoMode = true;
-                    const demoResult = buildDynamicDemoDirections();
-                    state.generatedResult = demoResult;
-                    renderStep3(demoResult);
-                }, 550);
-                return;
-            }
-
-            const energyMap = {
-                low: 'Cạn pin (mệt mỏi, cần sự nhẹ nhàng, ít áp lực)',
-                medium: 'Bình thường (tâm trí ổn định, có thể tập trung nhẹ)',
-                high: 'Đầy năng lượng (hào hứng, tò mò, muốn trải nghiệm)'
-            };
-
-            const dislikedTitles = state.dislikes.map(function (c) { return c.title; });
-            const interestedTitles = state.slightInterests.map(function (c) { return c.title; });
-
-            const userSummary = [
-                'Trạng thái hiện tại của người dùng:',
-                '- Mức năng lượng: ' + (energyMap[state.energy] || state.energy),
-                '- Thời gian rảnh: ' + state.time,
-                '- Điều đang làm nặng đầu: ' + (state.heavyMind ? state.heavyMind : 'Không chia sẻ cụ thể'),
-                '- Những điều NÉ TRÁNH: ' + (dislikedTitles.length > 0 ? dislikedTitles.join('; ') : 'Không có'),
-                '- Những điều có HỨNG THÚ NHẸ: ' + (interestedTitles.length > 0 ? interestedTitles.join('; ') : 'Chưa rõ')
-            ].join('\n');
-
-            const systemPrompt = 'Bạn là Compass AI — cố vấn định hướng theo phương pháp Designing Your Life. Hãy trả về JSON gồm empathy_note (string) và directions (mảng đúng 3 phần tử, mỗi phần tử có title, why_it_fits, micro_action_15m, reflection_question) bằng tiếng Việt ấm áp, không phán xét, tránh các mục né tránh.';
-
-            const payload = {
-                contents: [{ parts: [{ text: userSummary }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                generationConfig: {
-                    responseMimeType: 'application/json',
-                    responseSchema: {
-                        type: 'OBJECT',
-                        properties: {
-                            empathy_note: { type: 'STRING' },
-                            directions: {
-                                type: 'ARRAY',
-                                items: {
-                                    type: 'OBJECT',
-                                    properties: {
-                                        title: { type: 'STRING' },
-                                        why_it_fits: { type: 'STRING' },
-                                        micro_action_15m: { type: 'STRING' },
-                                        reflection_question: { type: 'STRING' }
-                                    },
-                                    required: ['title', 'why_it_fits', 'micro_action_15m', 'reflection_question']
-                                }
-                            }
-                        },
-                        required: ['empathy_note', 'directions']
-                    }
-                }
-            };
-
-            const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.apiKey);
-
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(function () { controller.abort(); }, 15000);
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
-
-                if (!response.ok) {
-                    throw new Error('HTTP ' + response.status);
-                }
-
-                const data = await response.json();
-                const rawText = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-                if (!rawText) throw new Error('Empty response');
-
-                const parsed = JSON.parse(rawText);
-                if (!parsed.directions || parsed.directions.length === 0) throw new Error('Invalid schema');
-
-                state.isDemoMode = false;
-                state.generatedResult = parsed;
-                renderStep3(parsed);
-            } catch (err) {
-                state.isDemoMode = true;
-                const fallback = buildDynamicDemoDirections();
-                state.generatedResult = fallback;
-                renderStep3(fallback);
-                showToast('Chưa gọi được Gemini API, đang dùng gợi ý có sẵn.');
-            }
-        }
-
-        function buildDynamicDemoDirections() {
-            const dislikedTags = new Set(state.dislikes.map(function (c) { return c.tag; }));
-            const dislikedNames = state.dislikes.map(function (c) { return c.title; });
-            const interestedCards = state.slightInterests.slice();
-
-            let empathy_note = '';
-            if (state.energy === 'low') {
-                empathy_note = 'Khi pin đang yếu, việc không biết mình muốn gì là phản ứng tự nhiên để não bộ được giảm tải. ';
-            } else if (state.energy === 'medium') {
-                empathy_note = 'Bạn đang có mức năng lượng vừa đủ để thử một bước nhỏ mà không cần ép mình phải chốt cả tương lai hôm nay. ';
-            } else {
-                empathy_note = 'Nguồn năng lượng hiện tại rất hợp để bạn thử nghiệm thực tế 15 phút thay vì chỉ suy nghĩ vòng vo. ';
-            }
-
-            if (state.heavyMind) {
-                empathy_note += 'Về điều đang làm bạn nặng đầu ("' + state.heavyMind + '"), hãy tạm gác áp lực và thử một bước nhỏ nhẹ nhàng trước.';
-            } else if (dislikedNames.length > 0) {
-                empathy_note += 'La bàn đã loại bớt những yếu tố bạn đang né tránh (như "' + dislikedNames[0] + '") để gợi ý vừa sức nhất.';
-            } else {
-                empathy_note += 'Hãy xem 3 gợi ý dưới đây như 3 mẫu thử miễn phí kéo dài 15 phút.';
-            }
-
-            const blueprintsByTag = {
-                organize: [
-                    {
-                        title: 'Người kiến tạo trật tự & không gian tĩnh',
-                        why_it_fits: 'Mang lại cảm giác kiểm soát nhẹ nhàng qua việc sắp xếp một góc nhỏ mà không tốn sức giao tiếp.',
-                        micro_action_15m: 'Chọn 1 góc nhỏ (bàn làm việc, ngăn kéo, hoặc màn hình điện thoại) và sắp xếp lại gọn gàng trong 15 phút.',
-                        reflection_question: 'Khi góc nhỏ vừa gọn gàng hơn, tâm trí bạn có thấy nhẹ đi không?'
-                    }
-                ],
-                creative: [
-                    {
-                        title: 'Người ghi chép & biểu đạt tự do',
-                        why_it_fits: 'Giúp giải tỏa suy nghĩ rối rắm mà không có áp lực đúng sai hay chấm điểm.',
-                        micro_action_15m: 'Viết tự do 15 phút về "Những điều mình đang muốn tạm gác lại lúc này" mà không cần trau chuốt câu chữ.',
-                        reflection_question: 'Điều gì hiện lên rõ nhất sau khi bạn viết ra giấy?'
-                    }
-                ],
-                curiosity: [
-                    {
-                        title: 'Người khám phá tri thức vi mô',
-                        why_it_fits: 'Nuôi dưỡng sự tò mò trong ' + (state.time || '15 phút') + ' mà không cần cam kết dài hạn.',
-                        micro_action_15m: 'Đọc hoặc xem một nội dung giải thích ngắn trong 15 phút về một chủ đề bạn thoáng tò mò.',
-                        reflection_question: 'Chủ đề này có khiến bạn muốn khám phá thêm vào ngày mai không?'
-                    }
-                ],
-                physical: [
-                    {
-                        title: 'Người kết nối lại với nhịp điệu cơ thể',
-                        why_it_fits: 'Giúp bạn tạm rời khỏi màn hình và suy nghĩ quá tải bằng chuyển động nhẹ nhàng.',
-                        micro_action_15m: 'Đi bộ chậm hoặc giãn cơ nhẹ trong 15 phút, chú ý quan sát 5 chi tiết xung quanh.',
-                        reflection_question: 'Cơ thể bạn cảm thấy thế nào sau 15 phút rời xa màn hình?'
-                    }
-                ],
-                solo: [
-                    {
-                        title: 'Người làm việc sâu trong không gian yên tĩnh',
-                        why_it_fits: 'Tôn trọng nhu cầu tĩnh lặng, không bị phân tán bởi đám đông hay tiếng ồn.',
-                        micro_action_15m: 'Bật nhạc nền nhẹ nhàng, chọn 1 việc cá nhân nhỏ bạn hay trì hoãn và làm trong 15 phút.',
-                        reflection_question: 'Khi ở một mình yên tĩnh, nhịp tập trung của bạn thế nào?'
-                    }
-                ],
-                empathy: [
-                    {
-                        title: 'Người kết nối ấm áp ở quy mô nhỏ',
-                        why_it_fits: 'Tạo sự kết nối chân thành 1-1 thay vì giao tiếp ồn ào tốn sức.',
-                        micro_action_15m: 'Nhắn một tin hỏi thăm ngắn gọn, chân thành cho một người bạn hoặc người thân bạn quý mến.',
-                        reflection_question: 'Sự kết nối nhỏ này mang lại cảm giác ấm áp hay tốn sức cho bạn?'
-                    }
-                ],
-                logic: [
-                    {
-                        title: 'Người tối ưu hóa & gỡ rối hệ thống',
-                        why_it_fits: 'Biến những thông tin rời rạc thành trật tự rõ ràng, dễ nhìn.',
-                        micro_action_15m: 'Rà soát lại một danh sách việc hoặc chi tiêu tuần qua và phân nhóm cho rõ ràng trong 15 phút.',
-                        reflection_question: 'Nhìn mọi thứ được sắp xếp logic có giúp bạn bớt phân vân không?'
-                    }
-                ],
-                rest: [
-                    {
-                        title: 'Người thực hành nghỉ ngơi có chủ đích',
-                        why_it_fits: 'Cho phép não bộ nghỉ ngơi thật sự trong 15 phút mà không thấy áy náy.',
-                        micro_action_15m: 'Ngồi hoặc nằm thư giãn, nhắm mắt nghe trọn vẹn 3 bản nhạc yêu thích mà không lướt mạng.',
-                        reflection_question: 'Sau 15 phút nghỉ ngơi thực sự, mức pin của bạn nhích lên bao nhiêu?'
-                    }
-                ],
-                social: [
-                    {
-                        title: 'Người trao đổi ý tưởng cởi mở',
-                        why_it_fits: 'Mượn góc nhìn bên ngoài để khơi thông suy nghĩ khi bạn thích tương tác.',
-                        micro_action_15m: 'Trao đổi ngắn 15 phút với một người bạn đáng tin cậy về một ý tưởng nhỏ bạn đang nghĩ tới.',
-                        reflection_question: 'Góc nhìn của người khác giúp bạn nhận ra điểm nào mới?'
-                    }
-                ]
-            };
-
-            const selectedDirections = [];
-            const usedTitles = new Set();
-
-            interestedCards.forEach(function (card) {
-                if (selectedDirections.length >= 3) return;
-                const list = blueprintsByTag[card.tag] || [];
-                list.forEach(function (item) {
-                    if (selectedDirections.length < 3 && !usedTitles.has(item.title)) {
-                        selectedDirections.push({
-                            title: item.title,
-                            why_it_fits: 'Dựa trên hứng thú nhẹ với "' + card.title + '". ' + item.why_it_fits,
-                            micro_action_15m: item.micro_action_15m,
-                            reflection_question: item.reflection_question
-                        });
-                        usedTitles.add(item.title);
-                    }
-                });
-            });
-
-            const fallbackOrder = ['organize', 'creative', 'curiosity', 'physical', 'solo', 'empathy', 'logic', 'rest', 'social']
-                .filter(function (tag) { return !dislikedTags.has(tag); });
-
-            fallbackOrder.forEach(function (tag) {
-                if (selectedDirections.length >= 3) return;
-                const list = blueprintsByTag[tag] || [];
-                list.forEach(function (item) {
-                    if (selectedDirections.length < 3 && !usedTitles.has(item.title)) {
-                        selectedDirections.push(item);
-                        usedTitles.add(item.title);
-                    }
-                });
-            });
-
-            const allItems = Object.values(blueprintsByTag).flat();
-            allItems.forEach(function (item) {
-                if (selectedDirections.length < 3 && !usedTitles.has(item.title)) {
-                    selectedDirections.push(item);
-                    usedTitles.add(item.title);
-                }
-            });
-
-            return {
-                empathy_note: empathy_note,
-                directions: selectedDirections.slice(0, 3)
-            };
-        }
-
-        // --- CÂU ĐỘNG VIÊN VUI VUI SAU BÀI TEST ---
-        const CHEER_LINES = {
-            low: [
-                'Pin 5% mà vẫn mở app này là bạn đã giỏi hơn điện thoại của mình rồi đó 🔋',
-                'Hôm nay làm được 1 việc nhỏ là đã đủ điểm đậu. Phần còn lại để mai tính nha!',
-                'Con rùa đi chậm vẫn tới đích, huống chi bạn còn có cà phê hỗ trợ ☕',
-                'Nghỉ ngơi không phải lười, là đang sạc pin cho phiên bản tốt hơn của bạn.',
-                'Không cần chạy nước rút, đi bộ thong thả cũng tính là đang tiến lên 🐢',
-                'Đầu óc quá tải thì cứ bấm "tạm dừng" — cuộc đời cho phép mà.',
-                'Hôm nay mệt thì làm ít, mai khỏe làm nhiều. Toán học đơn giản vậy thôi!',
-                'Ngay cả siêu anh hùng cũng cần ngủ trưa mà 🦸'
-            ],
-            medium: [
-                'Bạn đang ở mức "vừa đủ" — chuẩn bài để thử một bước nhỏ mà không cần ép bản thân 😄',
-                '15 phút thôi mà! Ngắn hơn một tập phim, nhẹ hơn một ly trà sữa size L 🧋',
-                'Không cần biết cả con đường, la bàn chỉ cần bạn bước thử một bước thôi.',
-                'Thử rồi không thích cũng là kết quả hay — bạn vừa loại được một hướng đi rồi đó!',
-                'Hôm nay không cần hoàn hảo, chỉ cần "có làm" là đẹp rồi ✨',
-                'Mỗi thử nghiệm nhỏ là một chiếc đinh ghim trên bản đồ cuộc đời bạn 📍',
-                'Cứ thử đi, tệ nhất thì mình có thêm một câu chuyện để kể bạn bè 😆',
-                'Bạn ổn hơn bạn nghĩ nhiều. Nghiêm túc đó!'
-            ],
-            high: [
-                'Năng lượng đầy thế này mà không thử gì thì phí điện lắm đó ⚡',
-                'Bạn đang như pin sạc 100% — chọn một thử nghiệm rồi phóng thôi 🚀',
-                'Tò mò là siêu năng lực. Hôm nay mình dùng nó ở mức vừa phải thôi nha 😎',
-                'Thử nhiều hướng không phải là lạc đường, đó là khám phá bản đồ!',
-                'Cứ vui vẻ mà thử. Sai thì rút kinh nghiệm, đúng thì ăn mừng bằng trà sữa 🧋',
-                'Đà đang tốt rồi! Nhớ uống nước giữa giờ để giữ phong độ nha 💧',
-                'Hôm nay bạn là phiên bản "chiến thần thử nghiệm". Mình tin bạn!',
-                'Thử xong nhớ ghi nhật ký — bạn của ngày mai sẽ cảm ơn bạn của hôm nay 📓'
-            ]
-        };
-
-        function showCheer() {
-            const pool = CHEER_LINES[state.energy] || CHEER_LINES.medium;
-            let line = pool[Math.floor(Math.random() * pool.length)];
-            let guard = 0;
-            while (pool.length > 1 && line === state.lastCheer && guard++ < 10) {
-                line = pool[Math.floor(Math.random() * pool.length)];
-            }
-            state.lastCheer = line;
-            const el = document.getElementById('cheer-text');
-            if (el) el.textContent = line;
-        }
-
-        // --- 11. RENDER STEP 3 ---
-        function renderStep3(data) {
-            document.getElementById('step-loading').classList.add('hidden');
-            document.getElementById('step-3').classList.remove('hidden');
-
-
-            document.getElementById('ai-empathy-note').textContent = data.empathy_note;
-            showCheer();
-
-            const container = document.getElementById('directions-container');
-            container.innerHTML = '';
-
-            const badgeStyles = [
-                'bg-sage-100 text-sage-700',
-                'bg-amberSoft-100 text-amberSoft-600',
-                'bg-sky-100 text-sky-700'
-            ];
-
-            data.directions.forEach(function (dir, index) {
-                const alreadySaved = state.journal.some(function (item) {
-                    return item.title === dir.title && item.action === dir.micro_action_15m;
-                });
-
-                const cardHtml = `
-                    <div class="glass-card rounded-3xl p-6 sm:p-7 transition-all hover:shadow-xl">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeStyles[index % badgeStyles.length]}">
-                                Thử nghiệm #${index + 1}
-                            </span>
-                            <span class="text-xs text-sage-500 flex items-center gap-1">
-                                <i data-lucide="clock" class="w-3.5 h-3.5"></i> Quy mô 15 phút • Không áp lực
-                            </span>
-                        </div>
-
-                        <h3 class="font-display text-lg sm:text-xl font-bold text-sage-900 mb-2">
-                            ${escapeHtml(dir.title)}
-                        </h3>
-
-                        <p class="text-xs sm:text-sm text-sage-600 mb-4 leading-relaxed">
-                            <strong class="text-sage-800 font-semibold">Tại sao phù hợp:</strong> ${escapeHtml(dir.why_it_fits)}
-                        </p>
-
-                        <div class="bg-sage-50/90 border border-sage-200/80 rounded-2xl p-4 mb-4">
-                            <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sage-700 mb-1.5">
-                                <i data-lucide="zap" class="w-3.5 h-3.5 text-amberSoft-500"></i>
-                                <span>Hành động nhỏ ngay bây giờ (15 phút)</span>
-                            </div>
-                            <p class="text-sm font-medium text-sage-900 leading-relaxed">
-                                ${escapeHtml(dir.micro_action_15m)}
-                            </p>
-                        </div>
-
-                        <div class="flex items-start gap-2 text-xs sm:text-sm text-sage-600 italic mb-5 px-1">
-                            <i data-lucide="help-circle" class="w-4 h-4 text-sage-400 shrink-0 mt-0.5"></i>
-                            <span>Câu hỏi tự vấn sau khi làm: "${escapeHtml(dir.reflection_question)}"</span>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-3 border-t border-sage-100">
-                            <button type="button" onclick="window.openTimerModal(${index})" class="flex-1 py-2.5 px-4 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
-                                <i data-lucide="play" class="w-4 h-4"></i>
-                                <span>Bắt đầu 15 phút</span>
-                            </button>
-
-                            <button type="button" id="save-btn-${index}" onclick="window.quickSaveDirection(${index})" ${alreadySaved ? 'disabled' : ''} class="py-2.5 px-4 rounded-xl ${alreadySaved ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-white hover:bg-sage-50 text-sage-800 border-sage-200'} border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
-                                <i data-lucide="${alreadySaved ? 'check-circle-2' : 'bookmark-plus'}" class="w-4 h-4"></i>
-                                <span>${alreadySaved ? 'Đã lưu nhật ký' : 'Lưu vào nhật ký'}</span>
-                            </button>
-                        </div>
-                    </div>
-                `;
-                container.insertAdjacentHTML('beforeend', cardHtml);
-            });
-
-            lucide.createIcons();
-        }
-
-        // --- 12. 15-MINUTE FOCUS TIMER & REFLECTION ---
-        function openTimerModal(dirIndex) {
-            const dir = state.generatedResult && state.generatedResult.directions && state.generatedResult.directions[dirIndex];
-            if (!dir) return;
-            activeTimerDirection = dir;
-            modalRating = 4;
-
-            document.getElementById('timer-direction-title').textContent = dir.title;
-            document.getElementById('timer-action-desc').textContent = dir.micro_action_15m;
-            document.getElementById('modal-reflection-note').value = '';
-            renderModalStarPicker();
-
-            timerSecondsLeft = 15 * 60;
-            timerPaused = false;
-            updateTimerDisplay();
-            updatePauseButtonUI();
-
-            const modal = document.getElementById('timer-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            startTimerInterval();
-        }
-
-        function startTimerInterval() {
-            clearInterval(timerInterval);
-            timerInterval = setInterval(function () {
-                if (!timerPaused) {
-                    timerSecondsLeft--;
-                    updateTimerDisplay();
-                    if (timerSecondsLeft <= 0) {
-                        clearInterval(timerInterval);
-                        document.getElementById('timer-status-text').textContent = 'Đã hết giờ! Hãy chấm sao và ghi chú cảm nhận của bạn nhé.';
-                        showToast('Hoàn thành phiên thử nghiệm!');
-                    }
-                }
-            }, 1000);
-        }
-
-        function updateTimerDisplay() {
-            const mins = Math.floor(Math.max(0, timerSecondsLeft) / 60);
-            const secs = Math.max(0, timerSecondsLeft) % 60;
-            document.getElementById('timer-display').textContent =
-                String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-        }
-
-        function toggleTimer() {
-            timerPaused = !timerPaused;
-            updatePauseButtonUI();
-        }
-
-        function resetTimer() {
-            timerSecondsLeft = 15 * 60;
-            timerPaused = false;
-            updateTimerDisplay();
-            updatePauseButtonUI();
-            startTimerInterval();
-        }
-
-        function adjustTimerMinutes(deltaMinutes) {
-            const nextSeconds = Math.max(60, Math.min(60 * 60, timerSecondsLeft + deltaMinutes * 60));
-            timerSecondsLeft = nextSeconds;
-            updateTimerDisplay();
-            showToast((deltaMinutes > 0 ? '+' : '') + deltaMinutes + ' phút cho đồng hồ tập trung');
-        }
-
-        function updatePauseButtonUI() {
-            const btn = document.getElementById('timer-toggle-btn');
-            if (timerPaused) {
-                btn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i><span>Tiếp tục</span>';
-                document.getElementById('timer-status-text').textContent = 'Đang tạm dừng. Bạn có thể tiếp tục bất cứ lúc nào.';
-            } else {
-                btn.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i><span>Tạm dừng</span>';
-                document.getElementById('timer-status-text').textContent = 'Thả lỏng vai và thử nghiệm nhẹ nhàng, không cần hoàn hảo.';
-            }
-            lucide.createIcons();
-        }
-
-        function renderModalStarPicker() {
-            const container = document.getElementById('modal-star-picker');
-            container.innerHTML = [1, 2, 3, 4, 5].map(function (star) {
-                const activeClass = star <= modalRating ? 'text-amber-400 fill-amber-400' : 'text-sage-200';
-                return `
-                    <button type="button" onclick="window.setModalRating(${star})" class="p-1.5 transition-transform hover:scale-125 focus:outline-none" title="${star} sao">
-                        <svg class="w-6 h-6 ${activeClass}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                        </svg>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function setModalRating(stars) {
-            modalRating = stars;
-            renderModalStarPicker();
-        }
-
-        function closeTimerModal() {
-            clearInterval(timerInterval);
-            const modal = document.getElementById('timer-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function saveReflectionLog() {
-            clearInterval(timerInterval);
-            const note = document.getElementById('modal-reflection-note').value.trim();
-            if (activeTimerDirection) {
-                saveToJournal(activeTimerDirection, modalRating, note);
-                markDirectionButtonSaved(activeTimerDirection);
-            }
-            closeTimerModal();
-            toggleJournalDrawer(true);
-            showToast('Đã lưu vào Nhật ký la bàn!');
-        }
-
-        // --- 13. COMPASS JOURNAL STORAGE & RENDERING ---
-        function quickSaveDirection(dirIndex) {
-            const dir = state.generatedResult && state.generatedResult.directions && state.generatedResult.directions[dirIndex];
-            if (!dir) return;
-            saveToJournal(dir, 0, '');
-            markDirectionButtonSaved(dir);
-            showToast('Đã lưu vào Nhật ký la bàn!');
-        }
-
-        function markDirectionButtonSaved(dir) {
-            if (!state.generatedResult) return;
-            const idx = state.generatedResult.directions.findIndex(function (d) { return d.title === dir.title; });
-            if (idx !== -1) {
-                const btn = document.getElementById('save-btn-' + idx);
-                if (btn) {
-                    btn.disabled = true;
-                    btn.className = 'py-2.5 px-4 rounded-xl bg-emerald-100 text-emerald-800 border-emerald-200 border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all';
-                    btn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Đã lưu nhật ký</span>';
-                    lucide.createIcons();
-                }
-            }
-        }
-
-        function saveToJournal(dir, rating, note) {
-            const existingIndex = state.journal.findIndex(function (item) {
-                return item.title === dir.title && item.action === dir.micro_action_15m;
-            });
-
-            if (existingIndex !== -1) {
-                if (rating > 0) state.journal[existingIndex].rating = rating;
-                if (note) state.journal[existingIndex].note = note;
-                persistJournal();
-                renderJournalList();
-                return;
-            }
-
-            const entry = {
-                id: String(Date.now()),
-                title: dir.title,
-                action: dir.micro_action_15m,
-                rating: rating || 0,
-                note: note || '',
-                date: new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
-            };
-            state.journal.unshift(entry);
-            persistJournal();
-            renderJournalList();
-        }
-
-        function rateJournalEntry(id, stars) {
-            const entry = state.journal.find(function (item) { return item.id === id; });
-            if (entry) {
-                entry.rating = stars;
-                persistJournal();
-                renderJournalList();
-                showToast('Đã đánh giá ' + stars + ' sao!');
-            }
-        }
-
-        function deleteJournalEntry(id) {
-            state.journal = state.journal.filter(function (item) { return item.id !== id; });
-            persistJournal();
-            renderJournalList();
-        }
-
-        function persistJournal() {
-            try {
-                localStorage.setItem('compass_ai_journal', JSON.stringify(state.journal));
-            } catch (e) {}
-            document.getElementById('journal-badge').textContent = String(state.journal.length);
-        }
-
-        function loadJournalFromStorage() {
-            try {
-                const raw = localStorage.getItem('compass_ai_journal');
-                if (raw) state.journal = JSON.parse(raw);
-            } catch (e) {
-                state.journal = [];
-            }
-            document.getElementById('journal-badge').textContent = String(state.journal.length);
-            renderJournalList();
-        }
-
-        function renderJournalList() {
-            const listEl = document.getElementById('journal-list');
-            if (state.journal.length === 0) {
-                listEl.innerHTML = `
-                    <div class="text-center py-12 px-4">
-                        <div class="w-14 h-14 rounded-2xl bg-sage-100 text-sage-500 flex items-center justify-center mx-auto mb-3">
-                            <i data-lucide="feather" class="w-7 h-7"></i>
-                        </div>
-                        <h4 class="font-display font-bold text-sage-800 text-sm mb-1">Chưa có thử nghiệm nào được lưu</h4>
-                        <p class="text-xs text-sage-500 leading-relaxed">
-                            Sau khi thử một hành động 15 phút, hãy lưu lại đây và chấm 1–5 sao kèm ghi chú cảm nhận.
-                        </p>
-                    </div>
-                `;
+            function renderCurrentCard() {
+                const cardEl = document.getElementById('swipe-card');
+                cardEl.classList.remove('swipe-left-exit', 'swipe-right-exit', 'swipe-skip-exit');
+                cardEl.style.transform = '';
+                cardEl.style.opacity = '1';
+
+                document.getElementById('stamp-avoid').style.opacity = '0';
+                document.getElementById('stamp-interest').style.opacity = '0';
+
+                const item = state.deck[state.cardIndex];
+                if (!item) return;
+
+                document.getElementById('card-current-num').textContent = state.cardIndex + 1;
+                const pct = Math.round((state.cardIndex / state.deck.length) * 100);
+                document.getElementById('card-percent').textContent = pct + '%';
+                document.getElementById('card-progress-bar').style.width = ((state.cardIndex + 1) / state.deck.length * 100) + '%';
+
+                document.getElementById('card-category-tag').textContent = item.category;
+                document.getElementById('card-title').textContent = item.title;
+                document.getElementById('card-desc').textContent = item.desc;
+
+                const iconBox = document.getElementById('card-icon-box');
+                iconBox.innerHTML = `<i data-lucide="${item.icon}" class="w-8 h-8"></i>`;
                 lucide.createIcons();
-                return;
             }
 
-            listEl.innerHTML = state.journal.map(function (item) {
-                const starsHtml = [1, 2, 3, 4, 5].map(function (star) {
-                    const activeClass = star <= item.rating ? 'text-amber-400 fill-amber-400' : 'text-sage-200';
-                    return `
-                        <button type="button" onclick="window.rateJournalEntry('${escapeHtml(item.id)}', ${star})" class="p-1 focus:outline-none transition-transform hover:scale-125" title="${star} sao">
-                            <svg class="w-5 h-5 ${activeClass}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                            </svg>
-                        </button>
-                    `;
-                }).join('');
+            window.swipeCard = function (choice) {
+                const item = state.deck[state.cardIndex];
+                if (!item) return;
 
-                const noteHtml = item.note
-                    ? '<p class="text-xs text-sage-700 bg-sage-50 px-3 py-2 rounded-xl mb-2.5 italic">"' + escapeHtml(item.note) + '"</p>'
+                state.responses[item.id] = choice;
+                const cardEl = document.getElementById('swipe-card');
+
+                if (choice === 'avoid') cardEl.classList.add('swipe-left-exit');
+                else if (choice === 'interest') cardEl.classList.add('swipe-right-exit');
+                else cardEl.classList.add('swipe-skip-exit');
+
+                setTimeout(() => {
+                    state.cardIndex++;
+                    if (state.cardIndex < state.deck.length) {
+                        renderCurrentCard();
+                    } else {
+                        document.getElementById('card-percent').textContent = '100%';
+                        document.getElementById('card-progress-bar').style.width = '100%';
+                        startGeneratingDirections();
+                    }
+                }, 240);
+            };
+
+            // Pointer drag support for swipe card
+            (function initCardDrag() {
+                const cardEl = document.getElementById('swipe-card');
+                let startX = 0;
+                let currentX = 0;
+                let dragging = false;
+
+                cardEl.addEventListener('pointerdown', (e) => {
+                    dragging = true;
+                    startX = e.clientX;
+                    currentX = 0;
+                    cardEl.style.transition = 'none';
+                });
+
+                window.addEventListener('pointermove', (e) => {
+                    if (!dragging) return;
+                    currentX = e.clientX - startX;
+                    const rot = currentX * 0.06;
+                    cardEl.style.transform = `translateX(${currentX}px) rotate(${rot}deg)`;
+
+                    const avoidStamp = document.getElementById('stamp-avoid');
+                    const interestStamp = document.getElementById('stamp-interest');
+                    avoidStamp.style.opacity = currentX < -30 ? Math.min(1, (-currentX - 30) / 70) : '0';
+                    interestStamp.style.opacity = currentX > 30 ? Math.min(1, (currentX - 30) / 70) : '0';
+                });
+
+                window.addEventListener('pointerup', () => {
+                    if (!dragging) return;
+                    dragging = false;
+                    cardEl.style.transition = '';
+                    if (currentX < -85) {
+                        window.swipeCard('avoid');
+                    } else if (currentX > 85) {
+                        window.swipeCard('interest');
+                    } else {
+                        cardEl.style.transform = '';
+                        document.getElementById('stamp-avoid').style.opacity = '0';
+                        document.getElementById('stamp-interest').style.opacity = '0';
+                    }
+                });
+
+                window.addEventListener('keydown', (e) => {
+                    if (document.getElementById('step-2').classList.contains('hidden')) return;
+                    if (e.key === 'ArrowLeft') window.swipeCard('avoid');
+                    if (e.key === 'ArrowRight') window.swipeCard('interest');
+                });
+            })();
+
+            // ==================== STEP 3: GENERATE DIRECTIONS ====================
+            function startGeneratingDirections() {
+                document.getElementById('step-2').classList.add('hidden');
+                document.getElementById('step-loading').classList.remove('hidden');
+
+                setTimeout(() => {
+                    document.getElementById('step-loading').classList.add('hidden');
+                    document.getElementById('step-3').classList.remove('hidden');
+                    setStepper(3);
+                    window.generateDirections();
+                    window.newCheer();
+                }, 700);
+            }
+
+            window.newCheer = function () {
+                const pool = CHEERS.filter(c => c !== document.getElementById('cheer-text').textContent);
+                const picked = pool[Math.floor(Math.random() * pool.length)] || CHEERS[0];
+                document.getElementById('cheer-text').textContent = picked;
+            };
+
+            window.generateDirections = function () {
+                const energyLabel = {
+                    low: 'đang cạn pin',
+                    medium: 'ở mức bình thường',
+                    high: 'đang đầy năng lượng'
+                }[state.energy] || 'hiện tại';
+
+                const mindNote = state.heavyMind
+                    ? ` Mình nghe thấy bạn đang vướng về "${state.heavyMind}".`
                     : '';
 
-                return `
-                    <div class="bg-white rounded-2xl p-4 border border-sage-200/80 shadow-xs">
-                        <div class="flex items-start justify-between gap-2 mb-1.5">
-                            <span class="text-[11px] font-medium text-sage-400">${escapeHtml(item.date)}</span>
-                            <button type="button" onclick="window.deleteJournalEntry('${escapeHtml(item.id)}')" class="text-sage-400 hover:text-rose-500 transition-colors" title="Xóa">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                document.getElementById('ai-empathy-note').textContent =
+                    `Bạn đang ${energyLabel} với quỹ thời gian ${state.time || '15 phút'}.${mindNote} Thay vì cố ép mình tìm đáp án lớn lao, hãy chọn một thử nghiệm nhỏ đủ nhẹ để bắt đầu ngay lúc này.`;
+
+                const picked3 = shuffleArray(DIRECTION_TEMPLATES).slice(0, 3);
+                state.currentDirections = picked3;
+
+                const container = document.getElementById('directions-container');
+                container.innerHTML = picked3.map((dir, i) => `
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 border border-sage-100 hover:border-sage-300 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold">${dir.tag}</span>
+                            <button type="button" onclick="window.saveDirectionToJournal(${i})" class="text-xs font-semibold text-sage-600 hover:text-sage-900 flex items-center gap-1 px-2.5 py-1 rounded-xl hover:bg-sage-50 transition-all">
+                                <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                                <span>Lưu nhật ký</span>
                             </button>
                         </div>
-                        <h4 class="font-display font-bold text-sm text-sage-900 mb-1">${escapeHtml(item.title)}</h4>
-                        <p class="text-xs text-sage-600 mb-2.5 leading-relaxed">${escapeHtml(item.action)}</p>
-                        ${noteHtml}
-                        <div class="pt-2.5 border-t border-sage-100 flex items-center justify-between">
-                            <span class="text-xs font-medium text-sage-600">Đánh giá:</span>
-                            <div class="flex items-center">${starsHtml}</div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-sage-900 mb-2">${dir.title}</h3>
+                        <p class="text-xs sm:text-sm text-sage-600 mb-3"><strong class="text-sage-800">Vì sao hợp lúc này:</strong> ${dir.why}</p>
+                        <div class="p-3.5 rounded-2xl bg-sage-50/90 text-xs sm:text-sm text-sage-800">
+                            <strong class="text-sage-900">Cách làm 15 phút:</strong> ${dir.action}
                         </div>
                     </div>
-                `;
-            }).join('');
+                `).join('');
 
-            lucide.createIcons();
-        }
+                lucide.createIcons();
+            };
 
-        function toggleJournalDrawer(open) {
-            const drawer = document.getElementById('journal-drawer');
-            const overlay = document.getElementById('journal-drawer-overlay');
-            if (open) {
-                renderJournalList();
-                overlay.classList.remove('hidden');
-                drawer.classList.remove('translate-x-full');
-            } else {
-                overlay.classList.add('hidden');
-                drawer.classList.add('translate-x-full');
-            }
-        }
-
-        // --- 14. RESET COMPASS / ALL DATA ---
-        function resetAllData() {
-            clearInterval(timerInterval);
-            switchTopMode('compass');
-            state.energy = null;
-            state.time = null;
-            state.heavyMind = '';
-            state.currentCardIndex = 0;
-            state.dislikes = [];
-            state.slightInterests = [];
-            state.skipped = [];
-
-            document.getElementById('heavy-mind-input').value = '';
-            document.querySelectorAll('.energy-card').forEach(function (card) {
-                card.classList.remove('border-sage-600', 'bg-sage-50/90', 'ring-2', 'ring-sage-500/20');
-                card.classList.add('border-sage-100', 'bg-white/75');
-            });
-            document.querySelectorAll('.time-pill').forEach(function (pill) {
-                pill.classList.remove('bg-sage-600', 'text-white', 'border-sage-600', 'shadow-sm');
-                pill.classList.add('bg-white/75', 'text-sage-800', 'border-sage-200');
-            });
-            document.getElementById('btn-to-step-2').disabled = true;
-
-            goToStep(1);
-        }
-
-        function resetDemoData() {
-            resetAllData();
-        }
-
-        // --- GAMES: 3 GAME GIẢI TỎA ---
-        let currentGame = 'bubble';
-        let gameCleanup = null;
-        let gameSoundOn = true;
-        let audioCtx = null;
-        
-        function playTone(freq, dur, vol) {
-            if (!gameSoundOn) return;
-            try {
-                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.value = freq;
-                gain.gain.setValueAtTime(vol || 0.05, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + dur);
-            } catch (e) {}
-        }
-        
-        function toggleGameSound() {
-            gameSoundOn = !gameSoundOn;
-            document.getElementById('game-sound-label').textContent = gameSoundOn ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
-        }
-        
-        function stopCurrentGame() {
-            if (gameCleanup) { gameCleanup(); gameCleanup = null; }
-        }
-        
-        function switchGame(name) {
-            stopCurrentGame();
-            currentGame = name;
-            ['bubble', 'memory', 'breath'].forEach(function (key) {
-                document.getElementById('gametab-' + key).className =
-                    'py-2.5 px-2 rounded-xl text-xs font-semibold transition-all ' +
-                    (key === name ? 'bg-white text-sage-900 shadow-xs' : 'text-sage-700 hover:bg-white/60');
-            });
-            if (name === 'bubble') startBubbleGame();
-            else if (name === 'memory') startMemoryGame();
-            else startBreathGame();
-        }
-        
-        // ---- Game 1: Nổ bong bóng ----
-        let bubbleTotal = 0;
-        function startBubbleGame() {
-            const stage = document.getElementById('game-stage');
-            stage.innerHTML =
-                '<div class="flex items-center justify-between mb-3 text-sm text-sage-700">' +
-                '<span>Đã nổ: <b id="bb-count" class="text-sage-900">' + bubbleTotal + '</b> bong bóng</span>' +
-                '<button type="button" onclick="window.switchGame(\'bubble\')" class="text-xs font-semibold underline text-sage-600">Làm mới</button></div>' +
-                '<div id="bb-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2.5"></div>' +
-                '<p class="text-xs text-sage-500 text-center mt-4">Chạm vào từng bong bóng. Không cần nhanh, cứ thong thả.</p>';
-        
-            const grid = document.getElementById('bb-grid');
-            const hues = [150, 160, 170, 40, 200, 280];
-            let left = 30;
-            for (let i = 0; i < 30; i++) {
-                const b = document.createElement('button');
-                b.type = 'button';
-                const h = hues[i % hues.length];
-                b.className = 'aspect-square rounded-full transition-all duration-200 hover:scale-105 active:scale-90 focus:outline-none';
-                b.style.background = 'radial-gradient(circle at 30% 30%, #ffffffcc, hsl(' + h + ',55%,78%))';
-                b.style.boxShadow = 'inset 0 -4px 8px hsla(' + h + ',40%,50%,0.25), 0 2px 6px rgba(45,65,55,0.12)';
-                b.addEventListener('click', function () {
-                    if (b.dataset.popped) return;
-                    b.dataset.popped = '1';
-                    b.style.transform = 'scale(1.4)';
-                    b.style.opacity = '0';
-                    playTone(380 + Math.random() * 400, 0.12, 0.06);
-                    bubbleTotal++;
-                    left--;
-                    document.getElementById('bb-count').textContent = bubbleTotal;
-                    if (left === 0) setTimeout(function () { if (currentGame === 'bubble') startBubbleGame(); }, 500);
+            // ==================== JOURNAL ====================
+            window.saveDirectionToJournal = function (idx) {
+                const dir = state.currentDirections[idx];
+                if (!dir) return;
+                state.journal.unshift({
+                    id: Date.now(),
+                    title: dir.title,
+                    tag: dir.tag,
+                    energy: state.energy,
+                    time: state.time,
+                    createdAt: new Date().toLocaleString('vi-VN')
                 });
-                grid.appendChild(b);
+                localStorage.setItem('compass_journal_v1', JSON.stringify(state.journal));
+                updateJournalBadge();
+                showToast('Đã lưu vào Nhật ký la bàn');
+            };
+
+            function updateJournalBadge() {
+                document.getElementById('journal-badge').textContent = state.journal.length;
             }
-        }
-        
-        // ---- Game 2: Lật thẻ ghi nhớ ----
-        function startMemoryGame() {
-            const stage = document.getElementById('game-stage');
-            const emojis = ['🌿', '🌸', '☕', '🎧', '🦋', '🌙', '🍀', '🐱'];
-            const deck = emojis.concat(emojis).sort(function () { return Math.random() - 0.5; });
-            let first = null, lock = false, moves = 0, matched = 0;
-            let best = 0;
-            try { best = parseInt(localStorage.getItem('compass_memory_best') || '0', 10); } catch (e) {}
-        
-            stage.innerHTML =
-                '<div class="flex items-center justify-between mb-3 text-sm text-sage-700">' +
-                '<span>Số lượt: <b id="mm-moves" class="text-sage-900">0</b>' + (best ? ' • Kỷ lục: ' + best : '') + '</span>' +
-                '<button type="button" onclick="window.switchGame(\'memory\')" class="text-xs font-semibold underline text-sage-600">Chơi lại</button></div>' +
-                '<div id="mm-grid" class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto"></div>' +
-                '<p id="mm-msg" class="text-sm text-center text-sage-600 mt-4 min-h-[20px]">Tìm các cặp hình giống nhau.</p>';
-        
-            const grid = document.getElementById('mm-grid');
-            deck.forEach(function (emoji) {
-                const c = document.createElement('button');
-                c.type = 'button';
-                c.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-sage-600 text-sage-600 hover:bg-sage-500 transition-all focus:outline-none';
-                c.textContent = emoji;
-                c.addEventListener('click', function () {
-                    if (lock || c.dataset.open || c.dataset.done) return;
-                    c.dataset.open = '1';
-                    c.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-white border-2 border-sage-300 transition-all';
-                    playTone(520, 0.08, 0.04);
-                    if (!first) { first = c; return; }
-                    moves++;
-                    document.getElementById('mm-moves').textContent = moves;
-                    if (first.textContent === c.textContent) {
-                        first.dataset.done = c.dataset.done = '1';
-                        first.className = c.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-emerald-50 border-2 border-emerald-300 transition-all';
-                        first = null;
-                        matched++;
-                        playTone(760, 0.18, 0.06);
-                        if (matched === emojis.length) {
-                            document.getElementById('mm-msg').textContent = '🎉 Hoàn thành sau ' + moves + ' lượt. Bạn làm tốt lắm!';
-                            try { if (!best || moves < best) localStorage.setItem('compass_memory_best', String(moves)); } catch (e) {}
-                        }
-                    } else {
-                        lock = true;
-                        const a = first, b = c;
-                        first = null;
-                        setTimeout(function () {
-                            [a, b].forEach(function (x) {
-                                delete x.dataset.open;
-                                x.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-sage-600 text-sage-600 hover:bg-sage-500 transition-all';
-                            });
-                            lock = false;
-                        }, 750);
-                    }
-                });
-                grid.appendChild(c);
-            });
-        }
-        
-        // ---- Game 3: Hít thở theo nhịp ----
-        function startBreathGame() {
-            const stage = document.getElementById('game-stage');
-            stage.innerHTML =
-                '<div class="flex flex-col items-center">' +
-                '<div class="relative w-56 h-56 flex items-center justify-center my-2">' +
-                '<div id="br-circle" class="absolute w-40 h-40 rounded-full bg-sage-300/70" style="transform:scale(0.6);transition:transform 4s ease-in-out"></div>' +
-                '<span id="br-text" class="relative font-display text-lg font-bold text-sage-900">Sẵn sàng?</span></div>' +
-                '<p class="text-xs text-sage-600 mb-4">Nhịp 4 – 4 – 6: hít vào, giữ, thở ra thật chậm.</p>' +
-                '<button type="button" id="br-btn" class="px-6 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm transition-all">Bắt đầu</button>' +
-                '<p class="text-xs text-sage-500 mt-3">Số chu kỳ đã hoàn thành: <b id="br-cycles" class="text-sage-900">0</b></p></div>';
-        
-            const circle = document.getElementById('br-circle');
-            const text = document.getElementById('br-text');
-            const btn = document.getElementById('br-btn');
-            const phases = [
-                { label: 'Hít vào...', sec: 4, scale: 1.2 },
-                { label: 'Giữ nhịp', sec: 4, scale: 1.2 },
-                { label: 'Thở ra...', sec: 6, scale: 0.6 }
-            ];
-            let running = false, timer = null, cycles = 0, p = 0;
-        
-            function step() {
-                if (!running) return;
-                const ph = phases[p];
-                text.textContent = ph.label;
-                circle.style.transition = 'transform ' + ph.sec + 's ease-in-out';
-                circle.style.transform = 'scale(' + ph.scale + ')';
-                playTone(p === 0 ? 330 : p === 1 ? 392 : 262, 0.4, 0.03);
-                timer = setTimeout(function () {
-                    p++;
-                    if (p >= phases.length) {
-                        p = 0;
-                        cycles++;
-                        document.getElementById('br-cycles').textContent = cycles;
-                    }
-                    step();
-                }, ph.sec * 1000);
-            }
-        
-            function stop() {
-                running = false;
-                clearTimeout(timer);
-            }
-        
-            btn.addEventListener('click', function () {
-                if (running) {
-                    stop();
-                    btn.textContent = 'Tiếp tục';
-                    text.textContent = 'Tạm nghỉ';
-                } else {
-                    running = true;
-                    p = 0;
-                    btn.textContent = 'Tạm dừng';
-                    step();
+
+            window.toggleJournalDrawer = function (open) {
+                const drawer = document.getElementById('journal-drawer');
+                drawer.classList.toggle('hidden', !open);
+                if (open) renderJournalList();
+                lucide.createIcons();
+            };
+
+            function renderJournalList() {
+                const list = document.getElementById('journal-list');
+                if (!state.journal.length) {
+                    list.innerHTML = `<p class="text-sm text-sage-500 text-center py-10">Chưa có thử nghiệm nào được lưu. Ở Bước 3, hãy bấm "Lưu nhật ký" trên hướng bạn muốn thử.</p>`;
+                    return;
                 }
-            });
-        
-            gameCleanup = stop;
-        }
+                list.innerHTML = state.journal.map(entry => `
+                    <div class="p-4 rounded-2xl bg-sage-50 border border-sage-100">
+                        <div class="flex items-center justify-between text-[11px] text-sage-500 mb-1">
+                            <span class="font-semibold text-sage-700">${entry.tag}</span>
+                            <span>${entry.createdAt}</span>
+                        </div>
+                        <p class="text-sm font-bold text-sage-900">${entry.title}</p>
+                    </div>
+                `).join('');
+            }
 
-        // --- 15. EXPLICIT WINDOW BINDINGS FOR ALL INLINE HANDLERS ---
-        window.switchTopMode = switchTopMode;
-        window.setEnergy = setEnergy;
-        window.setTime = setTime;
-        window.handleSwipeAction = handleSwipeAction;
-        window.shuffleNewQuestionDeck = shuffleNewQuestionDeck;
-        window.goToStep = goToStep;
-        window.generateDirections = generateDirections;
-        window.openTimerModal = openTimerModal;
-        window.closeTimerModal = closeTimerModal;
-        window.toggleTimer = toggleTimer;
-        window.resetTimer = resetTimer;
-        window.adjustTimerMinutes = adjustTimerMinutes;
-        window.saveReflectionLog = saveReflectionLog;
-        window.switchExploreCategory = switchExploreCategory;
-        window.requestUserLocation = requestUserLocation;
-        window.openApiModal = openApiModal;
-        window.closeApiModal = closeApiModal;
-        window.saveApiKey = saveApiKey;
-        window.clearApiKey = clearApiKey;
-        window.resetAllData = resetAllData;
-        window.renderNearbyPlaces = renderNearbyPlaces;
-        window.newCheer = showCheer;
-        window.switchGame = switchGame;
-        window.toggleGameSound = toggleGameSound;
-        window.stopCurrentGame = stopCurrentGame;
+            window.clearJournal = function () {
+                state.journal = [];
+                localStorage.removeItem('compass_journal_v1');
+                updateJournalBadge();
+                renderJournalList();
+                showToast('Đã xóa nhật ký');
+            };
 
-        // Backward-compatible aliases
-        window.selectEnergy = setEnergy;
-        window.selectTime = setTime;
-        window.swipeCard = handleSwipeAction;
-        window.backToStep1 = backToStep1;
-        window.saveJournalEntry = saveReflectionLog;
-        window.switchNearbyCategory = switchExploreCategory;
-        window.openSettingsModal = openApiModal;
-        window.closeSettingsModal = closeApiModal;
-        window.saveSettings = saveApiKey;
-        window.resetDemoData = resetDemoData;
-        window.quickSaveDirection = quickSaveDirection;
-        window.rateJournalEntry = rateJournalEntry;
-        window.deleteJournalEntry = deleteJournalEntry;
-        window.toggleJournalDrawer = toggleJournalDrawer;
-        window.setModalRating = setModalRating;
+            // ==================== NEARBY PLACES (UP TO 20 ACCURATE ITEMS) ====================
+            window.requestUserLocation = function () {
+                const btn = document.getElementById('btn-get-location');
+                const statusEl = document.getElementById('location-status-text');
 
-        // --- 16. BOOTSTRAP ---
-        document.addEventListener('DOMContentLoaded', function () {
-            lucide.createIcons();
-            loadApiKeyFromStorage();
-            loadJournalFromStorage();
-            setupSwipeGestures();
-            renderModalStarPicker();
-        });
-    </script>
-</body>
-</html>
+                if (!navigator.geolocation) {
+                    showToast('Trình duyệt không hỗ trợ định vị, dùng vị trí mặc định');
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang lấy GPS...</span>`;
+                lucide.createIcons();
+
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        state.userCoords = {
+                            lat: pos.coords.latitude,
+                            lon: pos.coords.longitude,
+                            label: `Vị trí của bạn (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`
+                        };
+                        state.nearbyCache = {};
+                        statusEl.innerHTML = `<i data-lucide="locate-fixed" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span>Đang dùng: <strong>${state.userCoords.label}</strong></span>`;
+                        btn.disabled = false;
+                        btn.innerHTML = `<i data-lucide="locate-fixed" class="w-4 h-4"></i><span>Cập nhật vị trí</span>`;
+                        lucide.createIcons();
+                        window.fetchNearbyPlaces(true);
+                        showToast('Đã cập nhật vị trí của bạn');
+                    },
+                    () => {
+                        btn.disabled = false;
+                        btn.innerHTML = `<i data-lucide="locate-fixed" class="w-4 h-4"></i><span>Lấy vị trí của tôi</span>`;
+                        lucide.createIcons();
+                        showToast('Không lấy được GPS — giữ vị trí mặc định Vĩnh Tân, TP.HCM');
+                        window.fetchNearbyPlaces(false);
+                    },
+                    { enableHighAccuracy: true, timeout: 8000 }
+                );
+            };
+
+            window.switchNearbyCategory = function (cat) {
+                state.activeNearbyCategory = cat;
+                document.querySelectorAll('.nearby-subtab').forEach(btn => {
+                    const isActive = btn.id === `subtab-${cat}`;
+                    btn.className = isActive
+                        ? 'nearby-subtab py-2 px-2.5 rounded-xl bg-sage-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-all'
+                        : 'nearby-subtab py-2 px-2.5 rounded-xl text-sage-700 hover:bg-white/75 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all';
+                });
+                window.fetchNearbyPlaces(false);
+            };
+
+            async function queryOverpass(lat, lon, osmFilter, radiusMeters) {
+                const query = `
+                    [out:json][timeout:10];
+                    (
+                        node${osmFilter}(around:${radiusMeters},${lat},${lon});
+                        way${osmFilter}(around:${radiusMeters},${lat},${lon});
+                    );
+                    out center 40;
+                `;
+                const res = await fetch('https://overpass-api.de/api/interpreter', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'data=' + encodeURIComponent(query)
+                });
+                if (!res.ok) throw new Error('Overpass error');
+                const data = await res.json();
+                return (data.elements || [])
+                    .map(el => {
+                        const tags = el.tags || {};
+                        const name = tags['name:vi'] || tags.name;
+                        const pLat = el.lat ?? el.center?.lat;
+                        const pLon = el.lon ?? el.center?.lon;
+                        if (!name || typeof pLat !== 'number' || typeof pLon !== 'number') return null;
+                        const addrParts = [tags['addr:housenumber'], tags['addr:street'], tags['addr:suburb'] || tags['addr:district']].filter(Boolean);
+                        const distKm = haversineKm(lat, lon, pLat, pLon);
+                        return {
+                            id: `${el.type}-${el.id}`,
+                            name,
+                            addr: addrParts.length ? addrParts.join(', ') : (tags.cuisine ? `Gợi ý: ${tags.cuisine}` : 'Địa điểm trên bản đồ'),
+                            lat: pLat,
+                            lon: pLon,
+                            distKm
+                        };
+                    })
+                    .filter(Boolean);
+            }
+
+            window.fetchNearbyPlaces = async function (forceRefresh) {
+                const cat = state.activeNearbyCategory;
+                const cacheKey = `${state.userCoords.lat.toFixed(3)}_${state.userCoords.lon.toFixed(3)}_${cat}`;
+                const listEl = document.getElementById('nearby-places-list');
+                const countEl = document.getElementById('nearby-count-label');
+                const sourceEl = document.getElementById('nearby-source-label');
+
+                if (!forceRefresh && state.nearbyCache[cacheKey]) {
+                    renderNearbyList(state.nearbyCache[cacheKey].items, state.nearbyCache[cacheKey].source);
+                    return;
+                }
+
+                listEl.innerHTML = Array.from({ length: 6 }).map(() => `
+                    <div class="p-4 rounded-2xl border border-sage-100 bg-white/70 animate-pulse">
+                        <div class="h-4 bg-sage-100 rounded w-2/3 mb-2"></div>
+                        <div class="h-3 bg-sage-100 rounded w-1/2"></div>
+                    </div>
+                `).join('');
+                countEl.textContent = 'Đang tìm tối đa 20 địa điểm gần nhất...';
+
+                const meta = CATEGORY_META[cat] || CATEGORY_META.drink;
+                const { lat, lon } = state.userCoords;
+                let collected = [];
+                const seenNames = new Set();
+
+                try {
+                    // Mở rộng bán kính dần: 2.5km -> 6km -> 12km để gom đủ 20 địa điểm
+                    for (const radius of [2500, 6000, 12000]) {
+                        if (collected.length >= 20) break;
+                        const batch = await queryOverpass(lat, lon
