@@ -163,7 +163,7 @@
 
     <!-- Main Mode Switcher (La bàn định hướng vs Đổi gió gần đây) -->
     <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-2 z-10">
-        <div class="glass-pill p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 max-w-md mx-auto shadow-xs">
+        <div class="glass-pill p-1.5 rounded-2xl grid grid-cols-3 gap-1.5 max-w-xl mx-auto shadow-xs">
             <button type="button" id="mode-tab-compass" onclick="window.switchTopMode('compass')" class="py-2.5 px-3 rounded-xl bg-sage-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all">
                 <i data-lucide="compass" class="w-4 h-4"></i>
                 <span>La bàn định hướng</span>
@@ -171,6 +171,10 @@
             <button type="button" id="mode-tab-nearby" onclick="window.switchTopMode('nearby')" class="py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/70 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
                 <i data-lucide="map-pin" class="w-4 h-4 text-amberSoft-600"></i>
                 <span>Đổi gió gần đây</span>
+            </button>
+            <button type="button" id="mode-tab-games" onclick="window.switchTopMode('games')" class="py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/70 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="gamepad-2" class="w-4 h-4 text-purple-600"></i>
+                <span>Giải tỏa</span>
             </button>
         </div>
     </div>
@@ -511,6 +515,30 @@
 
                 <!-- Places List Container -->
                 <div id="nearby-places-list" class="space-y-3.5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== GAMES ("GIẢI TỎA") ==================== -->
+        <section id="games-mode-wrapper" class="hidden animate-fade-in-up">
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-3 mb-5">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-semibold tracking-wide mb-2">Góc thư giãn • Không điểm số, không áp lực</span>
+                        <h2 class="font-display text-2xl font-bold text-sage-900">Giải tỏa nhẹ nhàng</h2>
+                        <p class="text-xs sm:text-sm text-sage-600 mt-1">Chơi 3–5 phút để đầu óc nhẹ lại, rồi quay về La bàn.</p>
+                    </div>
+                    <button type="button" id="game-sound-btn" onclick="window.toggleGameSound()" class="shrink-0 px-3 py-2 rounded-2xl glass-pill text-xs font-semibold text-sage-800 flex items-center gap-1.5">
+                        <span id="game-sound-label">🔊 Âm thanh: Bật</span>
+                    </button>
+                </div>
+        
+                <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
+                    <button type="button" id="gametab-bubble" onclick="window.switchGame('bubble')" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition-all">🫧 Nổ bong bóng</button>
+                    <button type="button" id="gametab-memory" onclick="window.switchGame('memory')" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition-all">🃏 Lật thẻ</button>
+                    <button type="button" id="gametab-breath" onclick="window.switchGame('breath')" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition-all">🌬️ Hít thở</button>
+                </div>
+        
+                <div id="game-stage" class="min-h-[320px]"></div>
             </div>
         </section>
 
@@ -1075,23 +1103,22 @@
         // --- 5. TOP MODE SWITCHER ---
         function switchTopMode(mode) {
             state.topMode = mode;
-            const compassTab = document.getElementById('mode-tab-compass');
-            const nearbyTab = document.getElementById('mode-tab-nearby');
-            const compassWrapper = document.getElementById('compass-mode-wrapper');
-            const nearbyWrapper = document.getElementById('nearby-mode-wrapper');
-
-            if (mode === 'compass') {
-                compassTab.className = 'py-2.5 px-3 rounded-xl bg-sage-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all';
-                nearbyTab.className = 'py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/70 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all';
-                compassWrapper.classList.remove('hidden');
-                nearbyWrapper.classList.add('hidden');
-            } else {
-                nearbyTab.className = 'py-2.5 px-3 rounded-xl bg-amberSoft-500 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all';
-                compassTab.className = 'py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/70 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all';
-                compassWrapper.classList.add('hidden');
-                nearbyWrapper.classList.remove('hidden');
-                renderNearbyPlaces();
-            }
+            const base = 'py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ';
+            const inactive = base + 'text-sage-700 hover:bg-white/70';
+            const tabs = {
+                compass: { tab: 'mode-tab-compass', wrap: 'compass-mode-wrapper', on: base + 'bg-sage-600 text-white shadow-xs' },
+                nearby:  { tab: 'mode-tab-nearby',  wrap: 'nearby-mode-wrapper',  on: base + 'bg-amberSoft-500 text-white shadow-xs' },
+                games:   { tab: 'mode-tab-games',   wrap: 'games-mode-wrapper',   on: base + 'bg-purple-600 text-white shadow-xs' }
+            };
+            Object.keys(tabs).forEach(function (key) {
+                const t = tabs[key];
+                document.getElementById(t.tab).className = key === mode ? t.on : inactive;
+                document.getElementById(t.wrap).classList.toggle('hidden', key !== mode);
+            });
+        
+            if (mode === 'nearby') renderNearbyPlaces();
+            if (mode === 'games') switchGame(currentGame);
+            else stopCurrentGame();
             lucide.createIcons();
         }
 
@@ -2172,6 +2199,205 @@
             resetAllData();
         }
 
+        // --- GAMES: 3 GAME GIẢI TỎA ---
+        let currentGame = 'bubble';
+        let gameCleanup = null;
+        let gameSoundOn = true;
+        let audioCtx = null;
+        
+        function playTone(freq, dur, vol) {
+            if (!gameSoundOn) return;
+            try {
+                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(vol || 0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + dur);
+            } catch (e) {}
+        }
+        
+        function toggleGameSound() {
+            gameSoundOn = !gameSoundOn;
+            document.getElementById('game-sound-label').textContent = gameSoundOn ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+        }
+        
+        function stopCurrentGame() {
+            if (gameCleanup) { gameCleanup(); gameCleanup = null; }
+        }
+        
+        function switchGame(name) {
+            stopCurrentGame();
+            currentGame = name;
+            ['bubble', 'memory', 'breath'].forEach(function (key) {
+                document.getElementById('gametab-' + key).className =
+                    'py-2.5 px-2 rounded-xl text-xs font-semibold transition-all ' +
+                    (key === name ? 'bg-white text-sage-900 shadow-xs' : 'text-sage-700 hover:bg-white/60');
+            });
+            if (name === 'bubble') startBubbleGame();
+            else if (name === 'memory') startMemoryGame();
+            else startBreathGame();
+        }
+        
+        // ---- Game 1: Nổ bong bóng ----
+        let bubbleTotal = 0;
+        function startBubbleGame() {
+            const stage = document.getElementById('game-stage');
+            stage.innerHTML =
+                '<div class="flex items-center justify-between mb-3 text-sm text-sage-700">' +
+                '<span>Đã nổ: <b id="bb-count" class="text-sage-900">' + bubbleTotal + '</b> bong bóng</span>' +
+                '<button type="button" onclick="window.switchGame(\'bubble\')" class="text-xs font-semibold underline text-sage-600">Làm mới</button></div>' +
+                '<div id="bb-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2.5"></div>' +
+                '<p class="text-xs text-sage-500 text-center mt-4">Chạm vào từng bong bóng. Không cần nhanh, cứ thong thả.</p>';
+        
+            const grid = document.getElementById('bb-grid');
+            const hues = [150, 160, 170, 40, 200, 280];
+            let left = 30;
+            for (let i = 0; i < 30; i++) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                const h = hues[i % hues.length];
+                b.className = 'aspect-square rounded-full transition-all duration-200 hover:scale-105 active:scale-90 focus:outline-none';
+                b.style.background = 'radial-gradient(circle at 30% 30%, #ffffffcc, hsl(' + h + ',55%,78%))';
+                b.style.boxShadow = 'inset 0 -4px 8px hsla(' + h + ',40%,50%,0.25), 0 2px 6px rgba(45,65,55,0.12)';
+                b.addEventListener('click', function () {
+                    if (b.dataset.popped) return;
+                    b.dataset.popped = '1';
+                    b.style.transform = 'scale(1.4)';
+                    b.style.opacity = '0';
+                    playTone(380 + Math.random() * 400, 0.12, 0.06);
+                    bubbleTotal++;
+                    left--;
+                    document.getElementById('bb-count').textContent = bubbleTotal;
+                    if (left === 0) setTimeout(function () { if (currentGame === 'bubble') startBubbleGame(); }, 500);
+                });
+                grid.appendChild(b);
+            }
+        }
+        
+        // ---- Game 2: Lật thẻ ghi nhớ ----
+        function startMemoryGame() {
+            const stage = document.getElementById('game-stage');
+            const emojis = ['🌿', '🌸', '☕', '🎧', '🦋', '🌙', '🍀', '🐱'];
+            const deck = emojis.concat(emojis).sort(function () { return Math.random() - 0.5; });
+            let first = null, lock = false, moves = 0, matched = 0;
+            let best = 0;
+            try { best = parseInt(localStorage.getItem('compass_memory_best') || '0', 10); } catch (e) {}
+        
+            stage.innerHTML =
+                '<div class="flex items-center justify-between mb-3 text-sm text-sage-700">' +
+                '<span>Số lượt: <b id="mm-moves" class="text-sage-900">0</b>' + (best ? ' • Kỷ lục: ' + best : '') + '</span>' +
+                '<button type="button" onclick="window.switchGame(\'memory\')" class="text-xs font-semibold underline text-sage-600">Chơi lại</button></div>' +
+                '<div id="mm-grid" class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto"></div>' +
+                '<p id="mm-msg" class="text-sm text-center text-sage-600 mt-4 min-h-[20px]">Tìm các cặp hình giống nhau.</p>';
+        
+            const grid = document.getElementById('mm-grid');
+            deck.forEach(function (emoji) {
+                const c = document.createElement('button');
+                c.type = 'button';
+                c.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-sage-600 text-sage-600 hover:bg-sage-500 transition-all focus:outline-none';
+                c.textContent = emoji;
+                c.addEventListener('click', function () {
+                    if (lock || c.dataset.open || c.dataset.done) return;
+                    c.dataset.open = '1';
+                    c.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-white border-2 border-sage-300 transition-all';
+                    playTone(520, 0.08, 0.04);
+                    if (!first) { first = c; return; }
+                    moves++;
+                    document.getElementById('mm-moves').textContent = moves;
+                    if (first.textContent === c.textContent) {
+                        first.dataset.done = c.dataset.done = '1';
+                        first.className = c.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-emerald-50 border-2 border-emerald-300 transition-all';
+                        first = null;
+                        matched++;
+                        playTone(760, 0.18, 0.06);
+                        if (matched === emojis.length) {
+                            document.getElementById('mm-msg').textContent = '🎉 Hoàn thành sau ' + moves + ' lượt. Bạn làm tốt lắm!';
+                            try { if (!best || moves < best) localStorage.setItem('compass_memory_best', String(moves)); } catch (e) {}
+                        }
+                    } else {
+                        lock = true;
+                        const a = first, b = c;
+                        first = null;
+                        setTimeout(function () {
+                            [a, b].forEach(function (x) {
+                                delete x.dataset.open;
+                                x.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-sage-600 text-sage-600 hover:bg-sage-500 transition-all';
+                            });
+                            lock = false;
+                        }, 750);
+                    }
+                });
+                grid.appendChild(c);
+            });
+        }
+        
+        // ---- Game 3: Hít thở theo nhịp ----
+        function startBreathGame() {
+            const stage = document.getElementById('game-stage');
+            stage.innerHTML =
+                '<div class="flex flex-col items-center">' +
+                '<div class="relative w-56 h-56 flex items-center justify-center my-2">' +
+                '<div id="br-circle" class="absolute w-40 h-40 rounded-full bg-sage-300/70" style="transform:scale(0.6);transition:transform 4s ease-in-out"></div>' +
+                '<span id="br-text" class="relative font-display text-lg font-bold text-sage-900">Sẵn sàng?</span></div>' +
+                '<p class="text-xs text-sage-600 mb-4">Nhịp 4 – 4 – 6: hít vào, giữ, thở ra thật chậm.</p>' +
+                '<button type="button" id="br-btn" class="px-6 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm transition-all">Bắt đầu</button>' +
+                '<p class="text-xs text-sage-500 mt-3">Số chu kỳ đã hoàn thành: <b id="br-cycles" class="text-sage-900">0</b></p></div>';
+        
+            const circle = document.getElementById('br-circle');
+            const text = document.getElementById('br-text');
+            const btn = document.getElementById('br-btn');
+            const phases = [
+                { label: 'Hít vào...', sec: 4, scale: 1.2 },
+                { label: 'Giữ nhịp', sec: 4, scale: 1.2 },
+                { label: 'Thở ra...', sec: 6, scale: 0.6 }
+            ];
+            let running = false, timer = null, cycles = 0, p = 0;
+        
+            function step() {
+                if (!running) return;
+                const ph = phases[p];
+                text.textContent = ph.label;
+                circle.style.transition = 'transform ' + ph.sec + 's ease-in-out';
+                circle.style.transform = 'scale(' + ph.scale + ')';
+                playTone(p === 0 ? 330 : p === 1 ? 392 : 262, 0.4, 0.03);
+                timer = setTimeout(function () {
+                    p++;
+                    if (p >= phases.length) {
+                        p = 0;
+                        cycles++;
+                        document.getElementById('br-cycles').textContent = cycles;
+                    }
+                    step();
+                }, ph.sec * 1000);
+            }
+        
+            function stop() {
+                running = false;
+                clearTimeout(timer);
+            }
+        
+            btn.addEventListener('click', function () {
+                if (running) {
+                    stop();
+                    btn.textContent = 'Tiếp tục';
+                    text.textContent = 'Tạm nghỉ';
+                } else {
+                    running = true;
+                    p = 0;
+                    btn.textContent = 'Tạm dừng';
+                    step();
+                }
+            });
+        
+            gameCleanup = stop;
+        }
+
         // --- 15. EXPLICIT WINDOW BINDINGS FOR ALL INLINE HANDLERS ---
         window.switchTopMode = switchTopMode;
         window.setEnergy = setEnergy;
@@ -2193,6 +2419,9 @@
         window.saveApiKey = saveApiKey;
         window.clearApiKey = clearApiKey;
         window.resetAllData = resetAllData;
+        window.switchGame = switchGame;
+        window.toggleGameSound = toggleGameSound;
+        window.stopCurrentGame = stopCurrentGame;
 
         // Backward-compatible aliases
         window.selectEnergy = setEnergy;
