@@ -161,16 +161,12 @@
         </div>
     </header>
 
-    <!-- Main Mode Switcher -->
+    <!-- Main Mode Switcher (2 modes: Compass & Games) -->
     <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-2 z-10">
-        <div class="glass-pill p-1.5 rounded-2xl grid grid-cols-3 gap-1.5 max-w-xl mx-auto shadow-xs">
+        <div class="glass-pill p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 max-w-md mx-auto shadow-xs">
             <button type="button" id="mode-tab-compass" onclick="window.switchTopMode('compass')" class="py-2.5 px-3 rounded-xl bg-sage-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all">
                 <i data-lucide="compass" class="w-4 h-4"></i>
                 <span>La bàn định hướng</span>
-            </button>
-            <button type="button" id="mode-tab-nearby" onclick="window.switchTopMode('nearby')" class="py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/70 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
-                <i data-lucide="map-pin" class="w-4 h-4 text-amberSoft-600"></i>
-                <span>Đổi gió gần đây</span>
             </button>
             <button type="button" id="mode-tab-games" onclick="window.switchTopMode('games')" class="py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/70 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
                 <i data-lucide="gamepad-2" class="w-4 h-4 text-purple-600"></i>
@@ -428,22 +424,6 @@
 
                 <div id="directions-container" class="space-y-4 mb-6"></div>
 
-                <div class="glass-card rounded-3xl p-5 mb-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-amberSoft-200/80 bg-amberSoft-50/45">
-                    <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="map-pin" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-display font-bold text-sm text-sage-900">Muốn ra ngoài đổi không khí thực tế?</h4>
-                            <p class="text-xs text-sage-600 mt-0.5">Khám phá quán ăn, khu vui chơi và cảnh đẹp gần đây theo vị trí của bạn.</p>
-                        </div>
-                    </div>
-                    <button type="button" onclick="window.switchTopMode('nearby')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amberSoft-500 hover:bg-amberSoft-600 text-white font-semibold text-xs sm:text-sm shrink-0 transition-all flex items-center justify-center gap-1.5">
-                        <span>Mở Đổi gió gần đây</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                    </button>
-                </div>
-
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pb-6">
                     <button type="button" onclick="window.generateDirections()" class="w-full sm:w-auto px-6 py-3 rounded-2xl glass-pill hover:bg-white text-sage-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
@@ -457,2150 +437,846 @@
             </section>
         </div>
 
-        <!-- ==================== NEARBY HANGOUTS ==================== -->
-        <section id="nearby-mode-wrapper" class="hidden animate-fade-in-up">
-            <div class="glass-card rounded-3xl p-6 sm:p-8">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <span class="inline-block px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold tracking-wide mb-2">
-                            Bản đồ trực tiếp • Tốc độ cao
-                        </span>
-                        <h2 class="font-display text-2xl font-bold text-sage-900">
-                            Đổi gió gần đây
-                        </h2>
-                        <p id="location-status-text" class="text-xs sm:text-sm text-sage-600 mt-1 flex items-center gap-1.5">
-                            <i data-lucide="navigation" class="w-3.5 h-3.5 text-sage-600 shrink-0"></i>
-                            <span>Mặc định tại Vĩnh Tân, TP. Hồ Chí Minh • Bấm "Lấy vị trí của tôi" để sắp xếp theo khoảng cách thực tế.</span>
-                        </p>
-                    </div>
-
-                    <button type="button" id="btn-get-location" onclick="window.requestUserLocation()" class="px-4 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-sage-600/20 flex items-center justify-center gap-2 shrink-0 transition-all active:scale-95">
-                        <i data-lucide="locate-fixed" class="w-4 h-4"></i>
-                        <span>Lấy vị trí của tôi</span>
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
-                    <button type="button" id="subtab-drink" onclick="window.switchExploreCategory('drink')" class="nearby-subtab py-2.5 px-2.5 rounded-xl bg-white text-sage-900 font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all">
-                        <i data-lucide="cup-soda" class="w-3.5 h-3.5 text-sky-600 shrink-0"></i>
-                        <span>Thức uống</span>
-                    </button>
-                    <button type="button" id="subtab-food" onclick="window.switchExploreCategory('food')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="utensils" class="w-3.5 h-3.5 text-amberSoft-600 shrink-0"></i>
-                        <span>Quán ăn</span>
-                    </button>
-                    <button type="button" id="subtab-play" onclick="window.switchExploreCategory('play')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-sage-600 shrink-0"></i>
-                        <span>Khu vui chơi</span>
-                    </button>
-                    <button type="button" id="subtab-scenic" onclick="window.switchExploreCategory('scenic')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="trees" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
-                        <span>Cảnh đẹp</span>
-                    </button>
-                    <button type="button" id="subtab-cinema" onclick="window.switchExploreCategory('cinema')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="clapperboard" class="w-3.5 h-3.5 text-rose-500 shrink-0"></i>
-                        <span>Rạp phim</span>
-                    </button>
-                    <button type="button" id="subtab-solo_stay" onclick="window.switchExploreCategory('solo_stay')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="bed-single" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>
-                        <span>Nhà nghỉ 1 mình</span>
-                    </button>
-                    <button type="button" id="subtab-gaming" onclick="window.switchExploreCategory('gaming')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="monitor" class="w-3.5 h-3.5 text-purple-600 shrink-0"></i>
-                        <span>Quán game</span>
-                    </button>
-                </div>
-
-                <div id="nearby-places-list" class="space-y-3.5"></div>
-            </div>
-        </section>
-
-        <!-- ==================== GAMES ==================== -->
+        <!-- ==================== GAMES MODE WRAPPER ==================== -->
         <section id="games-mode-wrapper" class="hidden animate-fade-in-up">
             <div class="glass-card rounded-3xl p-6 sm:p-8">
-                <div class="flex items-start justify-between gap-3 mb-5">
-                    <div>
-                        <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-semibold tracking-wide mb-2">Góc thư giãn • Không điểm số, không áp lực</span>
-                        <h2 class="font-display text-2xl font-bold text-sage-900">Giải tỏa nhẹ nhàng</h2>
-                        <p class="text-xs sm:text-sm text-sage-600 mt-1">Chơi 3–5 phút để đầu óc nhẹ lại, rồi quay về La bàn.</p>
-                    </div>
-                    <button type="button" id="game-sound-btn" onclick="window.toggleGameSound()" class="shrink-0 px-3 py-2 rounded-2xl glass-pill text-xs font-semibold text-sage-800 flex items-center gap-1.5">
-                        <span id="game-sound-label">🔊 Âm thanh: Bật</span>
+                <div class="text-center max-w-lg mx-auto mb-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-semibold tracking-wide mb-2">
+                        Góc giải tỏa • Không áp lực điểm số
+                    </span>
+                    <h2 class="font-display text-2xl font-bold text-sage-900 mb-1.5">
+                        Thả lỏng tâm trí vài phút
+                    </h2>
+                    <p class="text-xs sm:text-sm text-sage-600">
+                        Chọn một trò chơi nhẹ nhàng để reset nhịp thở và giảm căng thẳng trước khi quyết định tiếp.
+                    </p>
+                </div>
+
+                <div class="flex justify-center gap-2 mb-6">
+                    <button type="button" id="game-btn-bubble" onclick="window.switchGame('bubble')" class="px-4 py-2 rounded-xl bg-sage-600 text-white text-xs sm:text-sm font-semibold transition-all">
+                        🫧 Chạm bong bóng nhẹ
+                    </button>
+                    <button type="button" id="game-btn-breath" onclick="window.switchGame('breath')" class="px-4 py-2 rounded-xl bg-sage-100 text-sage-800 hover:bg-sage-200 text-xs sm:text-sm font-semibold transition-all">
+                        🌬️ Nhịp thở 4-4-4
                     </button>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
-                    <button type="button" id="gametab-bubble" onclick="window.switchGame('bubble')" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition-all">🫧 Nổ bong bóng</button>
-                    <button type="button" id="gametab-memory" onclick="window.switchGame('memory')" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition-all">🃏 Lật thẻ</button>
-                    <button type="button" id="gametab-breath" onclick="window.switchGame('breath')" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition-all">🌬️ Hít thở</button>
+                <!-- Mini Game 1: Pop Bubbles -->
+                <div id="game-panel-bubble" class="space-y-4">
+                    <div class="flex items-center justify-between text-xs sm:text-sm text-sage-700 px-1">
+                        <span>Đã chạm tan: <strong id="bubble-score" class="text-sage-900">0</strong> bong bóng</span>
+                        <button type="button" onclick="window.spawnBubbles()" class="text-sage-600 hover:text-sage-900 font-semibold underline underline-offset-4">
+                            Tạo lại bong bóng
+                        </button>
+                    </div>
+                    <div id="bubble-arena" class="relative w-full h-64 sm:h-72 rounded-2xl bg-sage-50/90 border border-sage-200 overflow-hidden select-none"></div>
                 </div>
 
-                <div id="game-stage" class="min-h-[320px]"></div>
+                <!-- Mini Game 2: Box Breathing -->
+                <div id="game-panel-breath" class="hidden py-6 text-center">
+                    <div class="relative w-44 h-44 mx-auto mb-5 flex items-center justify-center">
+                        <div id="breath-circle" class="w-28 h-28 rounded-full bg-sage-200/80 border-2 border-sage-500 flex items-center justify-center transition-all duration-1000">
+                            <span id="breath-label" class="font-display font-bold text-sm text-sage-900">Sẵn sàng</span>
+                        </div>
+                    </div>
+                    <p id="breath-guide" class="text-xs sm:text-sm text-sage-600 max-w-sm mx-auto mb-5">
+                        Hít vào 4 giây • Giữ nhẹ 4 giây • Thở ra chậm 4 giây.
+                    </p>
+                    <button type="button" id="breath-toggle-btn" onclick="window.toggleBreathing()" class="px-6 py-2.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition-all">
+                        Bắt đầu nhịp thở
+                    </button>
+                </div>
             </div>
         </section>
-
     </main>
 
     <!-- Footer -->
-    <footer class="w-full max-w-4xl mx-auto px-4 py-4 text-center text-xs text-sage-500">
-        Compass AI • Không cần nhìn thấy cả con đường, chỉ cần thử bước nhỏ 15 phút tiếp theo.
+    <footer class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-4 text-center text-xs text-sage-500">
+        Compass AI • Không phán xét, không vội vã — chỉ một bước nhỏ vừa sức bạn hôm nay.
     </footer>
 
-    <!-- ==================== GEMINI API KEY SETTINGS MODAL ==================== -->
-    <div id="api-modal" onclick="if(event.target===this)window.closeSettingsModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sage-950/40 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-sage-100 animate-fade-in-up">
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center">
-                        <i data-lucide="key-round" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-sage-900">Cài đặt Gemini API Key</h3>
-                </div>
-                <button type="button" onclick="window.closeSettingsModal()" class="p-1.5 rounded-xl hover:bg-sage-100 text-sage-500">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <p class="text-xs sm:text-sm text-sage-600 leading-relaxed mb-4">
-                Khi chưa có API Key, ứng dụng chạy ở <strong>Chế độ Demo thông minh</strong>. Bạn có thể dán Gemini API Key miễn phí để AI phân tích sâu sắc hơn. Key chỉ được lưu cục bộ trong trình duyệt của bạn.
-            </p>
-
-            <div class="bg-sage-50 rounded-2xl p-3.5 mb-4 text-xs text-sage-700 space-y-1.5 border border-sage-200/70">
-                <p class="font-semibold text-sage-900">Lấy Key miễn phí tại Google AI Studio:</p>
-                <ol class="list-decimal list-inside space-y-1 text-sage-600">
-                    <li>Truy cập <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-sage-700 font-semibold underline hover:text-sage-900">Google AI Studio</a>.</li>
-                    <li>Tạo API Key và sao chép mã <code>AIza...</code></li>
-                    <li>Dán vào ô bên dưới rồi bấm <strong>Lưu cài đặt</strong>.</li>
-                </ol>
-            </div>
-
-            <div class="mb-5">
-                <label for="api-key-input" class="block text-xs font-semibold text-sage-800 mb-1.5">Gemini API Key</label>
-                <input id="api-key-input" type="password" placeholder="AIzaSy..." class="w-full px-4 py-2.5 rounded-xl border border-sage-200 focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500 text-sm font-mono">
-            </div>
-
-            <div class="flex items-center justify-between gap-2">
-                <button type="button" onclick="window.clearApiKey()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors">
-                    Xóa Key (Dùng Demo)
-                </button>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="window.closeSettingsModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-sage-600 hover:bg-sage-100 transition-colors">
-                        Đóng
-                    </button>
-                    <button type="button" onclick="window.saveSettings()" class="px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold shadow-sm transition-all">
-                        Lưu cài đặt
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== 15-MINUTE FOCUS TIMER & REFLECTION MODAL ==================== -->
-    <div id="timer-modal" onclick="if(event.target===this)window.closeTimerModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sage-950/40 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-sage-100 text-center animate-fade-in-up max-h-[92vh] overflow-y-auto">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold mb-3">
-                <i data-lucide="timer" class="w-3.5 h-3.5"></i>
-                <span>Đồng hồ tập trung 15 phút</span>
-            </div>
-
-            <h3 id="timer-direction-title" class="font-display font-bold text-lg text-sage-900 mb-2">
-                Tên hướng đi
-            </h3>
-            <p id="timer-action-desc" class="text-xs sm:text-sm text-sage-600 bg-sage-50 p-3.5 rounded-2xl mb-5 leading-relaxed">
-                Mô tả hành động 15 phút...
-            </p>
-
-            <div class="my-4">
-                <div id="timer-display" class="font-display text-5xl sm:text-6xl font-bold tracking-tight text-sage-800 tabular-nums">
-                    15:00
-                </div>
-                <p id="timer-status-text" class="text-xs text-sage-500 mt-1.5">
-                    Thả lỏng vai và thử nghiệm nhẹ nhàng, không cần hoàn hảo.
-                </p>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-                <button type="button" onclick="window.adjustTimerMinutes(-5)" class="px-3 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 font-semibold text-xs border border-sage-200/80 transition-all" title="Giảm 5 phút">
-                    -5p
-                </button>
-                <button type="button" id="timer-toggle-btn" onclick="window.toggleTimer()" class="px-5 py-2.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all">
-                    <i data-lucide="pause" class="w-4 h-4"></i>
-                    <span>Tạm dừng</span>
-                </button>
-                <button type="button" onclick="window.resetTimer()" class="px-4 py-2.5 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all" title="Đặt lại 15:00">
-                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                    <span>Đặt lại</span>
-                </button>
-                <button type="button" onclick="window.adjustTimerMinutes(5)" class="px-3 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 font-semibold text-xs border border-sage-200/80 transition-all" title="Thêm 5 phút">
-                    +5p
-                </button>
-            </div>
-
-            <div class="border-t border-sage-100 pt-4 text-left">
-                <label class="block text-xs font-semibold text-sage-800 mb-1.5 text-center">
-                    Đánh giá cảm giác của bạn (1 - 5 sao) & ghi chú ngắn:
-                </label>
-                <div id="modal-star-picker" class="flex items-center justify-center gap-1 mb-3"></div>
-                <input id="modal-reflection-note" type="text" maxlength="140" placeholder="Ghi chú cảm nhận sau thử nghiệm (VD: Thấy nhẹ đầu hơn...)" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-200 text-xs sm:text-sm text-sage-900 placeholder:text-sage-400 focus:outline-none focus:border-sage-500 mb-4">
-
-                <button type="button" onclick="window.saveReflectionLog()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
-                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                    <span>Lưu vào Nhật ký la bàn</span>
-                </button>
-            </div>
-
-            <button type="button" onclick="window.closeTimerModal()" class="mt-4 text-xs text-sage-400 hover:text-sage-700 underline">
-                Đóng cửa sổ
-            </button>
-        </div>
-    </div>
-
-    <!-- ==================== COMPASS JOURNAL DRAWER ==================== -->
-    <div id="journal-drawer-overlay" onclick="window.toggleJournalDrawer(false)" class="fixed inset-0 z-40 hidden bg-sage-950/30 backdrop-blur-xs transition-opacity"></div>
-    <aside id="journal-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-sand-50 shadow-2xl border-l border-sage-200 transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="p-5 sm:p-6 border-b border-sage-200/80 bg-white/85 flex items-center justify-between">
+    <!-- ==================== JOURNAL DRAWER ==================== -->
+    <div id="journal-backdrop" onclick="window.toggleJournalDrawer(false)" class="hidden fixed inset-0 bg-sage-950/30 backdrop-blur-xs z-40"></div>
+    <aside id="journal-drawer" class="hidden fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col transition-transform">
+        <div class="p-5 border-b border-sage-100 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center">
-                    <i data-lucide="book-heart" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <h3 class="font-display font-bold text-base text-sage-900">Nhật ký la bàn</h3>
-                    <p id="journal-summary-sub" class="text-xs text-sage-500">Lưu trữ thử nghiệm, sao đánh giá & ghi chú</p>
-                </div>
+                <i data-lucide="book-heart" class="w-5 h-5 text-sage-600"></i>
+                <h3 class="font-display font-bold text-base text-sage-900">Nhật ký la bàn</h3>
             </div>
-            <button type="button" onclick="window.toggleJournalDrawer(false)" class="p-2 rounded-xl hover:bg-sage-100 text-sage-600 transition-colors">
+            <button type="button" onclick="window.toggleJournalDrawer(false)" class="p-2 rounded-xl hover:bg-sage-100 text-sage-600">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
-
-        <div id="journal-filter-bar" class="px-5 pt-3 pb-1 flex items-center gap-1.5 overflow-x-auto bg-sand-50">
-            <button type="button" onclick="window.setJournalFilter(0)" data-jfilter="0" class="jfilter-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-sage-600 text-white shrink-0">Tất cả</button>
-            <button type="button" onclick="window.setJournalFilter(4)" data-jfilter="4" class="jfilter-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-white text-sage-700 border border-sage-200 shrink-0">★ 4–5 sao</button>
-            <button type="button" onclick="window.setJournalFilter(1)" data-jfilter="1" class="jfilter-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-white text-sage-700 border border-sage-200 shrink-0">Chưa chấm</button>
+        <div id="journal-list" class="p-5 space-y-3 overflow-y-auto flex-grow"></div>
+        <div class="p-4 border-t border-sage-100 flex justify-between items-center bg-sage-50/50">
+            <button type="button" onclick="window.clearJournal()" class="text-xs font-semibold text-rose-600 hover:text-rose-700">
+                Xóa nhật ký
+            </button>
+            <button type="button" onclick="window.toggleJournalDrawer(false)" class="px-4 py-2 rounded-xl bg-sage-800 text-white text-xs font-semibold">
+                Đóng
+            </button>
         </div>
-
-        <div id="journal-list" class="flex-grow overflow-y-auto p-5 space-y-4"></div>
     </aside>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
-        <div class="bg-sage-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2">
-            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
-            <span id="toast-message">Đã lưu!</span>
+    <!-- ==================== GEMINI API MODAL ==================== -->
+    <div id="api-modal-backdrop" onclick="window.closeApiModal()" class="hidden fixed inset-0 bg-sage-950/35 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sage-100">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-lg text-sage-900">Cài đặt Gemini API Key</h3>
+                <button type="button" onclick="window.closeApiModal()" class="p-1.5 rounded-xl hover:bg-sage-100 text-sage-600">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs text-sage-600 leading-relaxed mb-4">
+                Nhập Gemini API Key để cá nhân hóa sâu hơn ở Bước 3. Nếu để trống, ứng dụng vẫn hoạt động đầy đủ ở chế độ Demo mượt mà.
+            </p>
+            <input id="api-key-input" type="password" placeholder="AIza..." class="w-full px-4 py-2.5 rounded-2xl border border-sage-200 text-sm text-sage-900 mb-4 focus:outline-none focus:ring-2 focus:ring-sage-500/30">
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="window.clearApiKey()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+                    Dùng Demo
+                </button>
+                <button type="button" onclick="window.saveApiKey()" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold">
+                    Lưu Key
+                </button>
+            </div>
         </div>
     </div>
 
     <script>
-        // Tùy chọn điền sẵn Google Places API Key (New) nếu có; để trống sẽ tự dùng nguồn bản đồ trực tiếp miễn phí (Overpass + Nominatim)
-        const GOOGLE_PLACES_API_KEY = '';
+        (function () {
+            const CARD_POOL = [
+                { id: 1, category: 'Công việc & Học tập', icon: 'briefcase', title: 'Đặt mục tiêu KPI / deadline chặt', desc: 'Áp lực tiến độ liên tục và kiểm tra kết quả dày đặc.' },
+                { id: 2, category: 'Tương tác', icon: 'users', title: 'Họp nhóm / trò chuyện đông người', desc: 'Phải giữ tương tác, phản hồi nhanh hoặc thuyết trình.' },
+                { id: 3, category: 'Sáng tạo', icon: 'pen-tool', title: 'Viết lách / phác thảo ý tưởng tự do', desc: 'Ghi ra vài dòng suy nghĩ mà không cần chỉnh chu.' },
+                { id: 4, category: 'Sắp xếp', icon: 'folder-check', title: 'Dọn dẹp một góc nhỏ (bàn / thư mục)', desc: 'Làm gọn một khu vực giới hạn trong vài phút.' },
+                { id: 5, category: 'Khám phá', icon: 'book-open', title: 'Đọc 1 bài ngắn về chủ đề mới', desc: 'Tiếp nhận góc nhìn mới lạ nhưng nhẹ đầu.' },
+                { id: 6, category: 'Cơ thể', icon: 'footprints', title: 'Vận động nhẹ / giãn cơ tại chỗ', desc: 'Xoay vai, vươn người hoặc đi lại chậm rãi.' },
+                { id: 7, category: 'Quyết định', icon: 'git-branch', title: 'Ra quyết định lớn cho tương lai', desc: 'Cân nhắc phương án dài hạn có nhiều biến số.' },
+                { id: 8, category: 'Kết nối', icon: 'message-circle', title: 'Nhắn tin hỏi thăm 1 người thân quen', desc: 'Gửi lời hỏi thăm ngắn gọn, không áp lực trả lời ngay.' },
+                { id: 9, category: 'Tài chính', icon: 'wallet', title: 'Rà soát chi tiêu / kế hoạch tiền bạc', desc: 'Kiểm tra lại các khoản thu chi gần đây.' },
+                { id: 10, category: 'Nghệ thuật', icon: 'music', title: 'Nghe nhạc không lời / âm thanh thư giãn', desc: 'Tạo một khoảng lặng dễ chịu cho tai và tâm trí.' },
+                { id: 11, category: 'Học kỹ năng', icon: 'code', title: 'Thử làm 1 bài tập nhỏ mang tính thực hành', desc: 'Thao tác thử một kỹ năng cụ thể trong ngắn hạn.' },
+                { id: 12, category: 'Tĩnh lặng', icon: 'moon', title: 'Ngồi yên / nhắm mắt không màn hình', desc: 'Tách khỏi thông báo và dòng thông tin liên tục.' },
+                { id: 13, category: 'Tổ chức', icon: 'list-todo', title: 'Liệt kê 3 việc ưu tiên nhất hôm nay', desc: 'Chọn ra vài đầu việc cốt lõi thay vì ôm đồm.' },
+                { id: 14, category: 'Giải trí', icon: 'smile', title: 'Xem clip hài / nội dung giải trí ngắn', desc: 'Cười nhẹ và thả lỏng tâm trạng trong chốc lát.' },
+                { id: 15, category: 'Tự phản chiếu', icon: 'feather', title: 'Viết 3 câu: "Hôm nay mình thấy sao?"', desc: 'Ghi nhận cảm xúc thật mà không tự phán xét.' },
+                { id: 16, category: 'Học ngoại ngữ', icon: 'languages', title: 'Học 5 từ vựng hoặc mẫu câu đơn giản', desc: 'Một lượng kiến thức nhỏ gọn, dễ hoàn thành.' },
+                { id: 17, category: 'Thủ công', icon: 'palette', title: 'Vẽ nguệch ngoạc / tô màu thư giãn', desc: 'Tập trung đôi tay vào nét vẽ tự nhiên.' },
+                { id: 18, category: 'Ăn uống', icon: 'coffee', title: 'Pha 1 ly nước ấm & uống chậm rãi', desc: 'Tạm dừng và chăm sóc nhu cầu cơ bản.' },
+                { id: 19, category: 'Kế hoạch', icon: 'calendar', title: 'Sắp xếp lịch cho 2 ngày tới', desc: 'Nhìn trước khung thời gian gần để bớt mơ hồ.' },
+                { id: 20, category: 'Hỗ trợ', icon: 'hand-heart', title: 'Giúp ai đó một việc nhỏ trong tầm tay', desc: 'Một hành động tử tế gọn nhẹ, không quá sức.' },
+                { id: 21, category: 'Thử thách', icon: 'flame', title: 'Thử một cách làm hoàn toàn khác', desc: 'Đảo ngược thói quen cũ cho một việc quen thuộc.' },
+                { id: 22, category: 'Tổng kết', icon: 'check-circle-2', title: 'Ghi nhận 1 điều mình đã làm được gần đây', desc: 'Nhìn lại điểm sáng nhỏ thay vì chỉ thấy thiếu sót.' },
+                { id: 23, category: 'Mạng xã hội', icon: 'smartphone-off', title: 'Tạm ngắt thông báo / lướt mạng 15 phút', desc: 'Giảm nhiễu thông tin từ bên ngoài.' },
+                { id: 24, category: 'Tưởng tượng', icon: 'sparkles', title: 'Phác thảo 1 ý tưởng "giả sử không bị giới hạn"', desc: 'Mở rộng trí tưởng tượng mà chưa cần tính khả thi.' }
+            ];
 
-        const MASTER_CARD_POOL = [
-            { id: 'group_comm', category: 'Giao tiếp & Con người', title: 'Họp hành, trao đổi nhóm liên tục', desc: 'Tương tác trực tiếp, thảo luận hoặc làm việc cùng nhiều người.', icon: 'users', tag: 'social' },
-            { id: 'solo_deep', category: 'Giao tiếp & Con người', title: 'Làm việc độc lập trong không gian yên tĩnh', desc: 'Tự mình xử lý công việc từ đầu đến cuối mà không bị ai làm phiền.', icon: 'headphones', tag: 'solo' },
-            { id: 'helping_1on1', category: 'Giao tiếp & Con người', title: 'Lắng nghe và hỗ trợ 1-1 cho người khác', desc: 'Chia sẻ kinh nghiệm, giải đáp thắc mắc hoặc giúp một người tháo gỡ vấn đề.', icon: 'heart-handshake', tag: 'empathy' },
-            { id: 'persuasion', category: 'Giao tiếp & Con người', title: 'Thuyết phục, đàm phán hoặc bán hàng', desc: 'Trình bày ý tưởng để người khác đồng thuận hoặc ra quyết định.', icon: 'megaphone', tag: 'social' },
-            { id: 'numbers_excel', category: 'Tư duy & Dữ liệu', title: 'Xử lý con số, bảng tính và thống kê', desc: 'Làm việc với dữ liệu định lượng, tài chính hoặc kiểm tra độ chính xác.', icon: 'calculator', tag: 'logic' },
-            { id: 'deep_research', category: 'Tư duy & Dữ liệu', title: 'Đào sâu nghiên cứu một chủ đề mới lạ', desc: 'Đọc tài liệu, tìm hiểu nguyên lý vận hành của một lĩnh vực chưa biết.', icon: 'microscope', tag: 'curiosity' },
-            { id: 'problem_solving', category: 'Tư duy & Dữ liệu', title: 'Gỡ rối một bài toán kỹ thuật hoặc quy trình', desc: 'Tìm nguyên nhân gốc rễ của sự cố và sửa cho nó chạy trơn tru.', icon: 'wrench', tag: 'logic' },
-            { id: 'strategic_plan', category: 'Tư duy & Dữ liệu', title: 'Lập kế hoạch tổng thể và chia nhỏ mục tiêu', desc: 'Vẽ lộ trình các bước cần làm từ bức tranh lớn đến hành động nhỏ.', icon: 'map', tag: 'organize' },
-            { id: 'visual_design', category: 'Sáng tạo & Thẩm mỹ', title: 'Chỉnh sửa hình ảnh, màu sắc hoặc bố cục', desc: 'Thiết kế slide, chụp ảnh, phối màu hoặc làm đẹp một sản phẩm thị giác.', icon: 'palette', tag: 'creative' },
-            { id: 'writing_words', category: 'Sáng tạo & Thẩm mỹ', title: 'Viết lách, kể chuyện hoặc ghi chép tự do', desc: 'Diễn đạt suy nghĩ thành câu chữ, viết blog, nhật ký hoặc nội dung ngắn.', icon: 'pen-tool', tag: 'creative' },
-            { id: 'brainstorm_wild', category: 'Sáng tạo & Thẩm mỹ', title: 'Nghĩ ý tưởng mới không giới hạn khuôn khổ', desc: 'Động não tự do, thử nghiệm những cách làm khác lạ chưa từng có.', icon: 'lightbulb', tag: 'creative' },
-            { id: 'curating_content', category: 'Sáng tạo & Thẩm mỹ', title: 'Sưu tầm và tổng hợp những điều hay ho', desc: 'Chọn lọc bài viết, nhạc, phim hoặc tài nguyên hữu ích thành bộ sưu tập.', icon: 'library', tag: 'curiosity' },
-            { id: 'declutter_space', category: 'Trật tự & Hệ thống', title: 'Dọn dẹp, sắp xếp lại không gian xung quanh', desc: 'Thu gọn bàn làm việc, tủ đồ, phòng ốc cho ngăn nắp và thoáng đãng.', icon: 'sparkles', tag: 'organize' },
-            { id: 'digital_cleanup', category: 'Trật tự & Hệ thống', title: 'Phân loại tệp tin, email và ghi chú số', desc: 'Xóa rác điện thoại, sắp xếp thư mục máy tính theo hệ thống rõ ràng.', icon: 'folder-kanban', tag: 'organize' },
-            { id: 'routine_checklist', category: 'Trật tự & Hệ thống', title: 'Làm theo danh sách việc rõ ràng từng bước', desc: 'Có sẵn hướng dẫn cụ thể, chỉ cần làm tuần tự và đánh dấu hoàn thành.', icon: 'list-checks', tag: 'organize' },
-            { id: 'optimizing_speed', category: 'Trật tự & Hệ thống', title: 'Cải tiến cách làm cũ cho nhanh và gọn hơn', desc: 'Tìm mẹo, công cụ hoặc lối tắt giúp tiết kiệm thời gian lặp lại.', icon: 'zap', tag: 'logic' },
-            { id: 'away_from_screen', category: 'Cơ thể & Đời sống', title: 'Rời xa màn hình và vận động ngoài trời', desc: 'Đi bộ, hít thở không khí, giãn cơ hoặc thay đổi không gian vật lý.', icon: 'footprints', tag: 'physical' },
-            { id: 'hands_on_craft', category: 'Cơ thể & Đời sống', title: 'Làm việc thủ công bằng đôi tay', desc: 'Nấu một món đơn giản, pha chế, chăm cây hoặc lắp ráp đồ vật.', icon: 'sprout', tag: 'physical' },
-            { id: 'new_environment', category: 'Cơ thể & Đời sống', title: 'Đổi sang một quán cà phê hoặc góc ngồi mới', desc: 'Thoát khỏi sự quen thuộc nhàm chán bằng việc thay đổi bối cảnh xung quanh.', icon: 'coffee', tag: 'physical' },
-            { id: 'sensory_relax', category: 'Cơ thể & Đời sống', title: 'Nghe nhạc không lời và nghỉ ngơi chủ động', desc: 'Cho phép não bộ tạm dừng tiếp nhận thông tin mới trong vài chục phút.', icon: 'music', tag: 'rest' },
-            { id: 'tight_deadline', category: 'Nhịp độ & Áp lực', title: 'Chạy đua với thời hạn gấp rút, nhịp độ cao', desc: 'Làm việc dưới áp lực thời gian nhanh và cần phản ứng tức thì.', icon: 'flame', tag: 'fast_pace' },
-            { id: 'slow_no_kpi', category: 'Nhịp độ & Áp lực', title: 'Thử nghiệm chậm rãi, không chấm điểm đúng sai', desc: 'Làm một việc chỉ để xem cảm giác thế nào mà không cần tạo ra kết quả.', icon: 'feather', tag: 'rest' },
-            { id: 'leading_decision', category: 'Nhịp độ & Áp lực', title: 'Đứng ra điều phối và chịu trách nhiệm quyết định', desc: 'Làm người dẫn dắt, phân công và chốt phương án cho cả nhóm.', icon: 'crown', tag: 'social' },
-            { id: 'learning_skill', category: 'Nhịp độ & Áp lực', title: 'Học thử một kỹ năng mới ở mức nhập môn', desc: 'Xem video hướng dẫn cơ bản và thực hành ngay một thao tác đầu tiên.', icon: 'graduation-cap', tag: 'curiosity' }
-        ];
+            const CHEERS = [
+                'Bạn không cần giải quyết cả cuộc đời trong 15 phút — chỉ cần một bước đủ nhẹ để thở phào.',
+                'Đi chậm một nhịp cũng là đang di chuyển. La bàn của bạn vẫn đang hoạt động tốt.',
+                'Không chọn ngay lúc này cũng không sao cả; rõ ràng đôi khi đến sau một khoảng nghỉ ngắn.',
+                'Một việc nhỏ làm xong còn giá trị hơn mười việc lớn nằm mãi trong đầu.',
+                'Hôm nay bạn được phép chọn phương án dễ chịu hơn một chút.'
+            ];
 
-        const DEFAULT_BASE_COORDS = { lat: 11.0667, lng: 106.7167 };
-
-        function createFallbackThumbDataUrl(label, bgHex, accentHex) {
-            const safeLabel = String(label || 'Compass AI').slice(0, 26).replace(/[<>&"]/g, '');
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
-                <defs>
-                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="${bgHex}"/>
-                        <stop offset="100%" stop-color="${accentHex}"/>
-                    </linearGradient>
-                </defs>
-                <rect width="320" height="200" rx="18" fill="url(#g)"/>
-                <circle cx="270" cy="42" r="36" fill="rgba(255,255,255,0.16)"/>
-                <circle cx="52" cy="168" r="46" fill="rgba(255,255,255,0.12)"/>
-                <text x="20" y="174" font-family="sans-serif" font-size="14" font-weight="700" fill="#ffffff">${safeLabel}</text>
-            </svg>`;
-            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-        }
-
-        const state = {
-            topMode: 'compass',
-            nearbyCategory: 'drink',
-            userCoords: null,
-            energy: null,
-            time: null,
-            heavyMind: '',
-            activeDeck: [],
-            currentCardIndex: 0,
-            dislikes: [],
-            slightInterests: [],
-            skipped: [],
-            generatedResult: null,
-            isDemoMode: false,
-            apiKey: '',
-            journal: [],
-            journalFilter: 0,
-            lastCheer: ''
-        };
-
-        let timerInterval = null;
-        let timerSecondsLeft = 15 * 60;
-        let timerPaused = false;
-        let activeTimerDirection = null;
-        let modalRating = 4;
-        let isAnimatingCard = false;
-        let toastTimeout = null;
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('opacity-0', 'translate-y-3');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(function () {
-                toast.classList.add('opacity-0', 'translate-y-3');
-            }, 2600);
-        }
-
-        function switchTopMode(mode) {
-            state.topMode = mode;
-            const base = 'py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ';
-            const inactive = base + 'text-sage-700 hover:bg-white/70';
-            const tabs = {
-                compass: { tab: 'mode-tab-compass', wrap: 'compass-mode-wrapper', on: base + 'bg-sage-600 text-white shadow-xs' },
-                nearby:  { tab: 'mode-tab-nearby',  wrap: 'nearby-mode-wrapper',  on: base + 'bg-amberSoft-500 text-white shadow-xs' },
-                games:   { tab: 'mode-tab-games',   wrap: 'games-mode-wrapper',   on: base + 'bg-purple-600 text-white shadow-xs' }
-            };
-            Object.keys(tabs).forEach(function (key) {
-                const t = tabs[key];
-                document.getElementById(t.tab).className = key === mode ? t.on : inactive;
-                document.getElementById(t.wrap).classList.toggle('hidden', key !== mode);
-            });
-
-            if (mode === 'nearby') {
-                switchExploreCategory(state.nearbyCategory || 'drink', true);
-                if (!state.userCoords && !locationAsked) {
-                    locationAsked = true;
-                    requestUserLocation();
-                } else {
-                    renderNearbyPlaces();
-                }
-            } else {
-                nearbyRequestId++;
-            }
-
-            if (mode === 'games') switchGame(currentGame);
-            else stopCurrentGame();
-            lucide.createIcons();
-        }
-
-        function calculateHaversineKm(lat1, lon1, lat2, lon2) {
-            const toRad = function (deg) { return (deg * Math.PI) / 180; };
-            const R = 6371;
-            const dLat = toRad(lat2 - lat1);
-            const dLon = toRad(lon2 - lon1);
-            const a =
-                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-                Math.sin(dLon / 2) * Math.sin(dLon / 2);
-            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        }
-
-        function formatDistanceKm(km) {
-            return km < 1 ? Math.round(km * 1000) + ' m' : km.toFixed(1) + ' km';
-        }
-
-        function requestUserLocation() {
-            const btn = document.getElementById('btn-get-location');
-            const statusEl = document.getElementById('location-status-text');
-
-            if (!navigator.geolocation) {
-                state.userCoords = { lat: DEFAULT_BASE_COORDS.lat, lng: DEFAULT_BASE_COORDS.lng, isRealGPS: false };
-                statusEl.innerHTML = '<i data-lucide="info" class="w-3.5 h-3.5 text-amberSoft-600 shrink-0"></i><span>Trình duyệt không hỗ trợ GPS — dùng mặc định Vĩnh Tân, TP. Hồ Chí Minh.</span>';
-                renderNearbyPlaces();
-                lucide.createIcons();
-                return;
-            }
-
-            btn.disabled = true;
-            btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang định vị...</span>';
-            lucide.createIcons();
-
-            navigator.geolocation.getCurrentPosition(
-                function (position) {
-                    state.userCoords = {
-                        lat: position.coords.latitude,
-                        lng: position.coords.longitude,
-                        isRealGPS: true
-                    };
-                    btn.disabled = false;
-                    btn.innerHTML = '<i data-lucide="locate-fixed" class="w-4 h-4"></i><span>Cập nhật vị trí</span>';
-                    statusEl.innerHTML = '<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span>Đã lấy GPS (' + state.userCoords.lat.toFixed(3) + ', ' + state.userCoords.lng.toFixed(3) + ') — sắp xếp từ gần nhất.</span>';
-                    renderNearbyPlaces();
-                    lucide.createIcons();
-                    showToast('Đã cập nhật khoảng cách theo vị trí của bạn!');
+            const DIRECTION_TEMPLATES = [
+                {
+                    tag: 'Nhẹ nhàng • Ít áp lực',
+                    title: 'Viết 5 dòng "xả đầu" không cần hay',
+                    desc: 'Mở một trang ghi chú trống, đặt hẹn giờ 15 phút và viết ra mọi điều đang lởn vởn trong đầu mà không sửa lỗi chính tả hay sắp xếp.',
+                    nextStep: 'Bắt đầu bằng câu: "Lúc này điều khiến mình bận tâm nhất là..."'
                 },
-                function () {
-                    state.userCoords = { lat: DEFAULT_BASE_COORDS.lat, lng: DEFAULT_BASE_COORDS.lng, isRealGPS: false };
-                    btn.disabled = false;
-                    btn.innerHTML = '<i data-lucide="locate-fixed" class="w-4 h-4"></i><span>Lấy vị trí của tôi</span>';
-                    statusEl.innerHTML = '<i data-lucide="map-pin" class="w-3.5 h-3.5 text-amberSoft-600 shrink-0"></i><span>Chưa bật/cho phép GPS — đang dùng khu vực Vĩnh Tân, TP. Hồ Chí Minh.</span>';
-                    renderNearbyPlaces();
-                    lucide.createIcons();
+                {
+                    tag: 'Gọn gàng • Dễ thấy kết quả',
+                    title: 'Dọn gọn 1 vùng nhỏ trong 15 phút',
+                    desc: 'Chọn đúng một mặt bàn, một ngăn kéo hoặc một thư mục trên máy. Chỉ giữ lại những thứ thật sự phục vụ cho hôm nay.',
+                    nextStep: 'Đặt hẹn giờ 15 phút và dừng lại đúng lúc chuông báo.'
                 },
-                { enableHighAccuracy: true, timeout: 5000, maximumAge: 120000 }
-            );
-        }
-
-        function switchExploreCategory(category, skipRender) {
-            state.nearbyCategory = category;
-            const categories = ['drink', 'food', 'play', 'scenic', 'cinema', 'solo_stay', 'gaming'];
-            categories.forEach(function (key) {
-                const tabEl = document.getElementById('subtab-' + key);
-                if (!tabEl) return;
-                tabEl.className = key === category
-                    ? 'nearby-subtab py-2.5 px-2.5 rounded-xl bg-white text-sage-900 font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all'
-                    : 'nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all';
-            });
-            if (!skipRender) renderNearbyPlaces();
-            lucide.createIcons();
-        }
-
-        // ==================== TRUY VẤN BẢN ĐỒ TRỰC TIẾP (TỐI ƯU TỐC ĐỘ & ĐỘ CHÍNH XÁC) ====================
-        const MAX_PLACES = 20;
-        const SEARCH_RADII = [5000, 15000];
-        const OVERPASS_ENDPOINTS = [
-            'https://overpass-api.de/api/interpreter',
-            'https://overpass.kumi.systems/api/interpreter',
-            'https://lz4.overpass-api.de/api/interpreter'
-        ];
-        const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
-        const KEEP_TAGS = [
-            'name', 'name:vi', 'name:en', 'amenity', 'leisure', 'tourism', 'shop', 'historic',
-            'cuisine', 'opening_hours', 'phone', 'contact:phone', 'website',
-            'addr:housenumber', 'addr:street', 'addr:suburb', 'addr:subdistrict',
-            'addr:quarter', 'addr:hamlet', 'addr:district', 'addr:city', 'addr:province'
-        ];
-
-        const OSM_FILTERS = {
-            drink: [
-                '["amenity"~"^(cafe|bubble_tea|tea|ice_cream|juice_bar)$"]',
-                '["shop"~"^(tea|coffee|beverages|ice_cream)$"]'
-            ],
-            food: [
-                '["amenity"~"^(restaurant|fast_food|food_court|biergarten)$"]',
-                '["cuisine"]'
-            ],
-            play: [
-                '["leisure"~"^(playground|amusement_arcade|bowling_alley|swimming_pool|water_park|sports_centre|fitness_centre|escape_game)$"]',
-                '["tourism"="theme_park"]'
-            ],
-            scenic: [
-                '["tourism"~"^(attraction|viewpoint|zoo|museum|theme_park|artwork|gallery)$"]',
-                '["leisure"~"^(park|garden|nature_reserve|marina)$"]',
-                '["historic"]'
-            ],
-            cinema: [
-                '["amenity"="cinema"]'
-            ],
-            solo_stay: [
-                '["tourism"~"^(hotel|motel|guest_house|hostel|apartment|chalet)$"]'
-            ],
-            gaming: [
-                '["amenity"="internet_cafe"]',
-                '["leisure"="amusement_arcade"]'
-            ]
-        };
-
-        const OSM_TYPE_LABELS = {
-            cafe: 'Quán cà phê', bubble_tea: 'Trà sữa', tea: 'Tiệm trà', ice_cream: 'Tiệm kem',
-            juice_bar: 'Quán nước ép', coffee: 'Cà phê', beverages: 'Đồ uống',
-            restaurant: 'Nhà hàng / quán ăn', fast_food: 'Quán ăn nhanh', food_court: 'Khu ẩm thực', biergarten: 'Quán nhậu / bia',
-            playground: 'Sân chơi', amusement_arcade: 'Khu game / giải trí', bowling_alley: 'Bowling',
-            swimming_pool: 'Hồ bơi', water_park: 'Công viên nước', sports_centre: 'Trung tâm thể thao',
-            fitness_centre: 'Phòng tập', escape_game: 'Trò chơi giải đố', theme_park: 'Khu vui chơi',
-            attraction: 'Điểm tham quan', viewpoint: 'Điểm ngắm cảnh', zoo: 'Sở thú', museum: 'Bảo tàng',
-            artwork: 'Tác phẩm nghệ thuật', gallery: 'Phòng trưng bày', park: 'Công viên', garden: 'Vườn',
-            nature_reserve: 'Khu bảo tồn thiên nhiên', marina: 'Bến du thuyền',
-            cinema: 'Rạp chiếu phim', hotel: 'Khách sạn', motel: 'Nhà nghỉ', guest_house: 'Nhà nghỉ / nhà khách',
-            hostel: 'Hostel', apartment: 'Căn hộ dịch vụ', chalet: 'Bungalow / nhà nghỉ',
-            internet_cafe: 'Quán net / cyber game'
-        };
-
-        const CATEGORY_COLORS = {
-            drink: ['#0369a1', '#0c4a6e'], food: ['#d97706', '#78350f'], play: ['#567d67', '#365042'],
-            scenic: ['#2d6a4f', '#1b4332'], cinema: ['#be123c', '#881337'], solo_stay: ['#4338ca', '#1e1b4b'], gaming: ['#6d28d9', '#3b0764']
-        };
-
-        const CATEGORY_IMAGES = {
-            drink: ['photo-1509042239860-f550ce710b93', 'photo-1495474472287-4d71bcdd2085', 'photo-1442512595331-e89e73853f31', 'photo-1461023058943-07fcbe16d735', 'photo-1558857563-b371033873b8'],
-            food: ['photo-1555939594-58d7cb561ad1', 'photo-1512621776951-a57141f2eefd', 'photo-1544025162-d76694265947', 'photo-1504674900247-0877df9cc836'],
-            play: ['photo-1511882150382-421056c89033', 'photo-1513883049090-d0b7439799bf', 'photo-1575429198097-0414ec08e8cd'],
-            scenic: ['photo-1506744038136-46273834b3fb', 'photo-1441974231531-c6227db76b6e', 'photo-1470071459604-3b5ec3a7fe05', 'photo-1501785888041-af3ef285b470'],
-            cinema: ['photo-1489599849927-2ee91cede3ba', 'photo-1517604931442-7e0c8ed2963c', 'photo-1536440136628-849c177e76a1'],
-            solo_stay: ['photo-1522771739844-6a9f6d5f14af', 'photo-1505693416388-ac5ce068fe85', 'photo-1540518614846-7eded433c457'],
-            gaming: ['photo-1542751371-adc38448a05e', 'photo-1511512578047-dfb367046420', 'photo-1538481199705-c710c4e965fc']
-        };
-
-        function pickCategoryImage(category, name) {
-            const pool = CATEGORY_IMAGES[category] || [];
-            if (!pool.length) return '';
-            let hash = 0;
-            for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
-            return 'https://images.unsplash.com/' + pool[hash % pool.length] + '?auto=format&fit=crop&w=480&q=75';
-        }
-
-        let locationAsked = false;
-        const memCache = {};
-        let nearbyRequestId = 0;
-
-        // Xóa cache phiên bản cũ để luôn lấy dữ liệu tươi mới từ bản đồ
-        try {
-            Object.keys(localStorage).forEach(function (k) {
-                if (k.startsWith('compass_osm2_')) localStorage.removeItem(k);
-            });
-        } catch (e) {}
-
-        function buildOverpassQuery(category, lat, lng, radius) {
-            const parts = [];
-            (OSM_FILTERS[category] || []).forEach(function (filter) {
-                ['node', 'way'].forEach(function (type) {
-                    parts.push(type + filter + '["name"](around:' + radius + ',' + lat + ',' + lng + ');');
-                });
-            });
-            return '[out:json][timeout:6];(' + parts.join('') + ');out center 60;';
-        }
-
-        async function fetchOverpass(query) {
-            const controllers = [];
-            const attempts = OVERPASS_ENDPOINTS.map(function (endpoint) {
-                const controller = new AbortController();
-                controllers.push(controller);
-                const timeoutId = setTimeout(function () { controller.abort(); }, 5500);
-                return fetch(endpoint + '?data=' + encodeURIComponent(query), { signal: controller.signal })
-                    .then(function (res) {
-                        clearTimeout(timeoutId);
-                        if (!res.ok) throw new Error('HTTP ' + res.status);
-                        return res.text();
-                    })
-                    .then(function (text) {
-                        if (text.trim().charAt(0) !== '{') throw new Error('Máy chủ bản đồ bận');
-                        const data = JSON.parse(text);
-                        if (!data || !Array.isArray(data.elements)) throw new Error('Dữ liệu rỗng');
-                        return data;
-                    });
-            });
-            try {
-                const data = await Promise.any(attempts);
-                controllers.forEach(function (c) { try { c.abort(); } catch (e) {} });
-                return data;
-            } catch (aggregate) {
-                throw new Error('Không truy vấn được Overpass');
-            }
-        }
-
-        const NOMINATIM_TERMS = {
-            drink: ['quán cà phê', 'trà sữa'],
-            food: ['quán ăn', 'nhà hàng'],
-            play: ['khu vui chơi', 'hồ bơi'],
-            scenic: ['công viên', 'điểm tham quan'],
-            cinema: ['rạp chiếu phim'],
-            solo_stay: ['nhà nghỉ', 'khách sạn'],
-            gaming: ['quán net', 'cyber game']
-        };
-
-        async function fetchNominatim(category, base) {
-            const d = 0.065;
-            const viewbox = [base.lng - d, base.lat + d, base.lng + d, base.lat - d].join(',');
-            const terms = NOMINATIM_TERMS[category] || [];
-            const results = await Promise.all(terms.map(function (term) {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(function () { controller.abort(); }, 4500);
-                const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=20&bounded=1&accept-language=vi' +
-                    '&viewbox=' + viewbox + '&q=' + encodeURIComponent(term);
-                return fetch(url, { signal: controller.signal })
-                    .then(function (res) { clearTimeout(timeoutId); if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-                    .catch(function () { clearTimeout(timeoutId); return []; });
-            }));
-
-            const elements = [];
-            results.forEach(function (list) {
-                (Array.isArray(list) ? list : []).forEach(function (r) {
-                    const name = r.name || (r.display_name ? r.display_name.split(',')[0] : '');
-                    if (!name) return;
-                    const addr = r.address || {};
-                    const tags = {
-                        name: name,
-                        'addr:housenumber': addr.house_number,
-                        'addr:street': addr.road,
-                        'addr:suburb': addr.suburb || addr.quarter || addr.neighbourhood,
-                        'addr:city': addr.city || addr.town || addr.county
-                    };
-                    tags[r.category || 'amenity'] = r.type;
-                    elements.push({ lat: parseFloat(r.lat), lon: parseFloat(r.lon), tags: tags });
-                });
-            });
-            if (elements.length === 0) throw new Error('Nominatim không có kết quả');
-            return elements;
-        }
-
-        function slimElements(elements) {
-            return (elements || []).map(function (el) {
-                const tags = {};
-                const src = el.tags || {};
-                KEEP_TAGS.forEach(function (k) { if (src[k]) tags[k] = src[k]; });
-                return {
-                    lat: el.lat !== undefined ? el.lat : (el.center && el.center.lat),
-                    lon: el.lon !== undefined ? el.lon : (el.center && el.center.lon),
-                    tags: tags
-                };
-            }).filter(function (el) { return el.lat !== undefined && el.lon !== undefined && !isNaN(el.lat) && !isNaN(el.lon); });
-        }
-
-        function readCache(key) {
-            try {
-                const raw = localStorage.getItem('compass_osm3_' + key);
-                if (!raw) return null;
-                const entry = JSON.parse(raw);
-                return (Date.now() - entry.t < CACHE_TTL_MS) ? entry : null;
-            } catch (e) { return null; }
-        }
-
-        function writeCache(key, entry) {
-            try { localStorage.setItem('compass_osm3_' + key, JSON.stringify(entry)); } catch (e) {}
-        }
-
-        async function fetchOverpassElements(category, base) {
-            let elements = [];
-            let radius = SEARCH_RADII[0];
-            for (let i = 0; i < SEARCH_RADII.length; i++) {
-                radius = SEARCH_RADII[i];
-                const data = await fetchOverpass(buildOverpassQuery(category, base.lat, base.lng, radius));
-                elements = slimElements(data.elements);
-                if (normalizeOsmPlaces(elements, category, base).length >= MAX_PLACES) break;
-            }
-            return { elements: elements, radius: radius };
-        }
-
-        // Chạy song song Overpass + Nominatim, hiển thị ngay kết quả đầu tiên có được để tối ưu tốc độ cảm nhận
-        async function loadNearbyPlaces(category, base, onPartial) {
-            const key = category + ':' + base.lat.toFixed(3) + ',' + base.lng.toFixed(3);
-            const cached = memCache[key] || readCache(key);
-            if (cached) {
-                memCache[key] = cached;
-                return {
-                    items: normalizeOsmPlaces(cached.elements, category, base).slice(0, MAX_PLACES),
-                    radiusKm: cached.radius / 1000,
-                    fromCache: true
-                };
-            }
-
-            let latestEls = [];
-            let emitted = false;
-
-            const emitNow = function (radiusKm, stillLoading) {
-                const items = normalizeOsmPlaces(latestEls, category, base).slice(0, MAX_PLACES);
-                if (items.length > 0 && onPartial) {
-                    emitted = true;
-                    onPartial({ items: items, radiusKm: radiusKm, partial: stillLoading });
+                {
+                    tag: 'Mở góc nhìn • Tò mò nhẹ',
+                    title: 'Đọc hoặc nghe 1 góc nhìn mới về chủ đề bạn quan tâm',
+                    desc: 'Tìm một bài viết ngắn, podcast hoặc đoạn chia sẻ dưới 15 phút để xem người khác tiếp cận vấn đề tương tự ra sao.',
+                    nextStep: 'Ghi lại đúng 1 ý khiến bạn gật gù hoặc đặt câu hỏi.'
+                },
+                {
+                    tag: 'Phục hồi • Chăm sóc nhịp sống',
+                    title: 'Pha thức uống ấm & nghỉ mắt khỏi màn hình 15 phút',
+                    desc: 'Rời khỏi ghế làm việc, pha một ly nước ấm, vươn vai nhẹ và cho mắt nghỉ ngơi hoàn toàn khỏi thông báo.',
+                    nextStep: 'Uống chậm 3 ngụm đầu tiên và thả lỏng quai hàm.'
+                },
+                {
+                    tag: 'Làm rõ • Giảm phân vân',
+                    title: 'Liệt kê 2 lựa chọn & viết 2 dòng cho mỗi bên',
+                    desc: 'Thay vì suy nghĩ vòng vo trong đầu, viết ra 2 phương án bạn đang phân vân và ghi ngắn gọn điểm dễ chịu / khó chịu nhất của từng bên.',
+                    nextStep: 'Chọn thử nghiệm phương án nào ít tốn công đảo ngược nhất.'
+                },
+                {
+                    tag: 'Kết nối • Nhẹ đầu',
+                    title: 'Gửi 1 tin nhắn hỏi thăm ngắn gọn không kèm kỳ vọng',
+                    desc: 'Nhắn cho một người bạn hoặc đồng nghiệp khiến bạn thấy thoải mái, chỉ hỏi thăm gần đây họ thế nào.',
+                    nextStep: 'Gửi tin nhắn và không cần canh giờ chờ phản hồi.'
                 }
-                return items;
+            ];
+
+            const STORAGE_KEYS = {
+                JOURNAL: 'compass_ai_journal_v1',
+                API_KEY: 'compass_ai_gemini_key_v1'
             };
 
-            const fastP = fetchNominatim(category, base).then(function (els) {
-                const clean = slimElements(els);
-                latestEls = latestEls.concat(clean);
-                emitNow(7, true);
-                return clean;
-            }).catch(function () { return []; });
-
-            const fullP = fetchOverpassElements(category, base).then(function (res) {
-                latestEls = res.elements.concat(latestEls);
-                emitNow(res.radius / 1000, false);
-                return res;
-            }).catch(function (err) { return { error: err }; });
-
-            const [fastEls, fullResult] = await Promise.all([fastP, fullP]);
-            const combined = (fullResult && fullResult.elements ? fullResult.elements : []).concat(fastEls || []);
-
-            if (combined.length === 0 && !emitted) {
-                throw (fullResult && fullResult.error) || new Error('Không tìm thấy địa điểm trực tiếp từ bản đồ');
-            }
-
-            const entry = {
-                t: Date.now(),
-                radius: (fullResult && fullResult.radius) || 7000,
-                elements: combined
+            const state = {
+                energy: null,
+                time: null,
+                heavyMind: '',
+                deck: [],
+                cardIndex: 0,
+                answers: {}, // cardId -> 'avoid' | 'interest' | 'skip'
+                cheerIndex: 0,
+                breathTimer: null,
+                breathRunning: false,
+                bubbleScore: 0
             };
-            memCache[key] = entry;
-            writeCache(key, entry);
 
-            return {
-                items: normalizeOsmPlaces(entry.elements, category, base).slice(0, MAX_PLACES),
-                radiusKm: entry.radius / 1000,
-                fromCache: false
-            };
-        }
-
-        function normalizeOsmPlaces(elements, category, base) {
-            const seen = {};
-            const out = [];
-            const colors = CATEGORY_COLORS[category] || ['#567d67', '#365042'];
-
-            (elements || []).forEach(function (el) {
-                const tags = el.tags || {};
-                const name = tags['name:vi'] || tags.name || tags['name:en'];
-                const lat = el.lat !== undefined ? el.lat : (el.center && el.center.lat);
-                const lng = el.lon !== undefined ? el.lon : (el.center && el.center.lon);
-                if (!name || lat === undefined || lng === undefined) return;
-
-                const key = name.trim().toLowerCase() + '|' + lat.toFixed(3) + ',' + lng.toFixed(3);
-                if (seen[key]) return;
-                seen[key] = true;
-
-                const typeKey = tags.amenity || tags.leisure || tags.tourism || tags.shop || tags.historic || '';
-                const typeLabel = OSM_TYPE_LABELS[typeKey] || (tags.historic ? 'Di tích' : 'Địa điểm');
-                const addrParts = [
-                    [tags['addr:housenumber'], tags['addr:street']].filter(Boolean).join(' '),
-                    tags['addr:suburb'] || tags['addr:subdistrict'] || tags['addr:quarter'] || tags['addr:hamlet'],
-                    tags['addr:district'] || tags['addr:city'] || tags['addr:province']
-                ].filter(Boolean);
-                const distanceKm = calculateHaversineKm(base.lat, base.lng, lat, lng);
-                const cuisine = tags.cuisine ? ' • ' + tags.cuisine.replace(/_/g, ' ').replace(/;/g, ', ') : '';
-                const phone = tags.phone || tags['contact:phone'];
-                const thumb = createFallbackThumbDataUrl(name, colors[0], colors[1]);
-
-                out.push({
-                    name: name,
-                    lat: lat,
-                    lng: lng,
-                    distanceKm: distanceKm,
-                    address: addrParts.length ? addrParts.join(', ') : 'Tọa độ ' + lat.toFixed(4) + ', ' + lng.toFixed(4) + ' (' + formatDistanceKm(distanceKm) + ')',
-                    rating: '',
-                    hours: tags.opening_hours || 'Xem giờ trên Google Maps',
-                    note: typeLabel + cuisine + (phone ? ' • ĐT: ' + phone : ''),
-                    image: pickCategoryImage(category, name) || thumb,
-                    fallbackImage: thumb,
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + lat.toFixed(5) + ',' + lng.toFixed(5))
-                });
-            });
-
-            out.sort(function (a, b) { return a.distanceKm - b.distanceKm; });
-            return out;
-        }
-
-        function drawPlaceCards(listEl, items, introHtml) {
-            listEl.innerHTML = introHtml + items.map(function (place, idx) {
-                const safeImg = escapeHtml(place.image || place.fallbackImage || '');
-                const safeFallback = escapeHtml(place.fallbackImage || '');
-                const directionsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + place.lat + ',' + place.lng;
-                const ratingHtml = place.rating
-                    ? '<span class="text-xs font-semibold text-amberSoft-600 flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><span>' + escapeHtml(place.rating) + '</span></span>'
-                    : '';
-                return `
-                    <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-sage-200/80 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 flex-grow">
-                            <div class="w-full sm:w-32 h-36 sm:h-24 rounded-2xl overflow-hidden bg-sage-100 shrink-0 border border-sage-200/60">
-                                <img src="${safeImg}" alt="${escapeHtml(place.name)}" loading="lazy" onerror="this.onerror=null;this.src='${safeFallback}';" class="w-full h-full object-cover">
-                            </div>
-
-                            <div class="space-y-1.5 flex-grow">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sage-100 text-sage-700">
-                                        #${idx + 1} • ${idx === 0 ? 'Gần nhất • ' : ''}${formatDistanceKm(place.distanceKm)}
-                                    </span>
-                                    ${ratingHtml}
-                                    <span class="text-xs text-sage-500">• ${escapeHtml(place.hours)}</span>
-                                </div>
-
-                                <h4 class="font-display font-bold text-base sm:text-lg text-sage-900">
-                                    ${escapeHtml(place.name)}
-                                </h4>
-                                <p class="text-xs text-sage-600 flex items-start gap-1.5">
-                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sage-400 shrink-0 mt-0.5"></i>
-                                    <span>${escapeHtml(place.address)}</span>
-                                </p>
-                                <p class="text-xs text-sage-700 bg-sage-50/80 px-3 py-2 rounded-xl leading-relaxed">
-                                    ${escapeHtml(place.note)}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="shrink-0 flex sm:flex-col items-stretch sm:items-end justify-end gap-2">
-                            <a href="${escapeHtml(place.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none sm:w-full px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs transition-all">
-                                <i data-lucide="map" class="w-4 h-4"></i>
-                                <span>Xem quán</span>
-                            </a>
-                            <a href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none sm:w-full px-4 py-2.5 rounded-xl bg-white hover:bg-sage-50 border border-sage-200 text-sage-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
-                                <i data-lucide="navigation" class="w-4 h-4"></i>
-                                <span>Chỉ đường</span>
-                            </a>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        const GOOGLE_QUERIES = {
-            drink: 'quán cà phê trà sữa',
-            food: 'quán ăn',
-            play: 'khu vui chơi giải trí',
-            scenic: 'công viên địa điểm tham quan cảnh đẹp',
-            cinema: 'rạp chiếu phim',
-            solo_stay: 'nhà nghỉ khách sạn',
-            gaming: 'quán net game'
-        };
-        const googleKey = GOOGLE_PLACES_API_KEY.trim();
-        const googleCache = {};
-
-        async function fetchGooglePlaces(category, base) {
-            const cacheKey = category + ':' + base.lat.toFixed(3) + ',' + base.lng.toFixed(3);
-            const hit = googleCache[cacheKey];
-            if (hit && Date.now() - hit.t < 10 * 60 * 1000) return hit.items;
-
-            const controller = new AbortController();
-            const timeoutId = setTimeout(function () { controller.abort(); }, 7000);
-            let res;
-            try {
-                res = await fetch('https://places.googleapis.com/v1/places:searchText', {
-                    method: 'POST',
-                    signal: controller.signal,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Goog-Api-Key': googleKey,
-                        'X-Goog-FieldMask': 'places.displayName,places.formattedAddress,places.location,places.rating,places.userRatingCount,places.regularOpeningHours.weekdayDescriptions,places.currentOpeningHours.openNow,places.photos.name,places.googleMapsUri,places.primaryTypeDisplayName'
-                    },
-                    body: JSON.stringify({
-                        textQuery: GOOGLE_QUERIES[category] || 'quán',
-                        languageCode: 'vi',
-                        regionCode: 'VN',
-                        pageSize: 20,
-                        rankPreference: 'DISTANCE',
-                        locationBias: { circle: { center: { latitude: base.lat, longitude: base.lng }, radius: 5000 } }
-                    })
-                });
-            } finally {
-                clearTimeout(timeoutId);
-            }
-            if (!res.ok) throw new Error('Google Places error');
-            const data = await res.json();
-            const colors = CATEGORY_COLORS[category] || ['#567d67', '#365042'];
-            const dayIdx = (new Date().getDay() + 6) % 7;
-
-            const items = (data.places || []).filter(function (p) { return p.location; }).map(function (p) {
-                const name = (p.displayName && p.displayName.text) || 'Địa điểm';
-                const lat = p.location.latitude;
-                const lng = p.location.longitude;
-                const distanceKm = calculateHaversineKm(base.lat, base.lng, lat, lng);
-                const thumb = createFallbackThumbDataUrl(name, colors[0], colors[1]);
-                const photoName = p.photos && p.photos[0] && p.photos[0].name;
-                const weekdays = p.regularOpeningHours && p.regularOpeningHours.weekdayDescriptions;
-                let hours = weekdays && weekdays[dayIdx] ? weekdays[dayIdx] : 'Xem giờ trên Google Maps';
-                if (p.currentOpeningHours && typeof p.currentOpeningHours.openNow === 'boolean') {
-                    hours = (p.currentOpeningHours.openNow ? 'Đang mở' : 'Đang đóng') + ' • ' + hours;
-                }
-                return {
-                    name: name,
-                    lat: lat,
-                    lng: lng,
-                    distanceKm: distanceKm,
-                    address: p.formattedAddress || 'Xem địa chỉ trên Google Maps',
-                    rating: p.rating ? p.rating.toFixed(1) + '/5' + (p.userRatingCount ? ' (' + p.userRatingCount + ')' : '') : '',
-                    hours: hours,
-                    note: (p.primaryTypeDisplayName && p.primaryTypeDisplayName.text) || 'Địa điểm',
-                    image: photoName ? 'https://places.googleapis.com/v1/' + photoName + '/media?maxWidthPx=480&key=' + encodeURIComponent(googleKey) : (pickCategoryImage(category, name) || thumb),
-                    fallbackImage: thumb,
-                    mapsUrl: p.googleMapsUri || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + lat.toFixed(5) + ',' + lng.toFixed(5)))
-                };
-            }).sort(function (a, b) { return a.distanceKm - b.distanceKm; });
-
-            googleCache[cacheKey] = { t: Date.now(), items: items };
-            return items;
-        }
-
-        async function renderNearbyPlaces(forceRefresh) {
-            const listEl = document.getElementById('nearby-places-list');
-            if (!listEl) return;
-
-            const requestId = ++nearbyRequestId;
-            const category = state.nearbyCategory;
-            const base = state.userCoords || DEFAULT_BASE_COORDS;
-
-            if (forceRefresh) {
-                const key = category + ':' + base.lat.toFixed(3) + ',' + base.lng.toFixed(3);
-                delete memCache[key];
-                delete googleCache[key];
-                try { localStorage.removeItem('compass_osm3_' + key); } catch (e) {}
-            }
-
-            function show(payload, stillLoading) {
-                if (requestId !== nearbyRequestId) return;
-                if (!payload.items || payload.items.length === 0) {
-                    listEl.innerHTML =
-                        '<div class="text-center py-10 px-4 space-y-3">' +
-                        '<p class="text-sm text-sage-600">Chưa tìm thấy địa điểm loại này quanh khu vực hiện tại trên bản đồ.</p>' +
-                        '<button type="button" onclick="window.renderNearbyPlaces(true)" class="px-4 py-2 rounded-xl bg-sage-600 text-white text-xs font-semibold">Tải lại bản đồ</button></div>';
-                    return;
-                }
-                const where = (state.userCoords && state.userCoords.isRealGPS)
-                    ? ' quanh vị trí của bạn'
-                    : ' quanh Vĩnh Tân (bấm "Lấy vị trí của tôi" để chính xác hơn)';
-                const status = stillLoading ? ' • Đang cập nhật thêm từ bản đồ...' : ' • Dữ liệu bản đồ trực tiếp';
-                const intro = '<div class="flex items-center justify-between gap-2 px-1">' +
-                    '<p class="text-xs text-sage-500">' + payload.items.length + ' địa điểm gần nhất' + where + status + '.</p>' +
-                    '<button type="button" onclick="window.renderNearbyPlaces(true)" class="text-xs font-semibold text-sage-700 hover:underline shrink-0">Làm mới</button></div>';
-                drawPlaceCards(listEl, payload.items, intro);
-            }
-
-            listEl.innerHTML = '<div class="text-center py-12"><div class="w-10 h-10 mx-auto mb-3 rounded-full border-4 border-sage-200 border-t-sage-600 animate-spin"></div><p class="text-sm text-sage-600">Đang lấy dữ liệu trực tiếp từ bản đồ...</p></div>';
-
-            if (googleKey) {
-                try {
-                    const gItems = await fetchGooglePlaces(category, base);
-                    if (requestId !== nearbyRequestId) return;
-                    show({ items: gItems }, false);
-                    return;
-                } catch (gErr) {}
-            }
-
-            try {
-                const payload = await loadNearbyPlaces(category, base, function (partial) {
-                    show(partial, true);
-                });
-                show(payload, false);
-            } catch (err) {
-                if (requestId !== nearbyRequestId) return;
-                listEl.innerHTML =
-                    '<div class="px-4 py-5 rounded-2xl bg-amberSoft-50 border border-amberSoft-200 text-xs text-amberSoft-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-                    '<span>Máy chủ bản đồ đang phản hồi chậm. Vui lòng thử lại để tải dữ liệu trực tiếp.</span>' +
-                    '<button type="button" onclick="window.renderNearbyPlaces(true)" class="px-4 py-2 rounded-xl bg-amberSoft-500 text-white font-semibold shrink-0">Thử lại ngay</button></div>';
-            }
-        }
-
-        function loadApiKeyFromStorage() {
-            try {
-                state.apiKey = (localStorage.getItem('compass_gemini_api_key') || '').trim();
-            } catch (e) {
-                state.apiKey = '';
-            }
-            updateApiStatusUI();
-        }
-
-        function updateApiStatusUI() {
-            const dot = document.getElementById('api-status-dot');
-            const label = document.getElementById('api-status-label');
-            const input = document.getElementById('api-key-input');
-
-            if (state.apiKey) {
-                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-                if (label) label.textContent = 'Gemini AI sẵn sàng';
-                if (input) input.value = state.apiKey;
-            } else {
-                if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
-                if (label) label.textContent = 'Chế độ Demo';
-                if (input) input.value = '';
-            }
-        }
-
-        function openApiModal() {
-            updateApiStatusUI();
-            const modal = document.getElementById('api-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeApiModal() {
-            const modal = document.getElementById('api-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function saveApiKey() {
-            const val = document.getElementById('api-key-input').value.trim();
-            state.apiKey = val;
-            try {
-                localStorage.setItem('compass_gemini_api_key', val);
-            } catch (e) {}
-            updateApiStatusUI();
-            closeApiModal();
-            showToast(val ? 'Đã lưu cài đặt Gemini API Key!' : 'Đã chuyển sang Chế độ Demo.');
-        }
-
-        function clearApiKey() {
-            state.apiKey = '';
-            try {
-                localStorage.removeItem('compass_gemini_api_key');
-            } catch (e) {}
-            updateApiStatusUI();
-            closeApiModal();
-            showToast('Đã xóa API Key. Đang dùng Chế độ Demo.');
-        }
-
-        function setEnergy(level, btnEl) {
-            state.energy = level;
-            document.querySelectorAll('.energy-card').forEach(function (card) {
-                card.classList.remove('border-sage-600', 'bg-sage-50/90', 'ring-2', 'ring-sage-500/20');
-                card.classList.add('border-sage-100', 'bg-white/75');
-            });
-            if (btnEl) {
-                btnEl.classList.remove('border-sage-100', 'bg-white/75');
-                btnEl.classList.add('border-sage-600', 'bg-sage-50/90', 'ring-2', 'ring-sage-500/20');
-            }
-            checkStep1Ready();
-        }
-
-        function setTime(timeStr, btnEl) {
-            state.time = timeStr;
-            document.querySelectorAll('.time-pill').forEach(function (pill) {
-                pill.classList.remove('bg-sage-600', 'text-white', 'border-sage-600', 'shadow-sm');
-                pill.classList.add('bg-white/75', 'text-sage-800', 'border-sage-200');
-            });
-            if (btnEl) {
-                btnEl.classList.remove('bg-white/75', 'text-sage-800', 'border-sage-200');
-                btnEl.classList.add('bg-sage-600', 'text-white', 'border-sage-600', 'shadow-sm');
-            }
-            checkStep1Ready();
-        }
-
-        function checkStep1Ready() {
-            document.getElementById('btn-to-step-2').disabled = !(state.energy && state.time);
-        }
-
-        function updateStepper(activeStep) {
-            const ind2 = document.getElementById('step-ind-2');
-            const ind3 = document.getElementById('step-ind-3');
-            const line1 = document.getElementById('step-line-1');
-            const line2 = document.getElementById('step-line-2');
-
-            if (activeStep === 1) {
-                ind2.classList.add('opacity-50');
-                ind2.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors';
-                ind3.classList.add('opacity-50');
-                ind3.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors';
-                line1.style.width = '0%';
-                line2.style.width = '0%';
-            } else if (activeStep === 2) {
-                ind2.classList.remove('opacity-50');
-                ind2.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors';
-                ind3.classList.add('opacity-50');
-                line1.style.width = '100%';
-                line2.style.width = '0%';
-            } else if (activeStep === 3) {
-                ind2.classList.remove('opacity-50');
-                ind3.classList.remove('opacity-50');
-                ind3.querySelector('span').className = 'w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors';
-                line1.style.width = '100%';
-                line2.style.width = '100%';
-            }
-        }
-
-        function goToStep(stepNumber) {
-            if (stepNumber === 2) {
-                state.heavyMind = document.getElementById('heavy-mind-input').value.trim();
-                shuffleNewQuestionDeck(false);
-
-                document.getElementById('step-1').classList.add('hidden');
-                document.getElementById('step-3').classList.add('hidden');
-                document.getElementById('step-loading').classList.add('hidden');
-                document.getElementById('step-2').classList.remove('hidden');
-                document.getElementById('step-2').classList.add('animate-fade-in-up');
-                updateStepper(2);
-            } else if (stepNumber === 1) {
-                document.getElementById('step-2').classList.add('hidden');
-                document.getElementById('step-3').classList.add('hidden');
-                document.getElementById('step-loading').classList.add('hidden');
-                document.getElementById('step-1').classList.remove('hidden');
-                updateStepper(1);
-            } else if (stepNumber === 3) {
-                generateDirections();
-            }
-        }
-
-        function backToStep1() {
-            goToStep(1);
-        }
-
-        function shuffleNewQuestionDeck(notifyUser) {
-            const poolCopy = MASTER_CARD_POOL.slice();
-            for (let i = poolCopy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                const temp = poolCopy[i];
-                poolCopy[i] = poolCopy[j];
-                poolCopy[j] = temp;
-            }
-            state.activeDeck = poolCopy.slice(0, 6);
-            state.currentCardIndex = 0;
-            state.dislikes = [];
-            state.slightInterests = [];
-            state.skipped = [];
-            isAnimatingCard = false;
-
-            renderCurrentPreferenceCard();
-            if (notifyUser) {
-                showToast('Đã bốc ngẫu nhiên 6 thẻ mới từ kho 24 thẻ!');
-            }
-        }
-
-        function renderCurrentPreferenceCard() {
-            const total = state.activeDeck.length;
-            const idx = state.currentCardIndex;
-            const cardData = state.activeDeck[idx];
-            if (!cardData) return;
-
-            document.getElementById('card-current-num').textContent = idx + 1;
-            const pct = Math.round((idx / total) * 100);
-            document.getElementById('card-percent').textContent = pct + '%';
-            document.getElementById('card-progress-bar').style.width = (((idx + 1) / total) * 100) + '%';
-
-            const cardEl = document.getElementById('swipe-card');
-            cardEl.classList.remove('swipe-left-exit', 'swipe-right-exit', 'swipe-skip-exit');
-            cardEl.style.transform = '';
-            document.getElementById('stamp-avoid').style.opacity = '0';
-            document.getElementById('stamp-interest').style.opacity = '0';
-
-            document.getElementById('card-category-tag').textContent = cardData.category;
-            document.getElementById('card-title').textContent = cardData.title;
-            document.getElementById('card-desc').textContent = cardData.desc;
-
-            const iconBox = document.getElementById('card-icon-box');
-            iconBox.innerHTML = '<i data-lucide="' + cardData.icon + '" class="w-8 h-8"></i>';
-            lucide.createIcons();
-        }
-
-        function handleSwipeAction(choice) {
-            if (isAnimatingCard || !state.activeDeck[state.currentCardIndex]) return;
-            isAnimatingCard = true;
-
-            const currentCard = state.activeDeck[state.currentCardIndex];
-            const cardEl = document.getElementById('swipe-card');
-
-            if (choice === 'avoid' || choice === 'left') {
-                state.dislikes.push(currentCard);
-                document.getElementById('stamp-avoid').style.opacity = '1';
-                cardEl.classList.add('swipe-left-exit');
-            } else if (choice === 'interest' || choice === 'right') {
-                state.slightInterests.push(currentCard);
-                document.getElementById('stamp-interest').style.opacity = '1';
-                cardEl.classList.add('swipe-right-exit');
-            } else {
-                state.skipped.push(currentCard);
-                cardEl.classList.add('swipe-skip-exit');
-            }
-
-            setTimeout(function () {
-                state.currentCardIndex++;
-                isAnimatingCard = false;
-                if (state.currentCardIndex < state.activeDeck.length) {
-                    renderCurrentPreferenceCard();
-                } else {
-                    document.getElementById('card-percent').textContent = '100%';
-                    generateDirections();
-                }
-            }, 260);
-        }
-
-        function setupSwipeGestures() {
-            const card = document.getElementById('swipe-card');
-            let startX = 0;
-            let currentX = 0;
+            let dragStartX = 0;
+            let dragDeltaX = 0;
             let isDragging = false;
 
-            const onStart = function (clientX) {
-                if (isAnimatingCard) return;
-                isDragging = true;
-                startX = clientX;
-                currentX = 0;
-                card.style.transition = 'none';
-            };
-
-            const onMove = function (clientX) {
-                if (!isDragging) return;
-                currentX = clientX - startX;
-                const rotate = currentX * 0.05;
-                card.style.transform = 'translateX(' + currentX + 'px) rotate(' + rotate + 'deg)';
-
-                const stampAvoid = document.getElementById('stamp-avoid');
-                const stampInterest = document.getElementById('stamp-interest');
-                if (currentX < -30) {
-                    stampAvoid.style.opacity = String(Math.min(1, Math.abs(currentX) / 100));
-                    stampInterest.style.opacity = '0';
-                } else if (currentX > 30) {
-                    stampInterest.style.opacity = String(Math.min(1, currentX / 100));
-                    stampAvoid.style.opacity = '0';
-                } else {
-                    stampAvoid.style.opacity = '0';
-                    stampInterest.style.opacity = '0';
+            function refreshIcons() {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
                 }
-            };
-
-            const onEnd = function () {
-                if (!isDragging) return;
-                isDragging = false;
-                card.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease';
-
-                if (currentX < -85) {
-                    handleSwipeAction('avoid');
-                } else if (currentX > 85) {
-                    handleSwipeAction('interest');
-                } else {
-                    card.style.transform = '';
-                    document.getElementById('stamp-avoid').style.opacity = '0';
-                    document.getElementById('stamp-interest').style.opacity = '0';
-                }
-                currentX = 0;
-            };
-
-            card.addEventListener('touchstart', function (e) { onStart(e.touches[0].clientX); }, { passive: true });
-            card.addEventListener('touchmove', function (e) { onMove(e.touches[0].clientX); }, { passive: true });
-            card.addEventListener('touchend', onEnd);
-
-            card.addEventListener('mousedown', function (e) { onStart(e.clientX); });
-            window.addEventListener('mousemove', function (e) { onMove(e.clientX); });
-            window.addEventListener('mouseup', onEnd);
-
-            document.addEventListener('keydown', function (e) {
-                if (state.topMode !== 'compass') return;
-                const step2Visible = !document.getElementById('step-2').classList.contains('hidden');
-                if (!step2Visible || isAnimatingCard) return;
-
-                if (e.key === 'ArrowLeft') handleSwipeAction('avoid');
-                else if (e.key === 'ArrowRight') handleSwipeAction('interest');
-                else if (e.key === 'ArrowUp' || e.key === ' ') {
-                    e.preventDefault();
-                    handleSwipeAction('skip');
-                }
-            });
-        }
-
-        async function generateDirections() {
-            document.getElementById('step-2').classList.add('hidden');
-            document.getElementById('step-3').classList.add('hidden');
-            document.getElementById('step-loading').classList.remove('hidden');
-            updateStepper(3);
-
-            if (!state.apiKey) {
-                setTimeout(function () {
-                    state.isDemoMode = true;
-                    const demoResult = buildDynamicDemoDirections();
-                    state.generatedResult = demoResult;
-                    renderStep3(demoResult);
-                }, 450);
-                return;
             }
 
-            const energyMap = {
-                low: 'Cạn pin (mệt mỏi, cần sự nhẹ nhàng, ít áp lực)',
-                medium: 'Bình thường (tâm trí ổn định, có thể tập trung nhẹ)',
-                high: 'Đầy năng lượng (hào hứng, tò mò, muốn trải nghiệm)'
-            };
-
-            const dislikedTitles = state.dislikes.map(function (c) { return c.title; });
-            const interestedTitles = state.slightInterests.map(function (c) { return c.title; });
-
-            const userSummary = [
-                'Trạng thái hiện tại của người dùng:',
-                '- Mức năng lượng: ' + (energyMap[state.energy] || state.energy),
-                '- Thời gian rảnh: ' + state.time,
-                '- Điều đang làm nặng đầu: ' + (state.heavyMind ? state.heavyMind : 'Không chia sẻ cụ thể'),
-                '- Những điều NÉ TRÁNH: ' + (dislikedTitles.length > 0 ? dislikedTitles.join('; ') : 'Không có'),
-                '- Những điều có HỨNG THÚ NHẸ: ' + (interestedTitles.length > 0 ? interestedTitles.join('; ') : 'Chưa rõ')
-            ].join('\n');
-
-            const systemPrompt = 'Bạn là Compass AI — cố vấn định hướng theo phương pháp Designing Your Life. Hãy trả về JSON gồm empathy_note (string) và directions (mảng đúng 3 phần tử, mỗi phần tử có title, why_it_fits, micro_action_15m, reflection_question) bằng tiếng Việt ấm áp, không phán xét, tránh các mục né tránh.';
-
-            const payload = {
-                contents: [{ parts: [{ text: userSummary }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                generationConfig: {
-                    responseMimeType: 'application/json',
-                    responseSchema: {
-                        type: 'OBJECT',
-                        properties: {
-                            empathy_note: { type: 'STRING' },
-                            directions: {
-                                type: 'ARRAY',
-                                items: {
-                                    type: 'OBJECT',
-                                    properties: {
-                                        title: { type: 'STRING' },
-                                        why_it_fits: { type: 'STRING' },
-                                        micro_action_15m: { type: 'STRING' },
-                                        reflection_question: { type: 'STRING' }
-                                    },
-                                    required: ['title', 'why_it_fits', 'micro_action_15m', 'reflection_question']
-                                }
-                            }
-                        },
-                        required: ['empathy_note', 'directions']
-                    }
+            function getJournal() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEYS.JOURNAL);
+                    return raw ? JSON.parse(raw) : [];
+                } catch {
+                    return [];
                 }
-            };
-
-            const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.apiKey);
-
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(function () { controller.abort(); }, 14000);
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
-
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                const data = await response.json();
-                const rawText = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-                if (!rawText) throw new Error('Empty response');
-
-                const parsed = JSON.parse(rawText);
-                if (!Array.isArray(parsed.directions) || parsed.directions.length === 0) throw new Error('Invalid schema');
-
-                state.isDemoMode = false;
-                state.generatedResult = parsed;
-                renderStep3(parsed);
-            } catch (err) {
-                state.isDemoMode = true;
-                const fallback = buildDynamicDemoDirections();
-                state.generatedResult = fallback;
-                renderStep3(fallback);
-                showToast('Chưa gọi được Gemini API, đang dùng gợi ý có sẵn.');
-            }
-        }
-
-        function buildDynamicDemoDirections() {
-            const dislikedTags = new Set(state.dislikes.map(function (c) { return c.tag; }));
-            const dislikedNames = state.dislikes.map(function (c) { return c.title; });
-            const interestedCards = state.slightInterests.slice();
-
-            let empathy_note = '';
-            if (state.energy === 'low') {
-                empathy_note = 'Khi pin đang yếu, việc không biết mình muốn gì là phản ứng tự nhiên để não bộ được giảm tải. ';
-            } else if (state.energy === 'medium') {
-                empathy_note = 'Bạn đang có mức năng lượng vừa đủ để thử một bước nhỏ mà không cần ép mình phải chốt cả tương lai hôm nay. ';
-            } else {
-                empathy_note = 'Nguồn năng lượng hiện tại rất hợp để bạn thử nghiệm thực tế 15 phút thay vì chỉ suy nghĩ vòng vo. ';
             }
 
-            if (state.heavyMind) {
-                empathy_note += 'Về điều đang làm bạn nặng đầu ("' + state.heavyMind + '"), hãy tạm gác áp lực và thử một bước nhỏ nhẹ nhàng trước.';
-            } else if (dislikedNames.length > 0) {
-                empathy_note += 'La bàn đã loại bớt những yếu tố bạn đang né tránh (như "' + dislikedNames[0] + '") để gợi ý vừa sức nhất.';
-            } else {
-                empathy_note += 'Hãy xem 3 gợi ý dưới đây như 3 mẫu thử miễn phí kéo dài 15 phút.';
+            function saveJournal(items) {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.JOURNAL, JSON.stringify(items));
+                } catch {}
+                updateJournalUI();
             }
 
-            const blueprintsByTag = {
-                organize: [{
-                    title: 'Người kiến tạo trật tự & không gian tĩnh',
-                    why_it_fits: 'Mang lại cảm giác kiểm soát nhẹ nhàng qua việc sắp xếp một góc nhỏ mà không tốn sức giao tiếp.',
-                    micro_action_15m: 'Chọn 1 góc nhỏ (bàn làm việc, ngăn kéo, hoặc màn hình điện thoại) và sắp xếp lại gọn gàng trong 15 phút.',
-                    reflection_question: 'Khi góc nhỏ vừa gọn gàng hơn, tâm trí bạn có thấy nhẹ đi không?'
-                }],
-                creative: [{
-                    title: 'Người ghi chép & biểu đạt tự do',
-                    why_it_fits: 'Giúp giải tỏa suy nghĩ rối rắm mà không có áp lực đúng sai hay chấm điểm.',
-                    micro_action_15m: 'Viết tự do 15 phút về "Những điều mình đang muốn tạm gác lại lúc này" mà không cần trau chuốt câu chữ.',
-                    reflection_question: 'Điều gì hiện lên rõ nhất sau khi bạn viết ra giấy?'
-                }],
-                curiosity: [{
-                    title: 'Người khám phá tri thức vi mô',
-                    why_it_fits: 'Nuôi dưỡng sự tò mò trong ' + (state.time || '15 phút') + ' mà không cần cam kết dài hạn.',
-                    micro_action_15m: 'Đọc hoặc xem một nội dung giải thích ngắn trong 15 phút về một chủ đề bạn thoáng tò mò.',
-                    reflection_question: 'Chủ đề này có khiến bạn muốn khám phá thêm vào ngày mai không?'
-                }],
-                physical: [{
-                    title: 'Người kết nối lại với nhịp điệu cơ thể',
-                    why_it_fits: 'Giúp bạn tạm rời khỏi màn hình và suy nghĩ quá tải bằng chuyển động nhẹ nhàng.',
-                    micro_action_15m: 'Đi bộ chậm hoặc giãn cơ nhẹ trong 15 phút, chú ý quan sát 5 chi tiết xung quanh.',
-                    reflection_question: 'Cơ thể bạn cảm thấy thế nào sau 15 phút rời xa màn hình?'
-                }],
-                solo: [{
-                    title: 'Người làm việc sâu trong không gian yên tĩnh',
-                    why_it_fits: 'Tôn trọng nhu cầu tĩnh lặng, không bị phân tán bởi đám đông hay tiếng ồn.',
-                    micro_action_15m: 'Bật nhạc nền nhẹ nhàng, chọn 1 việc cá nhân nhỏ bạn hay trì hoãn và làm trong 15 phút.',
-                    reflection_question: 'Khi ở một mình yên tĩnh, nhịp tập trung của bạn thế nào?'
-                }],
-                empathy: [{
-                    title: 'Người kết nối ấm áp ở quy mô nhỏ',
-                    why_it_fits: 'Tạo sự kết nối chân thành 1-1 thay vì giao tiếp ồn ào tốn sức.',
-                    micro_action_15m: 'Nhắn một tin hỏi thăm ngắn gọn, chân thành cho một người bạn hoặc người thân bạn quý mến.',
-                    reflection_question: 'Sự kết nối nhỏ này mang lại cảm giác ấm áp hay tốn sức cho bạn?'
-                }],
-                logic: [{
-                    title: 'Người tối ưu hóa & gỡ rối hệ thống',
-                    why_it_fits: 'Biến những thông tin rời rạc thành trật tự rõ ràng, dễ nhìn.',
-                    micro_action_15m: 'Rà soát lại một danh sách việc hoặc chi tiêu tuần qua và phân nhóm cho rõ ràng trong 15 phút.',
-                    reflection_question: 'Nhìn mọi thứ được sắp xếp logic có giúp bạn bớt phân vân không?'
-                }],
-                rest: [{
-                    title: 'Người thực hành nghỉ ngơi có chủ đích',
-                    why_it_fits: 'Cho phép não bộ nghỉ ngơi thật sự trong 15 phút mà không thấy áy náy.',
-                    micro_action_15m: 'Ngồi hoặc nằm thư giãn, nhắm mắt nghe trọn vẹn 3 bản nhạc yêu thích mà không lướt mạng.',
-                    reflection_question: 'Sau 15 phút nghỉ ngơi thực sự, mức pin của bạn nhích lên bao nhiêu?'
-                }],
-                social: [{
-                    title: 'Người trao đổi ý tưởng cởi mở',
-                    why_it_fits: 'Mượn góc nhìn bên ngoài để khơi thông suy nghĩ khi bạn thích tương tác.',
-                    micro_action_15m: 'Trao đổi ngắn 15 phút với một người bạn đáng tin cậy về một ý tưởng nhỏ bạn đang nghĩ tới.',
-                    reflection_question: 'Góc nhìn của người khác giúp bạn nhận ra điểm nào mới?'
-                }]
-            };
+            function updateJournalUI() {
+                const items = getJournal();
+                const badge = document.getElementById('journal-badge');
+                const list = document.getElementById('journal-list');
+                if (badge) badge.textContent = String(items.length);
 
-            const selectedDirections = [];
-            const usedTitles = new Set();
-
-            interestedCards.forEach(function (card) {
-                if (selectedDirections.length >= 3) return;
-                (blueprintsByTag[card.tag] || []).forEach(function (item) {
-                    if (selectedDirections.length < 3 && !usedTitles.has(item.title)) {
-                        selectedDirections.push({
-                            title: item.title,
-                            why_it_fits: 'Dựa trên hứng thú nhẹ với "' + card.title + '". ' + item.why_it_fits,
-                            micro_action_15m: item.micro_action_15m,
-                            reflection_question: item.reflection_question
-                        });
-                        usedTitles.add(item.title);
-                    }
-                });
-            });
-
-            const fallbackOrder = ['organize', 'creative', 'curiosity', 'physical', 'solo', 'empathy', 'logic', 'rest', 'social']
-                .filter(function (tag) { return !dislikedTags.has(tag); });
-
-            fallbackOrder.forEach(function (tag) {
-                if (selectedDirections.length >= 3) return;
-                (blueprintsByTag[tag] || []).forEach(function (item) {
-                    if (selectedDirections.length < 3 && !usedTitles.has(item.title)) {
-                        selectedDirections.push(item);
-                        usedTitles.add(item.title);
-                    }
-                });
-            });
-
-            Object.values(blueprintsByTag).flat().forEach(function (item) {
-                if (selectedDirections.length < 3 && !usedTitles.has(item.title)) {
-                    selectedDirections.push(item);
-                    usedTitles.add(item.title);
-                }
-            });
-
-            return {
-                empathy_note: empathy_note,
-                directions: selectedDirections.slice(0, 3)
-            };
-        }
-
-        const CHEER_LINES = {
-            low: [
-                'Pin 5% mà vẫn mở app này là bạn đã giỏi hơn điện thoại của mình rồi đó 🔋',
-                'Hôm nay làm được 1 việc nhỏ là đã đủ điểm đậu. Phần còn lại để mai tính nha!',
-                'Con rùa đi chậm vẫn tới đích, huống chi bạn còn có cà phê hỗ trợ ☕',
-                'Nghỉ ngơi không phải lười, là đang sạc pin cho phiên bản tốt hơn của bạn.',
-                'Không cần chạy nước rút, đi bộ thong thả cũng tính là đang tiến lên 🐢',
-                'Đầu óc quá tải thì cứ bấm "tạm dừng" — cuộc đời cho phép mà.'
-            ],
-            medium: [
-                'Bạn đang ở mức "vừa đủ" — chuẩn bài để thử một bước nhỏ mà không cần ép bản thân 😄',
-                '15 phút thôi mà! Ngắn hơn một tập phim, nhẹ hơn một ly trà sữa size L 🧋',
-                'Không cần biết cả con đường, la bàn chỉ cần bạn bước thử một bước thôi.',
-                'Thử rồi không thích cũng là kết quả hay — bạn vừa loại được một hướng đi rồi đó!',
-                'Hôm nay không cần hoàn hảo, chỉ cần "có làm" là đẹp rồi ✨'
-            ],
-            high: [
-                'Năng lượng đầy thế này mà không thử gì thì phí điện lắm đó ⚡',
-                'Bạn đang như pin sạc 100% — chọn một thử nghiệm rồi phóng thôi 🚀',
-                'Tò mò là siêu năng lực. Hôm nay mình dùng nó ở mức vừa phải thôi nha 😎',
-                'Thử nhiều hướng không phải là lạc đường, đó là khám phá bản đồ!',
-                'Đà đang tốt rồi! Nhớ uống nước giữa giờ để giữ phong độ nha 💧'
-            ]
-        };
-
-        function showCheer() {
-            const pool = CHEER_LINES[state.energy] || CHEER_LINES.medium;
-            let line = pool[Math.floor(Math.random() * pool.length)];
-            let guard = 0;
-            while (pool.length > 1 && line === state.lastCheer && guard++ < 10) {
-                line = pool[Math.floor(Math.random() * pool.length)];
-            }
-            state.lastCheer = line;
-            const el = document.getElementById('cheer-text');
-            if (el) el.textContent = line;
-        }
-
-        function renderStep3(data) {
-            document.getElementById('step-loading').classList.add('hidden');
-            document.getElementById('step-3').classList.remove('hidden');
-
-            document.getElementById('ai-empathy-note').textContent = data.empathy_note;
-            showCheer();
-
-            const container = document.getElementById('directions-container');
-            container.innerHTML = '';
-
-            const badgeStyles = [
-                'bg-sage-100 text-sage-700',
-                'bg-amberSoft-100 text-amberSoft-600',
-                'bg-sky-100 text-sky-700'
-            ];
-
-            data.directions.forEach(function (dir, index) {
-                const alreadySaved = state.journal.some(function (item) {
-                    return item.title === dir.title && item.action === dir.micro_action_15m;
-                });
-
-                const cardHtml = `
-                    <div class="glass-card rounded-3xl p-6 sm:p-7 transition-all hover:shadow-xl">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeStyles[index % badgeStyles.length]}">
-                                Thử nghiệm #${index + 1}
-                            </span>
-                            <span class="text-xs text-sage-500 flex items-center gap-1">
-                                <i data-lucide="clock" class="w-3.5 h-3.5"></i> Quy mô 15 phút • Không áp lực
-                            </span>
+                if (!list) return;
+                if (!items.length) {
+                    list.innerHTML = `
+                        <div class="text-center py-12 text-sage-500 text-sm">
+                            <p class="font-medium text-sage-700 mb-1">Chưa có thử nghiệm nào được lưu</p>
+                            <p class="text-xs">Khi chọn "Lưu vào nhật ký" ở Bước 3, các bước nhỏ của bạn sẽ xuất hiện tại đây.</p>
                         </div>
-
-                        <h3 class="font-display text-lg sm:text-xl font-bold text-sage-900 mb-2">
-                            ${escapeHtml(dir.title)}
-                        </h3>
-
-                        <p class="text-xs sm:text-sm text-sage-600 mb-4 leading-relaxed">
-                            <strong class="text-sage-800 font-semibold">Tại sao phù hợp:</strong> ${escapeHtml(dir.why_it_fits)}
-                        </p>
-
-                        <div class="bg-sage-50/90 border border-sage-200/80 rounded-2xl p-4 mb-4">
-                            <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sage-700 mb-1.5">
-                                <i data-lucide="zap" class="w-3.5 h-3.5 text-amberSoft-500"></i>
-                                <span>Hành động nhỏ ngay bây giờ (15 phút)</span>
-                            </div>
-                            <p class="text-sm font-medium text-sage-900 leading-relaxed">
-                                ${escapeHtml(dir.micro_action_15m)}
-                            </p>
-                        </div>
-
-                        <div class="flex items-start gap-2 text-xs sm:text-sm text-sage-600 italic mb-5 px-1">
-                            <i data-lucide="help-circle" class="w-4 h-4 text-sage-400 shrink-0 mt-0.5"></i>
-                            <span>Câu hỏi tự vấn sau khi làm: "${escapeHtml(dir.reflection_question)}"</span>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-3 border-t border-sage-100">
-                            <button type="button" onclick="window.openTimerModal(${index})" class="flex-1 py-2.5 px-4 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
-                                <i data-lucide="play" class="w-4 h-4"></i>
-                                <span>Bắt đầu 15 phút</span>
-                            </button>
-
-                            <button type="button" id="save-btn-${index}" onclick="window.quickSaveDirection(${index})" ${alreadySaved ? 'disabled' : ''} class="py-2.5 px-4 rounded-xl ${alreadySaved ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-white hover:bg-sage-50 text-sage-800 border-sage-200'} border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
-                                <i data-lucide="${alreadySaved ? 'check-circle-2' : 'bookmark-plus'}" class="w-4 h-4"></i>
-                                <span>${alreadySaved ? 'Đã lưu nhật ký' : 'Lưu vào nhật ký'}</span>
-                            </button>
-                        </div>
-                    </div>
-                `;
-                container.insertAdjacentHTML('beforeend', cardHtml);
-            });
-
-            lucide.createIcons();
-        }
-
-        function openTimerModal(dirIndex) {
-            const dir = state.generatedResult && state.generatedResult.directions && state.generatedResult.directions[dirIndex];
-            if (!dir) return;
-            activeTimerDirection = dir;
-            modalRating = 4;
-
-            document.getElementById('timer-direction-title').textContent = dir.title;
-            document.getElementById('timer-action-desc').textContent = dir.micro_action_15m;
-            document.getElementById('modal-reflection-note').value = '';
-            renderModalStarPicker();
-
-            timerSecondsLeft = 15 * 60;
-            timerPaused = false;
-            updateTimerDisplay();
-            updatePauseButtonUI();
-
-            const modal = document.getElementById('timer-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            startTimerInterval();
-        }
-
-        function startTimerInterval() {
-            clearInterval(timerInterval);
-            timerInterval = setInterval(function () {
-                if (!timerPaused) {
-                    timerSecondsLeft--;
-                    updateTimerDisplay();
-                    if (timerSecondsLeft <= 0) {
-                        clearInterval(timerInterval);
-                        document.getElementById('timer-status-text').textContent = 'Đã hết giờ! Hãy chấm sao và ghi chú cảm nhận của bạn nhé.';
-                        showToast('Hoàn thành phiên thử nghiệm!');
-                    }
-                }
-            }, 1000);
-        }
-
-        function updateTimerDisplay() {
-            const mins = Math.floor(Math.max(0, timerSecondsLeft) / 60);
-            const secs = Math.max(0, timerSecondsLeft) % 60;
-            document.getElementById('timer-display').textContent =
-                String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-        }
-
-        function toggleTimer() {
-            timerPaused = !timerPaused;
-            updatePauseButtonUI();
-        }
-
-        function resetTimer() {
-            timerSecondsLeft = 15 * 60;
-            timerPaused = false;
-            updateTimerDisplay();
-            updatePauseButtonUI();
-            startTimerInterval();
-        }
-
-        function adjustTimerMinutes(deltaMinutes) {
-            timerSecondsLeft = Math.max(60, Math.min(60 * 60, timerSecondsLeft + deltaMinutes * 60));
-            updateTimerDisplay();
-            showToast((deltaMinutes > 0 ? '+' : '') + deltaMinutes + ' phút cho đồng hồ tập trung');
-        }
-
-        function updatePauseButtonUI() {
-            const btn = document.getElementById('timer-toggle-btn');
-            if (timerPaused) {
-                btn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i><span>Tiếp tục</span>';
-                document.getElementById('timer-status-text').textContent = 'Đang tạm dừng. Bạn có thể tiếp tục bất cứ lúc nào.';
-            } else {
-                btn.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i><span>Tạm dừng</span>';
-                document.getElementById('timer-status-text').textContent = 'Thả lỏng vai và thử nghiệm nhẹ nhàng, không cần hoàn hảo.';
-            }
-            lucide.createIcons();
-        }
-
-        function renderModalStarPicker() {
-            const container = document.getElementById('modal-star-picker');
-            container.innerHTML = [1, 2, 3, 4, 5].map(function (star) {
-                const activeClass = star <= modalRating ? 'text-amber-400 fill-amber-400' : 'text-sage-200';
-                return `
-                    <button type="button" onclick="window.setModalRating(${star})" class="p-1.5 transition-transform hover:scale-125 focus:outline-none" title="${star} sao">
-                        <svg class="w-6 h-6 ${activeClass}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                        </svg>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function setModalRating(stars) {
-            modalRating = stars;
-            renderModalStarPicker();
-        }
-
-        function closeTimerModal() {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            const modal = document.getElementById('timer-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function saveReflectionLog() {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            const note = document.getElementById('modal-reflection-note').value.trim();
-            if (activeTimerDirection) {
-                saveToJournal(activeTimerDirection, modalRating, note);
-                markDirectionButtonSaved(activeTimerDirection);
-            }
-            closeTimerModal();
-            toggleJournalDrawer(true);
-            showToast('Đã lưu vào Nhật ký la bàn!');
-        }
-
-        function quickSaveDirection(dirIndex) {
-            const dir = state.generatedResult && state.generatedResult.directions && state.generatedResult.directions[dirIndex];
-            if (!dir) return;
-            saveToJournal(dir, 0, '');
-            markDirectionButtonSaved(dir);
-            showToast('Đã lưu vào Nhật ký la bàn!');
-        }
-
-        function markDirectionButtonSaved(dir) {
-            if (!state.generatedResult) return;
-            const idx = state.generatedResult.directions.findIndex(function (d) { return d.title === dir.title; });
-            if (idx !== -1) {
-                const btn = document.getElementById('save-btn-' + idx);
-                if (btn) {
-                    btn.disabled = true;
-                    btn.className = 'py-2.5 px-4 rounded-xl bg-emerald-100 text-emerald-800 border-emerald-200 border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all';
-                    btn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Đã lưu nhật ký</span>';
-                    lucide.createIcons();
-                }
-            }
-        }
-
-        function saveToJournal(dir, rating, note) {
-            const existingIndex = state.journal.findIndex(function (item) {
-                return item.title === dir.title && item.action === dir.micro_action_15m;
-            });
-
-            if (existingIndex !== -1) {
-                if (rating > 0) state.journal[existingIndex].rating = rating;
-                if (note) state.journal[existingIndex].note = note;
-                persistJournal();
-                renderJournalList();
-                return;
-            }
-
-            state.journal.unshift({
-                id: String(Date.now()),
-                title: dir.title,
-                action: dir.micro_action_15m,
-                rating: rating || 0,
-                note: note || '',
-                date: new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
-            });
-            persistJournal();
-            renderJournalList();
-        }
-
-        function rateJournalEntry(id, stars) {
-            const entry = state.journal.find(function (item) { return item.id === id; });
-            if (entry) {
-                entry.rating = stars;
-                persistJournal();
-                renderJournalList();
-                showToast('Đã đánh giá ' + stars + ' sao!');
-            }
-        }
-
-        function deleteJournalEntry(id) {
-            state.journal = state.journal.filter(function (item) { return item.id !== id; });
-            persistJournal();
-            renderJournalList();
-        }
-
-        function setJournalFilter(filterVal) {
-            state.journalFilter = filterVal;
-            document.querySelectorAll('.jfilter-btn').forEach(function (btn) {
-                const active = Number(btn.dataset.jfilter) === filterVal;
-                btn.className = 'jfilter-btn px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 ' +
-                    (active ? 'bg-sage-600 text-white' : 'bg-white text-sage-700 border border-sage-200');
-            });
-            renderJournalList();
-        }
-
-        function persistJournal() {
-            try {
-                localStorage.setItem('compass_ai_journal', JSON.stringify(state.journal));
-            } catch (e) {}
-            document.getElementById('journal-badge').textContent = String(state.journal.length);
-        }
-
-        function loadJournalFromStorage() {
-            try {
-                const raw = localStorage.getItem('compass_ai_journal');
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    state.journal = Array.isArray(parsed) ? parsed : [];
-                }
-            } catch (e) {
-                state.journal = [];
-            }
-            document.getElementById('journal-badge').textContent = String(state.journal.length);
-            renderJournalList();
-        }
-
-        function renderJournalList() {
-            const listEl = document.getElementById('journal-list');
-            const subEl = document.getElementById('journal-summary-sub');
-            if (subEl) {
-                const rated = state.journal.filter(function (x) { return x.rating > 0; });
-                const avg = rated.length
-                    ? (rated.reduce(function (s, x) { return s + x.rating; }, 0) / rated.length).toFixed(1) + '★'
-                    : 'Chưa có sao';
-                subEl.textContent = state.journal.length + ' thử nghiệm • Trung bình ' + avg;
-            }
-
-            const filtered = state.journal.filter(function (item) {
-                if (state.journalFilter === 4) return item.rating >= 4;
-                if (state.journalFilter === 1) return !item.rating || item.rating === 0;
-                return true;
-            });
-
-            if (filtered.length === 0) {
-                listEl.innerHTML = `
-                    <div class="text-center py-12 px-4">
-                        <div class="w-14 h-14 rounded-2xl bg-sage-100 text-sage-500 flex items-center justify-center mx-auto mb-3">
-                            <i data-lucide="feather" class="w-7 h-7"></i>
-                        </div>
-                        <h4 class="font-display font-bold text-sage-800 text-sm mb-1">Chưa có thử nghiệm nào phù hợp</h4>
-                        <p class="text-xs text-sage-500 leading-relaxed">
-                            Sau khi thử một hành động 15 phút, hãy lưu lại đây và chấm 1–5 sao kèm ghi chú cảm nhận.
-                        </p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            listEl.innerHTML = filtered.map(function (item) {
-                const starsHtml = [1, 2, 3, 4, 5].map(function (star) {
-                    const activeClass = star <= item.rating ? 'text-amber-400 fill-amber-400' : 'text-sage-200';
-                    return `
-                        <button type="button" onclick="window.rateJournalEntry('${escapeHtml(item.id)}', ${star})" class="p-1 focus:outline-none transition-transform hover:scale-125" title="${star} sao">
-                            <svg class="w-5 h-5 ${activeClass}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                            </svg>
-                        </button>
                     `;
-                }).join('');
+                    return;
+                }
 
-                const noteHtml = item.note
-                    ? '<p class="text-xs text-sage-700 bg-sage-50 px-3 py-2 rounded-xl mb-2.5 italic">"' + escapeHtml(item.note) + '"</p>'
+                list.innerHTML = items.map((entry, idx) => `
+                    <div class="p-4 rounded-2xl border border-sage-100 bg-sage-50/60">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[11px] font-semibold text-sage-500">${escapeHtml(entry.timeLabel || '')}</span>
+                            <button type="button" onclick="window.deleteJournalItem(${idx})" class="text-[11px] text-rose-500 hover:text-rose-700 font-medium">Xóa</button>
+                        </div>
+                        <h4 class="font-display font-bold text-sm text-sage-900 mb-1">${escapeHtml(entry.title)}</h4>
+                        <p class="text-xs text-sage-600 leading-relaxed">${escapeHtml(entry.desc)}</p>
+                    </div>
+                `).join('');
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function updateApiStatusUI() {
+                const key = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
+                const dot = document.getElementById('api-status-dot');
+                const label = document.getElementById('api-status-label');
+                if (key.trim()) {
+                    dot?.classList.remove('bg-amber-400');
+                    dot?.classList.add('bg-emerald-500');
+                    if (label) label.textContent = 'Gemini AI';
+                } else {
+                    dot?.classList.remove('bg-emerald-500');
+                    dot?.classList.add('bg-amber-400');
+                    if (label) label.textContent = 'Chế độ Demo';
+                }
+            }
+
+            window.openApiModal = function () {
+                const input = document.getElementById('api-key-input');
+                if (input) input.value = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
+                document.getElementById('api-modal-backdrop')?.classList.remove('hidden');
+            };
+
+            window.closeApiModal = function () {
+                document.getElementById('api-modal-backdrop')?.classList.add('hidden');
+            };
+
+            window.saveApiKey = function () {
+                const input = document.getElementById('api-key-input');
+                const val = (input?.value || '').trim();
+                if (val) {
+                    localStorage.setItem(STORAGE_KEYS.API_KEY, val);
+                } else {
+                    localStorage.removeItem(STORAGE_KEYS.API_KEY);
+                }
+                updateApiStatusUI();
+                window.closeApiModal();
+            };
+
+            window.clearApiKey = function () {
+                localStorage.removeItem(STORAGE_KEYS.API_KEY);
+                updateApiStatusUI();
+                window.closeApiModal();
+            };
+
+            window.toggleJournalDrawer = function (show) {
+                const backdrop = document.getElementById('journal-backdrop');
+                const drawer = document.getElementById('journal-drawer');
+                if (show) {
+                    updateJournalUI();
+                    backdrop?.classList.remove('hidden');
+                    drawer?.classList.remove('hidden');
+                } else {
+                    backdrop?.classList.add('hidden');
+                    drawer?.classList.add('hidden');
+                }
+                refreshIcons();
+            };
+
+            window.deleteJournalItem = function (idx) {
+                const items = getJournal();
+                items.splice(idx, 1);
+                saveJournal(items);
+            };
+
+            window.clearJournal = function () {
+                saveJournal([]);
+            };
+
+            window.switchTopMode = function (mode) {
+                const compassTab = document.getElementById('mode-tab-compass');
+                const gamesTab = document.getElementById('mode-tab-games');
+                const compassWrapper = document.getElementById('compass-mode-wrapper');
+                const gamesWrapper = document.getElementById('games-mode-wrapper');
+
+                const isGames = mode === 'games';
+                compassWrapper?.classList.toggle('hidden', isGames);
+                gamesWrapper?.classList.toggle('hidden', !isGames);
+
+                if (isGames) {
+                    gamesTab?.classList.add('bg-sage-600', 'text-white', 'shadow-xs');
+                    gamesTab?.classList.remove('text-sage-700', 'hover:bg-white/70');
+                    compassTab?.classList.remove('bg-sage-600', 'text-white', 'shadow-xs');
+                    compassTab?.classList.add('text-sage-700', 'hover:bg-white/70');
+                    window.spawnBubbles();
+                } else {
+                    stopBreathing();
+                    compassTab?.classList.add('bg-sage-600', 'text-white', 'shadow-xs');
+                    compassTab?.classList.remove('text-sage-700', 'hover:bg-white/70');
+                    gamesTab?.classList.remove('bg-sage-600', 'text-white', 'shadow-xs');
+                    gamesTab?.classList.add('text-sage-700', 'hover:bg-white/70');
+                }
+                refreshIcons();
+            };
+
+            window.selectEnergy = function (level, el) {
+                state.energy = level;
+                document.querySelectorAll('.energy-card').forEach(card => {
+                    card.classList.remove('border-sage-600', 'bg-white', 'ring-2', 'ring-sage-500/20');
+                    card.classList.add('border-sage-100', 'bg-white/75');
+                });
+                if (el) {
+                    el.classList.remove('border-sage-100', 'bg-white/75');
+                    el.classList.add('border-sage-600', 'bg-white', 'ring-2', 'ring-sage-500/20');
+                }
+                validateStep1();
+            };
+
+            window.selectTime = function (timeVal, el) {
+                state.time = timeVal;
+                document.querySelectorAll('.time-pill').forEach(pill => {
+                    pill.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+                    pill.classList.add('bg-white/75', 'text-sage-800', 'border-sage-200');
+                });
+                if (el) {
+                    el.classList.remove('bg-white/75', 'text-sage-800', 'border-sage-200');
+                    el.classList.add('bg-sage-600', 'text-white', 'border-sage-600');
+                }
+                validateStep1();
+            };
+
+            function validateStep1() {
+                const btn = document.getElementById('btn-to-step-2');
+                if (btn) btn.disabled = !(state.energy && state.time);
+            }
+
+            function setStepperState(stepNum) {
+                const ind1 = document.getElementById('step-ind-1');
+                const ind2 = document.getElementById('step-ind-2');
+                const ind3 = document.getElementById('step-ind-3');
+                const line1 = document.getElementById('step-line-1');
+                const line2 = document.getElementById('step-line-2');
+
+                ind2?.classList.toggle('opacity-50', stepNum < 2);
+                ind3?.classList.toggle('opacity-50', stepNum < 3);
+                if (line1) line1.style.width = stepNum >= 2 ? '100%' : '0%';
+                if (line2) line2.style.width = stepNum >= 3 ? '100%' : '0%';
+            }
+
+            window.goToStep = function (stepNum) {
+                const input = document.getElementById('heavy-mind-input');
+                state.heavyMind = (input?.value || '').trim();
+
+                document.getElementById('step-1')?.classList.add('hidden');
+                document.getElementById('step-2')?.classList.add('hidden');
+                document.getElementById('step-loading')?.classList.add('hidden');
+                document.getElementById('step-3')?.classList.add('hidden');
+
+                if (stepNum === 2) {
+                    setStepperState(2);
+                    if (!state.deck.length) {
+                        window.shuffleNewQuestionDeck(false);
+                    } else {
+                        renderCurrentCard();
+                    }
+                    document.getElementById('step-2')?.classList.remove('hidden');
+                } else if (stepNum === 3) {
+                    setStepperState(3);
+                    window.generateDirections();
+                }
+                refreshIcons();
+            };
+
+            window.backToStep1 = function () {
+                setStepperState(1);
+                document.getElementById('step-2')?.classList.add('hidden');
+                document.getElementById('step-3')?.classList.add('hidden');
+                document.getElementById('step-loading')?.classList.add('hidden');
+                document.getElementById('step-1')?.classList.remove('hidden');
+                refreshIcons();
+            };
+
+            window.shuffleNewQuestionDeck = function (resetAnswers) {
+                if (resetAnswers) state.answers = {};
+                const copy = [...CARD_POOL];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                state.deck = copy.slice(0, 6);
+                state.cardIndex = 0;
+                renderCurrentCard();
+            };
+
+            function renderCurrentCard() {
+                const card = state.deck[state.cardIndex];
+                const cardEl = document.getElementById('swipe-card');
+                if (cardEl) {
+                    cardEl.classList.remove('swipe-left-exit', 'swipe-right-exit', 'swipe-skip-exit');
+                    cardEl.style.transform = '';
+                    cardEl.style.opacity = '1';
+                }
+                document.getElementById('stamp-avoid')?.classList.replace('opacity-100', 'opacity-0');
+                document.getElementById('stamp-interest')?.classList.replace('opacity-100', 'opacity-0');
+
+                const numEl = document.getElementById('card-current-num');
+                const pctEl = document.getElementById('card-percent');
+                const barEl = document.getElementById('card-progress-bar');
+                if (numEl) numEl.textContent = String(Math.min(state.cardIndex + 1, 6));
+                const pct = Math.round((state.cardIndex / 6) * 100);
+                if (pctEl) pctEl.textContent = pct + '%';
+                if (barEl) barEl.style.width = ((state.cardIndex + 1) / 6) * (100 / 6) * 6 + '%';
+
+                if (!card) return;
+                document.getElementById('card-category-tag').textContent = card.category;
+                document.getElementById('card-title').textContent = card.title;
+                document.getElementById('card-desc').textContent = card.desc;
+
+                const iconBox = document.getElementById('card-icon-box');
+                if (iconBox) {
+                    iconBox.innerHTML = `<i data-lucide="${card.icon}" class="w-8 h-8"></i>`;
+                }
+                refreshIcons();
+            }
+
+            window.swipeCard = function (choice) {
+                const currentCard = state.deck[state.cardIndex];
+                if (!currentCard) return;
+                state.answers[currentCard.id] = choice;
+
+                const cardEl = document.getElementById('swipe-card');
+                if (cardEl) {
+                    if (choice === 'avoid') cardEl.classList.add('swipe-left-exit');
+                    else if (choice === 'interest') cardEl.classList.add('swipe-right-exit');
+                    else cardEl.classList.add('swipe-skip-exit');
+                }
+
+                setTimeout(() => {
+                    state.cardIndex += 1;
+                    if (state.cardIndex >= state.deck.length) {
+                        window.goToStep(3);
+                    } else {
+                        renderCurrentCard();
+                    }
+                }, 220);
+            };
+
+            function bindCardDrag() {
+                const cardEl = document.getElementById('swipe-card');
+                if (!cardEl) return;
+
+                const onStart = (clientX) => {
+                    isDragging = true;
+                    dragStartX = clientX;
+                    dragDeltaX = 0;
+                    cardEl.style.transition = 'none';
+                };
+
+                const onMove = (clientX) => {
+                    if (!isDragging) return;
+                    dragDeltaX = clientX - dragStartX;
+                    const rot = dragDeltaX * 0.06;
+                    cardEl.style.transform = `translateX(${dragDeltaX}px) rotate(${rot}deg)`;
+
+                    const avoidStamp = document.getElementById('stamp-avoid');
+                    const interestStamp = document.getElementById('stamp-interest');
+                    if (avoidStamp) avoidStamp.style.opacity = dragDeltaX < -45 ? '1' : '0';
+                    if (interestStamp) interestStamp.style.opacity = dragDeltaX > 45 ? '1' : '0';
+                };
+
+                const onEnd = () => {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    cardEl.style.transition = '';
+
+                    if (dragDeltaX < -85) {
+                        window.swipeCard('avoid');
+                    } else if (dragDeltaX > 85) {
+                        window.swipeCard('interest');
+                    } else {
+                        cardEl.style.transform = '';
+                        document.getElementById('stamp-avoid')?.classList.replace('opacity-100', 'opacity-0');
+                        document.getElementById('stamp-interest')?.classList.replace('opacity-100', 'opacity-0');
+                    }
+                };
+
+                cardEl.addEventListener('pointerdown', (e) => onStart(e.clientX));
+                window.addEventListener('pointermove', (e) => onMove(e.clientX));
+                window.addEventListener('pointerup', onEnd);
+            }
+
+            window.newCheer = function () {
+                state.cheerIndex = (state.cheerIndex + 1) % CHEERS.length;
+                const el = document.getElementById('cheer-text');
+                if (el) el.textContent = CHEERS[state.cheerIndex];
+            };
+
+            function buildLocalDirections() {
+                const energyText =
+                    state.energy === 'low' ? 'đang cạn pin'
+                    : state.energy === 'high' ? 'đang dồi dào năng lượng'
+                    : 'ở mức cân bằng';
+
+                const mindClause = state.heavyMind
+                    ? ` Mình nghe thấy bạn đang bận tâm về "${state.heavyMind}".`
                     : '';
 
-                return `
-                    <div class="bg-white rounded-2xl p-4 border border-sage-200/80 shadow-xs">
-                        <div class="flex items-start justify-between gap-2 mb-1.5">
-                            <span class="text-[11px] font-medium text-sage-400">${escapeHtml(item.date)}</span>
-                            <button type="button" onclick="window.deleteJournalEntry('${escapeHtml(item.id)}')" class="text-sage-400 hover:text-rose-500 transition-colors" title="Xóa">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                        <h4 class="font-display font-bold text-sm text-sage-900 mb-1">${escapeHtml(item.title)}</h4>
-                        <p class="text-xs text-sage-600 mb-2.5 leading-relaxed">${escapeHtml(item.action)}</p>
-                        ${noteHtml}
-                        <div class="pt-2.5 border-t border-sage-100 flex items-center justify-between">
-                            <span class="text-xs font-medium text-sage-600">Đánh giá:</span>
-                            <div class="flex items-center">${starsHtml}</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+                const empathy = `Bạn đang ${energyText} và có khoảng ${state.time || '15 phút'}.${mindClause} Thay vì ép bản thân tìm câu trả lời lớn ngay, hãy thử một bước nhỏ đủ nhẹ và dễ hoàn thành.`;
 
-            lucide.createIcons();
-        }
-
-        function toggleJournalDrawer(open) {
-            const drawer = document.getElementById('journal-drawer');
-            const overlay = document.getElementById('journal-drawer-overlay');
-            if (open) {
-                renderJournalList();
-                overlay.classList.remove('hidden');
-                drawer.classList.remove('translate-x-full');
-            } else {
-                overlay.classList.add('hidden');
-                drawer.classList.add('translate-x-full');
-            }
-        }
-
-        function resetAllData() {
-            closeTimerModal();
-            switchTopMode('compass');
-            state.energy = null;
-            state.time = null;
-            state.heavyMind = '';
-            state.currentCardIndex = 0;
-            state.dislikes = [];
-            state.slightInterests = [];
-            state.skipped = [];
-
-            document.getElementById('heavy-mind-input').value = '';
-            document.querySelectorAll('.energy-card').forEach(function (card) {
-                card.classList.remove('border-sage-600', 'bg-sage-50/90', 'ring-2', 'ring-sage-500/20');
-                card.classList.add('border-sage-100', 'bg-white/75');
-            });
-            document.querySelectorAll('.time-pill').forEach(function (pill) {
-                pill.classList.remove('bg-sage-600', 'text-white', 'border-sage-600', 'shadow-sm');
-                pill.classList.add('bg-white/75', 'text-sage-800', 'border-sage-200');
-            });
-            document.getElementById('btn-to-step-2').disabled = true;
-
-            goToStep(1);
-        }
-
-        function resetDemoData() {
-            resetAllData();
-        }
-
-        let currentGame = 'bubble';
-        let gameCleanup = null;
-        let gameSoundOn = true;
-        let audioCtx = null;
-
-        function playTone(freq, dur, vol) {
-            if (!gameSoundOn) return;
-            try {
-                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.value = freq;
-                gain.gain.setValueAtTime(vol || 0.05, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + dur);
-            } catch (e) {}
-        }
-
-        function toggleGameSound() {
-            gameSoundOn = !gameSoundOn;
-            document.getElementById('game-sound-label').textContent = gameSoundOn ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
-        }
-
-        function stopCurrentGame() {
-            if (gameCleanup) { gameCleanup(); gameCleanup = null; }
-        }
-
-        function switchGame(name) {
-            stopCurrentGame();
-            currentGame = name;
-            ['bubble', 'memory', 'breath'].forEach(function (key) {
-                document.getElementById('gametab-' + key).className =
-                    'py-2.5 px-2 rounded-xl text-xs font-semibold transition-all ' +
-                    (key === name ? 'bg-white text-sage-900 shadow-xs' : 'text-sage-700 hover:bg-white/60');
-            });
-            if (name === 'bubble') startBubbleGame();
-            else if (name === 'memory') startMemoryGame();
-            else startBreathGame();
-        }
-
-        let bubbleTotal = 0;
-        function startBubbleGame() {
-            const stage = document.getElementById('game-stage');
-            stage.innerHTML =
-                '<div class="flex items-center justify-between mb-3 text-sm text-sage-700">' +
-                '<span>Đã nổ: <b id="bb-count" class="text-sage-900">' + bubbleTotal + '</b> bong bóng</span>' +
-                '<button type="button" onclick="window.switchGame(\'bubble\')" class="text-xs font-semibold underline text-sage-600">Làm mới</button></div>' +
-                '<div id="bb-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2.5"></div>' +
-                '<p class="text-xs text-sage-500 text-center mt-4">Chạm vào từng bong bóng. Không cần nhanh, cứ thong thả.</p>';
-
-            const grid = document.getElementById('bb-grid');
-            const hues = [150, 160, 170, 40, 200, 280];
-            let left = 30;
-            let refillTimer = null;
-            for (let i = 0; i < 30; i++) {
-                const b = document.createElement('button');
-                b.type = 'button';
-                const h = hues[i % hues.length];
-                b.className = 'aspect-square rounded-full transition-all duration-200 hover:scale-105 active:scale-90 focus:outline-none';
-                b.style.background = 'radial-gradient(circle at 30% 30%, #ffffffcc, hsl(' + h + ',55%,78%))';
-                b.style.boxShadow = 'inset 0 -4px 8px hsla(' + h + ',40%,50%,0.25), 0 2px 6px rgba(45,65,55,0.12)';
-                b.addEventListener('click', function () {
-                    if (b.dataset.popped) return;
-                    b.dataset.popped = '1';
-                    b.style.transform = 'scale(1.4)';
-                    b.style.opacity = '0';
-                    playTone(380 + Math.random() * 400, 0.12, 0.06);
-                    bubbleTotal++;
-                    left--;
-                    document.getElementById('bb-count').textContent = bubbleTotal;
-                    if (left === 0) refillTimer = setTimeout(function () { if (currentGame === 'bubble') startBubbleGame(); }, 500);
-                });
-                grid.appendChild(b);
-            }
-            gameCleanup = function () { clearTimeout(refillTimer); };
-        }
-
-        function startMemoryGame() {
-            const stage = document.getElementById('game-stage');
-            const emojis = ['🌿', '🌸', '☕', '🎧', '🦋', '🌙', '🍀', '🐱'];
-            const deck = emojis.concat(emojis).sort(function () { return Math.random() - 0.5; });
-            let first = null, lock = false, moves = 0, matched = 0, flipTimer = null;
-            let best = 0;
-            try { best = parseInt(localStorage.getItem('compass_memory_best') || '0', 10) || 0; } catch (e) {}
-
-            stage.innerHTML =
-                '<div class="flex items-center justify-between mb-3 text-sm text-sage-700">' +
-                '<span>Số lượt: <b id="mm-moves" class="text-sage-900">0</b>' + (best ? ' • Kỷ lục: ' + best : '') + '</span>' +
-                '<button type="button" onclick="window.switchGame(\'memory\')" class="text-xs font-semibold underline text-sage-600">Chơi lại</button></div>' +
-                '<div id="mm-grid" class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto"></div>' +
-                '<p id="mm-msg" class="text-sm text-center text-sage-600 mt-4 min-h-[20px]">Tìm các cặp hình giống nhau.</p>';
-
-            const grid = document.getElementById('mm-grid');
-            deck.forEach(function (emoji) {
-                const c = document.createElement('button');
-                c.type = 'button';
-                c.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-sage-600 text-sage-600 hover:bg-sage-500 transition-all focus:outline-none';
-                c.textContent = emoji;
-                c.addEventListener('click', function () {
-                    if (lock || c.dataset.open || c.dataset.done) return;
-                    c.dataset.open = '1';
-                    c.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-white border-2 border-sage-300 transition-all';
-                    playTone(520, 0.08, 0.04);
-                    if (!first) { first = c; return; }
-                    moves++;
-                    document.getElementById('mm-moves').textContent = moves;
-                    if (first.textContent === c.textContent) {
-                        first.dataset.done = c.dataset.done = '1';
-                        first.className = c.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-emerald-50 border-2 border-emerald-300 transition-all';
-                        first = null;
-                        matched++;
-                        playTone(760, 0.18, 0.06);
-                        if (matched === emojis.length) {
-                            document.getElementById('mm-msg').textContent = '🎉 Hoàn thành sau ' + moves + ' lượt. Bạn làm tốt lắm!';
-                            try { if (!best || moves < best) localStorage.setItem('compass_memory_best', String(moves)); } catch (e) {}
-                        }
-                    } else {
-                        lock = true;
-                        const a = first, b = c;
-                        first = null;
-                        flipTimer = setTimeout(function () {
-                            [a, b].forEach(function (x) {
-                                delete x.dataset.open;
-                                x.className = 'aspect-square rounded-2xl text-2xl sm:text-3xl bg-sage-600 text-sage-600 hover:bg-sage-500 transition-all';
-                            });
-                            lock = false;
-                        }, 750);
-                    }
-                });
-                grid.appendChild(c);
-            });
-            gameCleanup = function () { clearTimeout(flipTimer); };
-        }
-
-        function startBreathGame() {
-            const stage = document.getElementById('game-stage');
-            stage.innerHTML =
-                '<div class="flex flex-col items-center">' +
-                '<div class="relative w-56 h-56 flex items-center justify-center my-2">' +
-                '<div id="br-circle" class="absolute w-40 h-40 rounded-full bg-sage-300/70" style="transform:scale(0.6);transition:transform 4s ease-in-out"></div>' +
-                '<span id="br-text" class="relative font-display text-lg font-bold text-sage-900">Sẵn sàng?</span></div>' +
-                '<p class="text-xs text-sage-600 mb-4">Nhịp 4 – 4 – 6: hít vào, giữ, thở ra thật chậm.</p>' +
-                '<button type="button" id="br-btn" class="px-6 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm transition-all">Bắt đầu</button>' +
-                '<p class="text-xs text-sage-500 mt-3">Số chu kỳ đã hoàn thành: <b id="br-cycles" class="text-sage-900">0</b></p></div>';
-
-            const circle = document.getElementById('br-circle');
-            const text = document.getElementById('br-text');
-            const btn = document.getElementById('br-btn');
-            const phases = [
-                { label: 'Hít vào...', sec: 4, scale: 1.2 },
-                { label: 'Giữ nhịp', sec: 4, scale: 1.2 },
-                { label: 'Thở ra...', sec: 6, scale: 0.6 }
-            ];
-            let running = false, timer = null, cycles = 0, p = 0;
-
-            function step() {
-                if (!running) return;
-                const ph = phases[p];
-                text.textContent = ph.label;
-                circle.style.transition = 'transform ' + ph.sec + 's ease-in-out';
-                circle.style.transform = 'scale(' + ph.scale + ')';
-                playTone(p === 0 ? 330 : p === 1 ? 392 : 262, 0.4, 0.03);
-                timer = setTimeout(function () {
-                    p++;
-                    if (p >= phases.length) {
-                        p = 0;
-                        cycles++;
-                        document.getElementById('br-cycles').textContent = cycles;
-                    }
-                    step();
-                }, ph.sec * 1000);
-            }
-
-            function stop() {
-                running = false;
-                clearTimeout(timer);
-            }
-
-            btn.addEventListener('click', function () {
-                if (running) {
-                    stop();
-                    btn.textContent = 'Tiếp tục';
-                    text.textContent = 'Tạm nghỉ';
-                } else {
-                    running = true;
-                    p = 0;
-                    btn.textContent = 'Tạm dừng';
-                    step();
+                const pool = [...DIRECTION_TEMPLATES];
+                for (let i = pool.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [pool[i], pool[j]] = [pool[j], pool[i]];
                 }
+
+                return {
+                    empathy,
+                    directions: pool.slice(0, 3)
+                };
+            }
+
+            async function tryGeminiDirections(fallbackData) {
+                const apiKey = (localStorage.getItem(STORAGE_KEYS.API_KEY) || '').trim();
+                if (!apiKey) return fallbackData;
+
+                const avoidedTitles = state.deck
+                    .filter(c => state.answers[c.id] === 'avoid')
+                    .map(c => c.title);
+                const interestedTitles = state.deck
+                    .filter(c => state.answers[c.id] === 'interest')
+                    .map(c => c.title);
+
+                const prompt = `Bạn là Compass AI, trợ lý định hướng cá nhân nhẹ nhàng bằng tiếng Việt.
+Trạng thái người dùng: năng lượng=${state.energy || 'medium'}, thời gian=${state.time || '15 phút'}, nặng đầu="${state.heavyMind || 'không có'}".
+Né tránh: ${avoidedTitles.join(', ') || 'không có'}.
+Hứng thú nhẹ: ${interestedTitles.join(', ') || 'không có'}.
+
+Hãy trả về JSON hợp lệ duy nhất (không markdown) theo cấu trúc:
+{
+  "empathy": "1 câu đồng cảm ngắn gọn, ấm áp",
+  "directions": [
+    { "tag": "nhãn ngắn", "title": "tên thử nghiệm 15 phút", "desc": "mô tả ngắn 1-2 câu", "nextStep": "1 bước khởi đầu cụ thể" }
+  ]
+}
+Gồm đúng 3 phần tử trong directions.`;
+
+                try {
+                    const res = await fetch(
+                        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+                        {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                contents: [{ parts: [{ text: prompt }] }]
+                            })
+                        }
+                    );
+                    if (!res.ok) return fallbackData;
+                    const data = await res.json();
+                    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                    const cleaned = rawText.replace(/```json|```/g, '').trim();
+                    const parsed = JSON.parse(cleaned);
+                    if (parsed?.empathy && Array.isArray(parsed?.directions) && parsed.directions.length >= 3) {
+                        return {
+                            empathy: String(parsed.empathy),
+                            directions: parsed.directions.slice(0, 3)
+                        };
+                    }
+                    return fallbackData;
+                } catch {
+                    return fallbackData;
+                }
+            }
+
+            window.generateDirections = async function () {
+                document.getElementById('step-1')?.classList.add('hidden');
+                document.getElementById('step-2')?.classList.add('hidden');
+                document.getElementById('step-3')?.classList.add('hidden');
+                document.getElementById('step-loading')?.classList.remove('hidden');
+                refreshIcons();
+
+                const fallback = buildLocalDirections();
+                const [result] = await Promise.all([
+                    tryGeminiDirections(fallback),
+                    new Promise(resolve => setTimeout(resolve, 550))
+                ]);
+
+                document.getElementById('ai-empathy-note').textContent = result.empathy;
+                document.getElementById('cheer-text').textContent = CHEERS[state.cheerIndex % CHEERS.length];
+
+                const container = document.getElementById('directions-container');
+                if (container) {
+                    container.innerHTML = result.directions.map((item, idx) => `
+                        <div class="glass-card rounded-3xl p-5 sm:p-6 border border-sage-100">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-700 text-[11px] font-semibold">
+                                    Hướng ${idx + 1} • ${escapeHtml(item.tag || '15 phút')}
+                                </span>
+                                <button type="button" onclick="window.saveDirectionToJournal(${idx})" class="px-3 py-1.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
+                                    <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                                    <span>Lưu vào nhật ký</span>
+                                </button>
+                            </div>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-sage-900 mb-1.5">
+                                ${escapeHtml(item.title)}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-sage-600 leading-relaxed mb-3">
+                                ${escapeHtml(item.desc)}
+                            </p>
+                            <div class="p-3 rounded-2xl bg-sage-50/90 border border-sage-200/60 text-xs text-sage-800">
+                                <strong class="font-semibold">Bước bắt đầu ngay:</strong> ${escapeHtml(item.nextStep || 'Dành 15 phút thử nhẹ nhàng.')}
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                window._latestDirections = result.directions;
+
+                document.getElementById('step-loading')?.classList.add('hidden');
+                document.getElementById('step-3')?.classList.remove('hidden');
+                refreshIcons();
+            };
+
+            window.saveDirectionToJournal = function (idx) {
+                const item = window._latestDirections?.[idx];
+                if (!item) return;
+                const items = getJournal();
+                const now = new Date();
+                const timeLabel = now.toLocaleString('vi-VN', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                items.unshift({
+                    title: item.title,
+                    desc: `${item.desc} (${item.nextStep || ''})`.trim(),
+                    timeLabel
+                });
+                saveJournal(items);
+                window.toggleJournalDrawer(true);
+            };
+
+            window.resetDemoData = function () {
+                stopBreathing();
+                state.energy = null;
+                state.time = null;
+                state.heavyMind = '';
+                state.deck = [];
+                state.cardIndex = 0;
+                state.answers = {};
+
+                const input = document.getElementById('heavy-mind-input');
+                if (input) input.value = '';
+
+                document.querySelectorAll('.energy-card').forEach(card => {
+                    card.classList.remove('border-sage-600', 'bg-white', 'ring-2', 'ring-sage-500/20');
+                    card.classList.add('border-sage-100', 'bg-white/75');
+                });
+                document.querySelectorAll('.time-pill').forEach(pill => {
+                    pill.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+                    pill.classList.add('bg-white/75', 'text-sage-800', 'border-sage-200');
+                });
+
+                validateStep1();
+                window.switchTopMode('compass');
+                window.backToStep1();
+            };
+
+            window.switchGame = function (which) {
+                const bubbleBtn = document.getElementById('game-btn-bubble');
+                const breathBtn = document.getElementById('game-btn-breath');
+                const bubblePanel = document.getElementById('game-panel-bubble');
+                const breathPanel = document.getElementById('game-panel-breath');
+
+                const isBubble = which === 'bubble';
+                bubblePanel?.classList.toggle('hidden', !isBubble);
+                breathPanel?.classList.toggle('hidden', isBubble);
+
+                if (isBubble) {
+                    stopBreathing();
+                    bubbleBtn?.classList.add('bg-sage-600', 'text-white');
+                    bubbleBtn?.classList.remove('bg-sage-100', 'text-sage-800', 'hover:bg-sage-200');
+                    breathBtn?.classList.remove('bg-sage-600', 'text-white');
+                    breathBtn?.classList.add('bg-sage-100', 'text-sage-800', 'hover:bg-sage-200');
+                    window.spawnBubbles();
+                } else {
+                    breathBtn?.classList.add('bg-sage-600', 'text-white');
+                    breathBtn?.classList.remove('bg-sage-100', 'text-sage-800', 'hover:bg-sage-200');
+                    bubbleBtn?.classList.remove('bg-sage-600', 'text-white');
+                    bubbleBtn?.classList.add('bg-sage-100', 'text-sage-800', 'hover:bg-sage-200');
+                }
+            };
+
+            window.spawnBubbles = function () {
+                const arena = document.getElementById('bubble-arena');
+                if (!arena) return;
+                arena.innerHTML = '';
+
+                const colors = [
+                    'bg-sage-300/75 border-sage-400/70',
+                    'bg-amberSoft-200/80 border-amberSoft-500/40',
+                    'bg-emerald-200/75 border-emerald-400/70'
+                ];
+
+                for (let i = 0; i < 10; i++) {
+                    const size = 42 + Math.floor(Math.random() * 26);
+                    const bubble = document.createElement('button');
+                    bubble.type = 'button';
+                    const cls = colors[i % colors.length];
+                    bubble.className = `absolute rounded-full border ${cls} transition-all duration-200 hover:scale-105 cursor-pointer flex items-center justify-center`;
+                    bubble.style.width = size + 'px';
+                    bubble.style.height = size + 'px';
+                    bubble.style.left = Math.floor(8 + Math.random() * 78) + '%';
+                    bubble.style.top = Math.floor(10 + Math.random() * 72) + '%';
+
+                    bubble.onclick = () => {
+                        state.bubbleScore += 1;
+                        const scoreEl = document.getElementById('bubble-score');
+                        if (scoreEl) scoreEl.textContent = String(state.bubbleScore);
+                        bubble.style.transform = 'scale(1.25)';
+                        bubble.style.opacity = '0';
+                        setTimeout(() => bubble.remove(), 180);
+                    };
+
+                    arena.appendChild(bubble);
+                }
+            };
+
+            function stopBreathing() {
+                state.breathRunning = false;
+                if (state.breathTimer) {
+                    clearInterval(state.breathTimer);
+                    state.breathTimer = null;
+                }
+                const btn = document.getElementById('breath-toggle-btn');
+                const label = document.getElementById('breath-label');
+                const circle = document.getElementById('breath-circle');
+                if (btn) btn.textContent = 'Bắt đầu nhịp thở';
+                if (label) label.textContent = 'Sẵn sàng';
+                if (circle) circle.style.transform = 'scale(1)';
+            }
+
+            window.toggleBreathing = function () {
+                if (state.breathRunning) {
+                    stopBreathing();
+                    return;
+                }
+                state.breathRunning = true;
+                const btn = document.getElementById('breath-toggle-btn');
+                const label = document.getElementById('breath-label');
+                const circle = document.getElementById('breath-circle');
+                if (btn) btn.textContent = 'Dừng lại';
+
+                const phases = [
+                    { text: 'Hít vào', scale: 1.24 },
+                    { text: 'Giữ nhẹ', scale: 1.24 },
+                    { text: 'Thở ra', scale: 0.92 }
+                ];
+                let idx = 0;
+
+                const applyPhase = () => {
+                    const p = phases[idx % phases.length];
+                    if (label) label.textContent = p.text;
+                    if (circle) circle.style.transform = `scale(${p.scale})`;
+                    idx += 1;
+                };
+
+                applyPhase();
+                state.breathTimer = setInterval(applyPhase, 4000);
+            };
+
+            window.addEventListener('keydown', (e) => {
+                const step2 = document.getElementById('step-2');
+                const compassHidden = document.getElementById('compass-mode-wrapper')?.classList.contains('hidden');
+                if (compassHidden || !step2 || step2.classList.contains('hidden')) return;
+
+                if (e.key === 'ArrowLeft') window.swipeCard('avoid');
+                else if (e.key === 'ArrowUp') window.swipeCard('skip');
+                else if (e.key === 'ArrowRight') window.swipeCard('interest');
             });
 
-            gameCleanup = stop;
-        }
-
-        window.switchTopMode = switchTopMode;
-        window.setEnergy = setEnergy;
-        window.setTime = setTime;
-        window.handleSwipeAction = handleSwipeAction;
-        window.shuffleNewQuestionDeck = shuffleNewQuestionDeck;
-        window.goToStep = goToStep;
-        window.generateDirections = generateDirections;
-        window.openTimerModal = openTimerModal;
-        window.closeTimerModal = closeTimerModal;
-        window.toggleTimer = toggleTimer;
-        window.resetTimer = resetTimer;
-        window.adjustTimerMinutes = adjustTimerMinutes;
-        window.saveReflectionLog = saveReflectionLog;
-        window.switchExploreCategory = switchExploreCategory;
-        window.requestUserLocation = requestUserLocation;
-        window.openApiModal = openApiModal;
-        window.closeApiModal = closeApiModal;
-        window.saveApiKey = saveApiKey;
-        window.clearApiKey = clearApiKey;
-        window.resetAllData = resetAllData;
-        window.renderNearbyPlaces = renderNearbyPlaces;
-        window.newCheer = showCheer;
-        window.switchGame = switchGame;
-        window.toggleGameSound = toggleGameSound;
-        window.stopCurrentGame = stopCurrentGame;
-        window.setJournalFilter = setJournalFilter;
-
-        window.selectEnergy = setEnergy;
-        window.selectTime = setTime;
-        window.swipeCard = handleSwipeAction;
-        window.backToStep1 = backToStep1;
-        window.saveJournalEntry = saveReflectionLog;
-        window.switchNearbyCategory = switchExploreCategory;
-        window.openSettingsModal = openApiModal;
-        window.closeSettingsModal = closeApiModal;
-        window.saveSettings = saveApiKey;
-        window.resetDemoData = resetDemoData;
-        window.quickSaveDirection = quickSaveDirection;
-        window.rateJournalEntry = rateJournalEntry;
-        window.deleteJournalEntry = deleteJournalEntry;
-        window.toggleJournalDrawer = toggleJournalDrawer;
-        window.setModalRating = setModalRating;
-
-        document.addEventListener('DOMContentLoaded', function () {
-            lucide.createIcons();
-            loadApiKeyFromStorage();
-            loadJournalFromStorage();
-            setupSwipeGestures();
-            renderModalStarPicker();
-        });
+            document.addEventListener('DOMContentLoaded', () => {
+                updateApiStatusUI();
+                updateJournalUI();
+                window.shuffleNewQuestionDeck(false);
+                bindCardDrag();
+                refreshIcons();
+            });
+        })();
     </script>
 </body>
 </html>
