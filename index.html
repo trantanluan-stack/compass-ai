@@ -443,4 +443,224 @@
                         </h2>
                         <p id="location-status-text" class="text-xs sm:text-sm text-sage-600 mt-1 flex items-center gap-1.5">
                             <i data-lucide="navigation" class="w-3.5 h-3.5 text-sage-600 shrink-0"></i>
-                            <span>Gợi ý không gian & cách đổi gió linh hoạt quanh bạn, bắt đầu từ
+                            <span>Gợi ý không gian & cách đổi gió linh hoạt quanh bạn, bắt đầu từ tầm 10 m.</span>
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="window.fetchNearbyPlaces(true)" class="px-3.5 py-3 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95" title="Làm mới danh sách 20 gợi ý">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            <span class="hidden sm:inline">Làm mới</span>
+                        </button>
+                        <button type="button" id="btn-get-location" onclick="window.requestUserLocation()" class="px-4 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-sage-600/20 flex items-center justify-center gap-2 transition-all active:scale-95">
+                            <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+                            <span>Cập nhật vị trí</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
+                    <button type="button" id="subtab-drink" onclick="window.switchNearbyCategory('drink')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="coffee" class="w-3.5 h-3.5"></i>
+                        <span>Đồ uống</span>
+                    </button>
+                    <button type="button" id="subtab-food" onclick="window.switchNearbyCategory('food')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
+                        <span>Quán ăn</span>
+                    </button>
+                    <button type="button" id="subtab-play" onclick="window.switchNearbyCategory('play')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Vui chơi</span>
+                    </button>
+                    <button type="button" id="subtab-scenery" onclick="window.switchNearbyCategory('scenery')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                        <span>Cảnh đẹp</span>
+                    </button>
+                    <button type="button" id="subtab-chill" onclick="window.switchNearbyCategory('chill')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="wind" class="w-3.5 h-3.5"></i>
+                        <span>Thư giãn</span>
+                    </button>
+                    <button type="button" id="subtab-walk" onclick="window.switchNearbyCategory('walk')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="footprints" class="w-3.5 h-3.5"></i>
+                        <span>Dạo bộ</span>
+                    </button>
+                    <button type="button" id="subtab-explore" onclick="window.switchNearbyCategory('explore')" class="nearby-subtab py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                        <span>Khám phá</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-sage-600 mb-4 px-1">
+                    <span id="nearby-count-label">Hiển thị 20 gợi ý đổi gió</span>
+                    <span id="nearby-source-label" class="text-sage-400">Bắt đầu từ 10 m</span>
+                </div>
+
+                <div id="nearby-places-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            </div>
+        </section>
+
+        <section id="games-mode-wrapper" class="hidden animate-fade-in-up">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-semibold tracking-wide mb-2">
+                    Góc hạ nhiệt tâm trí
+                </span>
+                <h2 class="font-display text-2xl font-bold text-sage-900 mb-2">
+                    Thở chậm 60 giây cùng La bàn
+                </h2>
+                <p class="text-sm text-sage-600 max-w-md mx-auto mb-6">
+                    Khi đầu óc quá tải, hãy thả lỏng vai, hít vào 4 giây, giữ 4 giây và thở ra 6 giây.
+                </p>
+
+                <div class="max-w-xs mx-auto my-6 flex flex-col items-center">
+                    <div id="breath-circle" class="w-36 h-36 rounded-full bg-sage-100 border-4 border-sage-400 flex flex-col items-center justify-center transition-all duration-1000 shadow-inner">
+                        <span id="breath-phase" class="font-display font-bold text-base text-sage-800">Sẵn sàng</span>
+                        <span id="breath-timer" class="text-xs text-sage-500 mt-1">Bấm Bắt đầu</span>
+                    </div>
+                    <button type="button" id="btn-toggle-breath" onclick="window.toggleBreathing()" class="mt-6 px-6 py-2.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm transition-all">
+                        Bắt đầu thở nhịp
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="journal-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="window.toggleJournalDrawer(false)" class="fixed inset-0 bg-sage-900/30 backdrop-blur-xs"></div>
+        <div class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-sage-100 mb-5">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="book-heart" class="w-5 h-5 text-sage-600"></i>
+                        <h3 class="font-display font-bold text-lg text-sage-900">Nhật ký la bàn</h3>
+                    </div>
+                    <button type="button" onclick="window.toggleJournalDrawer(false)" class="p-2 rounded-xl hover:bg-sage-100 text-sage-600">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div id="journal-list" class="space-y-3"></div>
+            </div>
+            <button type="button" onclick="window.clearJournal()" class="mt-6 w-full py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition-all">
+                Xóa toàn bộ nhật ký
+            </button>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+        <div class="bg-sage-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toast-text">Đã cập nhật</span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const state = {
+                energy: null,
+                time: null,
+                heavyMind: '',
+                deck: [],
+                cardIndex: 0,
+                responses: {},
+                currentDirections: [],
+                activeNearbyCategory: 'drink',
+                journal: [],
+                breathInterval: null,
+                breathRunning: false
+            };
+
+            try {
+                state.journal = JSON.parse(localStorage.getItem('compass_journal_v1') || '[]');
+            } catch (_) {
+                state.journal = [];
+            }
+
+            const CARD_POOL_24 = [
+                { id: 1, category: 'Xã hội', icon: 'users', title: 'Gặp gỡ nhóm đông người lạ', desc: 'Phải bắt chuyện xã giao, giới thiệu bản thân và giữ nhịp câu chuyện.' },
+                { id: 2, category: 'Tập trung', icon: 'book-open', title: 'Đọc sâu một tài liệu dài', desc: 'Cần giữ sự chú ý liên tục trong nhiều trang mà không bị phân tâm.' },
+                { id: 3, category: 'Sáng tạo', icon: 'palette', title: 'Vẽ, viết hoặc phác thảo tự do', desc: 'Tạo ra thứ gì đó không cần đẹp hay hoàn hảo, chỉ để giải tỏa.' },
+                { id: 4, category: 'Vận động', icon: 'footprints', title: 'Đi bộ ngoài trời một mình', desc: 'Rời khỏi màn hình, bước chậm và quan sát xung quanh.' },
+                { id: 5, category: 'Quyết định', icon: 'git-branch', title: 'Chốt một kế hoạch dài hạn', desc: 'Phải cân nhắc nhiều biến số và cam kết cho tương lai xa.' },
+                { id: 6, category: 'Dọn dẹp', icon: 'sparkles', title: 'Sắp xếp lại góc bàn làm việc', desc: 'Loại bỏ bớt đồ lặt vặt để không gian gọn gàng, thoáng mắt.' },
+                { id: 7, category: 'Kết nối', icon: 'message-circle', title: 'Nhắn tin hỏi thăm một người bạn cũ', desc: 'Một tin nhắn ngắn gọn, không áp lực phải nói chuyện dài.' },
+                { id: 8, category: 'Học hỏi', icon: 'lightbulb', title: 'Xem 1 video giải thích ý tưởng mới', desc: 'Tiếp nhận một góc nhìn lạ mà không cần ghi chép nhiều.' },
+                { id: 9, category: 'Tĩnh lặng', icon: 'headphones', title: 'Nghe nhạc không lời & nhắm mắt', desc: 'Cho hệ thần kinh nghỉ ngơi khỏi thông tin và tiếng ồn.' },
+                { id: 10, category: 'Ẩm thực', icon: 'coffee', title: 'Tự pha một món uống ấm/mát tử tế', desc: 'Chậm lại vài phút để chăm sóc vị giác và nhịp thở.' },
+                { id: 11, category: 'Tài chính', icon: 'wallet', title: 'Rà soát chi tiêu vài ngày qua', desc: 'Nhìn lại các khoản nhỏ để thấy rõ dòng tiền hiện tại.' },
+                { id: 12, category: 'Tự phản tư', icon: 'feather', title: 'Viết 3 dòng về điều đang vướng mắc', desc: 'Đưa suy nghĩ rối rắm ra giấy để bớt giữ trong đầu.' },
+                { id: 13, category: 'Cạnh tranh', icon: 'trophy', title: 'Thử thách tính điểm hoặc đua thành tích', desc: 'Cần so kè, đạt mốc cao hoặc vượt qua người khác.' },
+                { id: 14, category: 'Kỹ thuật', icon: 'cpu', title: 'Chỉnh sửa cài đặt hoặc công cụ số', desc: 'Tối ưu quy trình, phím tắt hoặc giao diện làm việc.' },
+                { id: 15, category: 'Thiên nhiên', icon: 'trees', title: 'Ngắm cây xanh, mây trời hoặc mặt nước', desc: 'Tìm một khoảng mở để mắt và tâm trí dịu lại.' },
+                { id: 16, category: 'Trình bày', icon: 'mic', title: 'Nói to ý tưởng để tự nghe lại', desc: 'Thử diễn đạt suy nghĩ thành lời mạch lạc trong vài phút.' },
+                { id: 17, category: 'Thủ công', icon: 'wrench', title: 'Sửa một món đồ nhỏ bị lỏng/hỏng', desc: 'Làm một việc cụ thể, sờ nắm được và thấy kết quả ngay.' },
+                { id: 18, category: 'Khám phá', icon: 'map', title: 'Đi một con đường chưa từng đi qua', desc: 'Thay đổi lộ trình quen thuộc trong bán kính gần.' },
+                { id: 19, category: 'Đặt ranh giới', icon: 'shield', title: 'Từ chối bớt một việc không khẩn cấp', desc: 'Giữ lại khoảng trống cho bản thân hôm nay.' },
+                { id: 20, category: 'Cảm hứng', icon: 'flame', title: 'Liệt kê 5 điều khiến bạn thấy hào hứng', desc: 'Tìm lại những tia lửa nhỏ dù chưa làm ngay được.' },
+                { id: 21, category: 'Chăm sóc thân thể', icon: 'heart-pulse', title: 'Giãn cơ cổ, vai, lưng nhẹ nhàng', desc: 'Giải tỏa độ căng tích tụ do ngồi lâu.' },
+                { id: 22, category: 'Giải trí nhẹ', icon: 'smile', title: 'Xem clip hài nhẹ hoặc truyện ngắn', desc: 'Cười một chút để hạ độ căng thẳng mà không tốn sức.' },
+                { id: 23, category: 'Phân loại', icon: 'layers', title: 'Chia việc lớn thành 3 bước siêu nhỏ', desc: 'Giảm cảm giác ngợp bằng cách thu nhỏ mục tiêu.' },
+                { id: 24, category: 'Buông bỏ', icon: 'cloud-off', title: 'Cho phép bản thân chưa cần có câu trả lời', desc: 'Tạm gác việc ép mình phải thông suốt ngay lúc này.' }
+            ];
+
+            const CHEERS = [
+                'Bạn không cần phải giải quyết cả cuộc đời trong 15 phút—chỉ cần thở đều và làm một việc đủ nhẹ.',
+                'Đi chậm không phải là tụt lại; đôi khi đó là cách duy nhất để nghe rõ mình thật sự muốn gì.',
+                'Hôm nay làm được 10% với sự bình yên vẫn tốt hơn 100% trong trạng thái kiệt sức.',
+                'Mỗi bước nhỏ bạn chọn lúc này đều hợp lệ, kể cả việc chọn nghỉ ngơi.'
+            ];
+
+            const DIRECTION_TEMPLATES = [
+                {
+                    tag: 'Hạ áp lực • 15 phút',
+                    title: 'Dọn 1 vùng nhỏ (mặt bàn hoặc 1 ngăn kéo) & hít thở',
+                    why: 'Khi tâm trí phân vân hoặc quá tải, sắp xếp một không gian nhỏ giúp não cảm nhận quyền kiểm soát nhẹ nhàng.',
+                    action: 'Đặt hẹn giờ 15 phút, chỉ nhặt ra những món không thuộc chỗ này, sau đó ngồi yên 1 phút hít thở sâu.'
+                },
+                {
+                    tag: 'Đổi góc nhìn • 15 phút',
+                    title: 'Viết nhanh 3 dòng: "Điều mình đang né tránh là gì?"',
+                    why: 'Gọi tên sự né tránh giúp tách cảm xúc nặng nề khỏi thực tế, dễ thấy bước tiếp theo hơn.',
+                    action: 'Không sửa chính tả, không phán xét—chỉ viết tự nhiên trong 5–10 phút rồi gấp sổ lại.'
+                },
+                {
+                    tag: 'Tiếp năng lượng nhẹ • 15 phút',
+                    title: 'Ra ngoài hít thở hoặc pha một ly nước ấm/mát chậm rãi',
+                    why: 'Thay đổi giác quan nhẹ nhàng giúp cắt đứt vòng suy nghĩ quẩn quanh trước khi quyết định.',
+                    action: 'Để điện thoại ở chế độ im lặng trong 15 phút, tập trung vào cảm giác nhiệt độ, mùi hương và âm thanh.'
+                },
+                {
+                    tag: 'Khám phá vi mô • 15 phút',
+                    title: 'Thử 1 ý tưởng hoặc công cụ mới ở mức tò mò',
+                    why: 'Khi có hứng thú nhẹ, một thử nghiệm ngắn không ràng buộc giúp bạn biết mình hợp đến đâu.',
+                    action: 'Dành đúng 15 phút khám phá và ghi lại 1 điều thấy hay—hết giờ thì dừng, không ép làm tiếp.'
+                },
+                {
+                    tag: 'Thu nhỏ mục tiêu • 15 phút',
+                    title: 'Chia 1 việc đang trì hoãn thành "bước đầu tiên 5 phút"',
+                    why: 'Sự trì hoãn thường đến từ việc bước đầu quá lớn, không phải do bạn lười.',
+                    action: 'Viết ra đúng 1 hành động nhỏ nhất có thể làm ngay bây giờ và làm thử trong 15 phút.'
+                },
+                {
+                    tag: 'Tái tạo tĩnh lặng • 15 phút',
+                    title: 'Nghe 3 bản nhạc không lời & giãn cơ cổ vai gáy',
+                    why: 'Cơ thể căng cứng khiến đầu óc càng khó đưa ra lựa chọn sáng suốt.',
+                    action: 'Xoay vai, duỗi lưng nhẹ nhàng và nghe trọn 3 bản nhạc không làm thêm việc gì khác.'
+                }
+            ];
+
+            const CATEGORY_LABELS = {
+                drink: 'Đồ uống & giải khát',
+                food: 'Ăn uống nhẹ nhàng',
+                play: 'Vui chơi & đổi nhịp',
+                scenery: 'Cảnh đẹp & tầm nhìn',
+                chill: 'Thư giãn & hạ nhiệt',
+                walk: 'Dạo bộ & vận động nhẹ',
+                explore: 'Khám phá góc mới'
+            };
+
+            const VIBE_SUGGESTIONS_20 = [
+                { title: 'Đứng dậy đổi tư thế & nhìn ra xa', desc: 'Rời ghế hoặc bước ra hiên/cửa sổ, nhìn vật ở xa khoảng 20–30 m để mắt và đầu óc dịu lại.', distM: 10, cats: ['chill', 'walk', 'scenery', 'explore', 'drink', 'food', 'play'] },
+                { title: 'Tìm chỗ ngồi thoáng gió gần nhất', desc: 'Chọn một ghế đá, băng ghế hoặc góc có luồng gió tự nhiên thay vì ngồi lì trong chỗ bí.', distM: 25, cats: ['chill', 'drink', 'walk'] },
+                { title: 'Đi bộ chậm không cầm điện thoại', desc: 'Bước chầm chậm quanh khu vực đứng, chú ý tiếng bước chân và nhịp thở.', distM: 50, cats: ['walk', 'chill', 'explore'] },
+                { title: 'Tìm một ly nước mát hoặc trà ấm', desc: 'Uống chậm một ngụm nước mát hoặc trà ấm để cắt đứt mạch suy nghĩ căng thẳng.', distM: 80, cats: ['drink', 'chill'] },
+                { title: 'Ngước nhìn mây trời & tán cây', desc: 'Quan sát bầu trời, ánh nắng xiên hoặc tán lá để chuyển sự chú ý khỏi áp lực trước mắt.', distM: 120, cats: ['scenery', 'chill', 'walk'] },
+                { title: 'Ăn nhẹ một món vừa bụng',
