@@ -486,7 +486,11 @@
                 </div>
 
                 <!-- 3 Sub-tabs: Quán ăn, Khu vui chơi, Cảnh đẹp -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
+                    <button type="button" id="subtab-drink" onclick="window.switchExploreCategory('drink')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="cup-soda" class="w-3.5 h-3.5 text-sky-600 shrink-0"></i>
+                        <span>Thức uống</span>
+                    </button>
                     <button type="button" id="subtab-food" onclick="window.switchExploreCategory('food')" class="nearby-subtab py-2.5 px-2.5 rounded-xl bg-white text-sage-900 font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all">
                         <i data-lucide="utensils" class="w-3.5 h-3.5 text-amberSoft-600 shrink-0"></i>
                         <span>Quán ăn</span>
@@ -752,6 +756,80 @@
         }
 
         const NEARBY_PLACES_DB = {
+            drink: [
+                {
+                    name: 'Quán cà phê gần Vĩnh Tân',
+                    lat: 11.0678,
+                    lng: 106.7162,
+                    address: 'Khu vực Vĩnh Tân, TP. Hồ Chí Minh',
+                    rating: 'Xem trên Google Maps',
+                    hours: 'Tùy từng quán',
+                    note: 'Bấm để Google Maps liệt kê các quán cà phê đang mở quanh bạn, kèm đánh giá và giờ mới nhất.',
+                    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Cà phê quanh đây', '#92400e', '#451a03'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n%20c%C3%A0%20ph%C3%AA%20V%C4%A9nh%20T%C3%A2n%20TP.%20H%E1%BB%93%20Ch%C3%AD%20Minh'
+                },
+                {
+                    name: 'Trà sữa & trà trái cây gần Vĩnh Tân',
+                    lat: 11.069,
+                    lng: 106.717,
+                    address: 'Khu vực Vĩnh Tân, TP. Hồ Chí Minh',
+                    rating: 'Xem trên Google Maps',
+                    hours: 'Tùy từng quán',
+                    note: 'Mở Maps để chọn tiệm trà sữa gần nhất, tiện ghé nhanh khi cần một ly ngọt nhẹ.',
+                    image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Trà sữa quanh đây', '#be185d', '#500724'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=tr%C3%A0%20s%E1%BB%AFa%20V%C4%A9nh%20T%C3%A2n%20TP.%20H%E1%BB%93%20Ch%C3%AD%20Minh'
+                },
+                {
+                    name: 'Trà Sữa 60s',
+                    lat: 11.072,
+                    lng: 106.745,
+                    address: '14 Nguyễn Văn Thành, Ấp 3, Tân Bình, Tân Uyên',
+                    rating: 'Chưa có dữ liệu',
+                    hours: 'Xem giờ trên Google Maps',
+                    note: 'Tiệm trà sữa ở khu vực Tân Bình, Tân Uyên, phù hợp khi muốn đi xa hơn một chút.',
+                    image: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Trà Sữa 60s', '#db2777', '#831843'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tr%C3%A0%20S%E1%BB%AFa%2060s%2014%20Nguy%E1%BB%85n%20V%C4%83n%20Th%C3%A0nh%20T%C3%A2n%20B%C3%ACnh%20T%C3%A2n%20Uy%C3%AAn'
+                },
+                {
+                    name: 'Effoc Cafe — AEON Mall Bình Dương',
+                    lat: 10.9355,
+                    lng: 106.7145,
+                    address: 'S-22, Tầng 2 AEON Mall Bình Dương, 1 Đại lộ Bình Dương, Thuận Giao',
+                    rating: 'Chưa có dữ liệu',
+                    hours: 'Theo giờ mở cửa AEON Mall',
+                    note: 'Quán cà phê trong trung tâm thương mại, mát mẻ, tiện kết hợp dạo mua sắm hoặc xem phim.',
+                    image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Effoc Cafe', '#78350f', '#292524'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Effoc%20Cafe%20AEON%20Mall%20B%C3%ACnh%20D%C6%B0%C6%A1ng'
+                },
+                {
+                    name: 'The Tín Coffee Tea',
+                    lat: 10.94,
+                    lng: 106.704,
+                    address: '222/3 Khu phố Thạnh Hòa B, đường 22 tháng 12, An Thạnh, Thuận An',
+                    rating: 'Chưa có dữ liệu',
+                    hours: 'Xem giờ trên Google Maps',
+                    note: 'Quán cà phê view đẹp ở rìa Thuận An, có cả cà phê phin lẫn cà phê pha máy.',
+                    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('The Tín Coffee Tea', '#b45309', '#78350f'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=The%20T%C3%ADn%20Coffee%20Tea%20222/3%20Th%E1%BA%A1nh%20H%C3%B2a%20B%20An%20Th%E1%BA%A1nh%20Thu%E1%BA%ADn%20An'
+                },
+                {
+                    name: 'Nâu Trà và Cafe',
+                    lat: 10.904,
+                    lng: 106.769,
+                    address: '299 Nguyễn Thị Minh Khai, Dĩ An',
+                    rating: 'Chưa có dữ liệu',
+                    hours: '07:00 – 22:30',
+                    note: 'Tiệm nhỏ tối giản, nhiều cây xanh, giá khoảng 18.000 – 55.000đ/món. Hợp để ngồi yên tĩnh một mình.',
+                    image: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=480&q=75',
+                    fallbackImage: createFallbackThumbDataUrl('Nâu Trà và Cafe', '#365042', '#1e2f26'),
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=N%C3%A2u%20Tr%C3%A0%20v%C3%A0%20Cafe%20299%20Nguy%E1%BB%85n%20Th%E1%BB%8B%20Minh%20Khai%20D%C4%A9%20An'
+                }
+            ],
             food: [
                 {
                     name: 'BBQ Việt Trung 家常菜',
@@ -1189,7 +1267,7 @@
 
         function switchExploreCategory(category) {
             state.nearbyCategory = category;
-            const categories = ['food', 'play', 'scenic', 'cinema', 'solo_stay', 'gaming'];
+            const categories = ['drink', 'food', 'play', 'scenic', 'cinema', 'solo_stay', 'gaming'];
 
             categories.forEach(function (key) {
                 const tabEl = document.getElementById('subtab-' + key);
