@@ -487,11 +487,11 @@
 
                 <!-- 3 Sub-tabs: Quán ăn, Khu vui chơi, Cảnh đẹp -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
-                    <button type="button" id="subtab-drink" onclick="window.switchExploreCategory('drink')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+                    <button type="button" id="subtab-drink" onclick="window.switchExploreCategory('drink')" class="nearby-subtab py-2.5 px-2.5 rounded-xl bg-white text-sage-900 font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all">
                         <i data-lucide="cup-soda" class="w-3.5 h-3.5 text-sky-600 shrink-0"></i>
                         <span>Thức uống</span>
                     </button>
-                    <button type="button" id="subtab-food" onclick="window.switchExploreCategory('food')" class="nearby-subtab py-2.5 px-2.5 rounded-xl bg-white text-sage-900 font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all">
+                    <button type="button" id="subtab-food" onclick="window.switchExploreCategory('food')" class="nearby-subtab py-2.5 px-2.5 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
                         <i data-lucide="utensils" class="w-3.5 h-3.5 text-amberSoft-600 shrink-0"></i>
                         <span>Quán ăn</span>
                     </button>
@@ -757,30 +757,6 @@
 
         const NEARBY_PLACES_DB = {
             drink: [
-                {
-                    name: 'Quán cà phê gần Vĩnh Tân',
-                    lat: 11.0678,
-                    lng: 106.7162,
-                    address: 'Khu vực Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: 'Xem trên Google Maps',
-                    hours: 'Tùy từng quán',
-                    note: 'Bấm để Google Maps liệt kê các quán cà phê đang mở quanh bạn, kèm đánh giá và giờ mới nhất.',
-                    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Cà phê quanh đây', '#92400e', '#451a03'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n%20c%C3%A0%20ph%C3%AA%20V%C4%A9nh%20T%C3%A2n%20TP.%20H%E1%BB%93%20Ch%C3%AD%20Minh'
-                },
-                {
-                    name: 'Trà sữa & trà trái cây gần Vĩnh Tân',
-                    lat: 11.069,
-                    lng: 106.717,
-                    address: 'Khu vực Vĩnh Tân, TP. Hồ Chí Minh',
-                    rating: 'Xem trên Google Maps',
-                    hours: 'Tùy từng quán',
-                    note: 'Mở Maps để chọn tiệm trà sữa gần nhất, tiện ghé nhanh khi cần một ly ngọt nhẹ.',
-                    image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=480&q=75',
-                    fallbackImage: createFallbackThumbDataUrl('Trà sữa quanh đây', '#be185d', '#500724'),
-                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=tr%C3%A0%20s%E1%BB%AFa%20V%C4%A9nh%20T%C3%A2n%20TP.%20H%E1%BB%93%20Ch%C3%AD%20Minh'
-                },
                 {
                     name: 'Trà Sữa 60s',
                     lat: 11.072,
@@ -1135,7 +1111,7 @@
         // --- 3. GLOBAL APPLICATION STATE ---
         const state = {
             topMode: 'compass',
-            nearbyCategory: 'food',
+            nearbyCategory: 'drink',
             userCoords: null,
             energy: null,
             time: null,
@@ -1194,7 +1170,7 @@
                 document.getElementById(t.wrap).classList.toggle('hidden', key !== mode);
             });
         
-            if (mode === 'nearby') renderNearbyPlaces();
+            if (mode === 'nearby') switchExploreCategory('drink');
             if (mode === 'games') switchGame(currentGame);
             else stopCurrentGame();
             lucide.createIcons();
@@ -1283,36 +1259,65 @@
             lucide.createIcons();
         }
 
+        // --- 6b. GỢI Ý TÌM QUANH BẠN (đủ 20 đề xuất mỗi tab) ---
+        const MAX_PLACES = 20;
+        const SEARCH_IDEAS = {
+            drink: ['Cà phê sân vườn', 'Cà phê acoustic', 'Cà phê làm việc có wifi', 'Cà phê view đẹp', 'Cà phê muối', 'Cà phê yên tĩnh máy lạnh', 'Cà phê thú cưng', 'Cà phê sách', 'Trà sữa', 'Trà đào cam sả', 'Trà chanh', 'Trà trái cây', 'Matcha', 'Sinh tố', 'Nước ép', 'Sữa chua trái cây', 'Nước mía', 'Chè & tàu hũ', 'Kem', 'Bạc xỉu'],
+            food: ['Cơm tấm', 'Phở', 'Bún bò', 'Bún riêu', 'Hủ tiếu', 'Bánh mì', 'Cơm gà', 'Lẩu', 'Quán nướng', 'Quán chay', 'Bánh canh', 'Mì quảng', 'Bún đậu mắm tôm', 'Cháo', 'Xôi', 'Quán ốc', 'Hải sản', 'Cơm văn phòng', 'Ăn sáng', 'Ăn vặt'],
+            play: ['Khu vui chơi trẻ em', 'Bowling', 'Karaoke', 'Hồ bơi', 'Sân bóng đá mini', 'Sân cầu lông', 'Sân pickleball', 'Bi-a', 'Trượt patin', 'Board game', 'Leo núi trong nhà', 'Câu cá giải trí', 'Công viên giải trí', 'Trung tâm thương mại', 'Escape room', 'Trampoline', 'Sân tennis', 'Phòng gym', 'Yoga', 'Đạp xe'],
+            scenic: ['Công viên', 'Hồ nước', 'Khu du lịch sinh thái', 'Vườn hoa', 'Chùa', 'Nhà thờ', 'Cầu đẹp', 'Ngắm hoàng hôn', 'Đồi', 'Vườn cây trái', 'Khu du lịch', 'Bờ sông', 'Làng nghề', 'Bảo tàng', 'Di tích lịch sử', 'Rừng tre', 'Cánh đồng', 'Khu picnic', 'Cắm trại', 'Điểm check-in chụp ảnh'],
+            cinema: ['Rạp chiếu phim', 'CGV', 'Lotte Cinema', 'Galaxy Cinema', 'BHD Star', 'Cinestar', 'Beta Cinemas', 'Mega GS Cinema', 'Rạp phim 3D', 'Rạp phim 4DX', 'IMAX', 'Rạp phim trong trung tâm thương mại', 'Rạp phim Vincom', 'Rạp phim AEON Mall', 'Rạp phim giá rẻ', 'Phòng chiếu phim mini', 'Quán cà phê chiếu phim', 'Rạp chiếu phim ngoài trời', 'Rạp phim gần nhất', 'Cụm rạp phim lớn'],
+            solo_stay: ['Nhà nghỉ', 'Khách sạn', 'Homestay', 'Khách sạn mini', 'Nhà nghỉ theo giờ', 'Resort', 'Khách sạn 3 sao', 'Motel', 'Nhà nghỉ giá rẻ', 'Khách sạn gần trung tâm', 'Hostel', 'Khách sạn gần khu công nghiệp', 'Khách sạn yên tĩnh', 'Căn hộ dịch vụ', 'Villa', 'Farmstay', 'Khách sạn có hồ bơi', 'Khách sạn gần VSIP', 'Phòng đơn một người', 'Nhà nghỉ sạch sẽ'],
+            gaming: ['Quán net', 'Cyber game', 'Gaming center', 'Quán game PC', 'PlayStation', 'Quán game console', 'Quán net cao cấp', 'Net 24h', 'Phòng game VIP', 'Quán net giá rẻ', 'Board game cafe', 'Arcade', 'Game VR', 'Máy game thùng', 'Esports', 'Internet cafe', 'Phòng stream', 'Quán net gần trường', 'Game đối kháng', 'Quán game yên tĩnh']
+        };
+        const SEARCH_COLORS = {
+            drink: ['#0369a1', '#0c4a6e'], food: ['#d97706', '#78350f'], play: ['#567d67', '#365042'],
+            scenic: ['#2d6a4f', '#1b4332'], cinema: ['#be123c', '#881337'], solo_stay: ['#4338ca', '#1e1b4b'], gaming: ['#6d28d9', '#3b0764']
+        };
+
+        function buildSearchCards(category, count) {
+            const ideas = SEARCH_IDEAS[category] || [];
+            const colors = SEARCH_COLORS[category] || ['#567d67', '#365042'];
+            return ideas.slice(0, Math.max(0, count)).map(function (label) {
+                const thumb = createFallbackThumbDataUrl(label, colors[0], colors[1]);
+                return {
+                    isSearch: true,
+                    name: label + ' quanh bạn',
+                    address: 'Google Maps sẽ tìm theo vị trí hiện tại của bạn',
+                    rating: 'Xem trên Maps',
+                    hours: 'Giờ & đánh giá mới nhất trên Maps',
+                    note: 'Bấm để xem các địa điểm "' + label.toLowerCase() + '" đang có quanh bạn, sắp xếp theo khoảng cách trên Google Maps.',
+                    image: thumb,
+                    fallbackImage: thumb,
+                    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(label + ' gần đây')
+                };
+            });
+        }
+
         function renderNearbyPlaces() {
             const listEl = document.getElementById('nearby-places-list');
             if (!listEl) return;
 
             const base = state.userCoords || DEFAULT_BASE_COORDS;
-            const rawItems = NEARBY_PLACES_DB[state.nearbyCategory] || [];
-
-            const sortedItems = rawItems
-                .map(function (place) {
-                    return {
-                        name: place.name,
-                        lat: place.lat,
-                        lng: place.lng,
-                        address: place.address,
-                        rating: place.rating,
-                        hours: place.hours,
-                        note: place.note,
-                        image: place.image,
-                        fallbackImage: place.fallbackImage,
-                        mapsUrl: place.mapsUrl,
-                        distanceKm: calculateHaversineKm(base.lat, base.lng, place.lat, place.lng)
-                    };
-                })
-                .sort(function (a, b) {
-                    return a.distanceKm - b.distanceKm;
+            const curated = (NEARBY_PLACES_DB[state.nearbyCategory] || []).map(function (place) {
+                return Object.assign({}, place, {
+                    distanceKm: calculateHaversineKm(base.lat, base.lng, place.lat, place.lng)
                 });
+            }).sort(function (a, b) {
+                return a.distanceKm - b.distanceKm;
+            });
 
-            listEl.innerHTML = sortedItems.map(function (place, idx) {
+            const searchCards = buildSearchCards(state.nearbyCategory, MAX_PLACES - curated.length);
+            const sortedItems = curated.concat(searchCards);
+
+            const introHtml = '<p class="text-xs text-sage-500 px-1">Hiển thị ' + sortedItems.length + ' đề xuất. Các quán có tên cụ thể xếp từ gần đến xa; thẻ "quanh bạn" mở Google Maps theo vị trí hiện tại.</p>';
+
+            listEl.innerHTML = introHtml + sortedItems.map(function (place, idx) {
                 const safeImg = escapeHtml(place.image || place.fallbackImage || '');
                 const safeFallback = escapeHtml(place.fallbackImage || '');
+                const badge = place.isSearch
+                    ? 'Tìm quanh bạn'
+                    : (idx === 0 ? 'Gần nhất • ' : '') + formatDistanceKm(place.distanceKm);
                 return `
                     <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-sage-200/80 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 flex-grow">
@@ -1322,8 +1327,8 @@
 
                             <div class="space-y-1.5 flex-grow">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sage-100 text-sage-700">
-                                        ${idx === 0 ? 'Gần nhất • ' : ''}${formatDistanceKm(place.distanceKm)}
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${place.isSearch ? 'bg-amberSoft-100 text-amberSoft-600' : 'bg-sage-100 text-sage-700'}">
+                                        ${escapeHtml(badge)}
                                     </span>
                                     <span class="text-xs font-semibold text-amberSoft-600 flex items-center gap-1">
                                         <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
