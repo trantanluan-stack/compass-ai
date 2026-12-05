@@ -76,20 +76,19 @@
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.84);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.94);
             box-shadow: 0 12px 32px -6px rgba(45, 65, 55, 0.06), 0 4px 12px -2px rgba(45, 65, 55, 0.03);
         }
 
         .glass-pill {
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.76);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(197, 215, 205, 0.65);
+            border: 1px solid rgba(197, 215, 205, 0.7);
         }
 
-        /* Swipe card animations */
         .swipe-card {
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
             touch-action: pan-y;
@@ -162,266 +161,344 @@
         </div>
     </header>
 
+    <!-- Main Mode Switcher (Compass vs Đổi gió gần đây) -->
+    <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-2 z-10">
+        <div class="glass-pill p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 max-w-md mx-auto shadow-xs">
+            <button type="button" id="mode-tab-compass" onclick="switchTopMode('compass')" class="py-2.5 px-3 rounded-xl bg-sage-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+                <span>La bàn định hướng</span>
+            </button>
+            <button type="button" id="mode-tab-nearby" onclick="switchTopMode('nearby')" class="py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/70 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="map-pin" class="w-4 h-4 text-amberSoft-600"></i>
+                <span>Đổi gió gần đây</span>
+            </button>
+        </div>
+    </div>
+
     <!-- Main Container -->
     <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-4 flex-grow flex flex-col justify-center">
 
-        <!-- Stepper Progress -->
-        <div class="mb-6 flex items-center justify-center gap-2 sm:gap-4">
-            <div class="flex items-center gap-2" id="step-ind-1">
-                <span class="w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors">1</span>
-                <span class="text-xs sm:text-sm font-semibold text-sage-900">Trạng thái</span>
-            </div>
-            <div class="w-7 sm:w-12 h-0.5 bg-sage-200 rounded-full overflow-hidden">
-                <div id="step-line-1" class="h-full bg-sage-600 w-0 transition-all duration-500"></div>
-            </div>
-            <div class="flex items-center gap-2 opacity-50 transition-opacity" id="step-ind-2">
-                <span class="w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors">2</span>
-                <span class="text-xs sm:text-sm font-semibold text-sage-800">Phễu loại trừ</span>
-            </div>
-            <div class="w-7 sm:w-12 h-0.5 bg-sage-200 rounded-full overflow-hidden">
-                <div id="step-line-2" class="h-full bg-sage-600 w-0 transition-all duration-500"></div>
-            </div>
-            <div class="flex items-center gap-2 opacity-50 transition-opacity" id="step-ind-3">
-                <span class="w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors">3</span>
-                <span class="text-xs sm:text-sm font-semibold text-sage-800">Thử nghiệm 15p</span>
-            </div>
-        </div>
-
-        <!-- ==================== STEP 1: STATE DIAGNOSIS ==================== -->
-        <section id="step-1" class="animate-fade-in-up">
-            <div class="glass-card rounded-3xl p-6 sm:p-9">
-                <div class="text-center max-w-lg mx-auto mb-7">
-                    <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide mb-3">
-                        Bước 1 / 3 • Chẩn đoán trạng thái
-                    </span>
-                    <h1 class="font-display text-2xl sm:text-3xl font-bold text-sage-900 mb-2.5 leading-snug">
-                        Mức năng lượng của bạn lúc này thế nào?
-                    </h1>
-                    <p class="text-sm text-sage-600 leading-relaxed">
-                        Không cần phải biết đích đến cả đời. Hãy bắt đầu bằng việc lắng nghe cảm giác thật ngay giây phút này.
-                    </p>
+        <!-- ==================== COMPASS MODE CONTAINER ==================== -->
+        <div id="compass-mode-wrapper">
+            <!-- Stepper Progress -->
+            <div class="mb-6 flex items-center justify-center gap-2 sm:gap-4">
+                <div class="flex items-center gap-2" id="step-ind-1">
+                    <span class="w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center transition-colors">1</span>
+                    <span class="text-xs sm:text-sm font-semibold text-sage-900">Trạng thái</span>
                 </div>
-
-                <!-- Energy Selection -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-7">
-                    <button type="button" onclick="selectEnergy('low', this)" class="energy-card group text-left p-5 rounded-2xl border-2 border-sage-100 bg-white/75 hover:bg-white hover:border-sage-400 transition-all focus:outline-none">
-                        <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform">
-                            <i data-lucide="battery-low" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-base text-sage-900 mb-1">Cạn pin</h3>
-                        <p class="text-xs text-sage-600 leading-relaxed">Mệt mỏi, quá tải, chỉ cần những việc thật nhẹ nhàng và ít áp lực.</p>
-                    </button>
-
-                    <button type="button" onclick="selectEnergy('medium', this)" class="energy-card group text-left p-5 rounded-2xl border-2 border-sage-100 bg-white/75 hover:bg-white hover:border-sage-400 transition-all focus:outline-none">
-                        <div class="w-11 h-11 rounded-2xl bg-sage-100 text-sage-600 flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform">
-                            <i data-lucide="battery-medium" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-base text-sage-900 mb-1">Bình thường</h3>
-                        <p class="text-xs text-sage-600 leading-relaxed">Tâm trí ổn định, có thể tập trung nhẹ nhàng vào một việc nhỏ.</p>
-                    </button>
-
-                    <button type="button" onclick="selectEnergy('high', this)" class="energy-card group text-left p-5 rounded-2xl border-2 border-sage-100 bg-white/75 hover:bg-white hover:border-sage-400 transition-all focus:outline-none">
-                        <div class="w-11 h-11 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform">
-                            <i data-lucide="battery-charging" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-base text-sage-900 mb-1">Đầy năng lượng</h3>
-                        <p class="text-xs text-sage-600 leading-relaxed">Tò mò, sẵn sàng trải nghiệm điều mới lạ và muốn hành động.</p>
-                    </button>
+                <div class="w-7 sm:w-12 h-0.5 bg-sage-200 rounded-full overflow-hidden">
+                    <div id="step-line-1" class="h-full bg-sage-600 w-0 transition-all duration-500"></div>
                 </div>
-
-                <!-- Time Available -->
-                <div class="mb-7">
-                    <label class="block text-sm font-semibold text-sage-800 mb-3 text-center">
-                        Quỹ thời gian rảnh hiện có của bạn:
-                    </label>
-                    <div class="flex flex-wrap items-center justify-center gap-3">
-                        <button type="button" onclick="selectTime('15 phút', this)" class="time-pill px-5 py-2.5 rounded-2xl border border-sage-200 bg-white/75 hover:bg-white text-sm font-medium text-sage-800 transition-all">
-                            ⏱️ 15 phút
-                        </button>
-                        <button type="button" onclick="selectTime('30 phút', this)" class="time-pill px-5 py-2.5 rounded-2xl border border-sage-200 bg-white/75 hover:bg-white text-sm font-medium text-sage-800 transition-all">
-                            ⏳ 30 phút
-                        </button>
-                        <button type="button" onclick="selectTime('1 tiếng+', this)" class="time-pill px-5 py-2.5 rounded-2xl border border-sage-200 bg-white/75 hover:bg-white text-sm font-medium text-sage-800 transition-all">
-                            🌿 1 tiếng+
-                        </button>
-                    </div>
+                <div class="flex items-center gap-2 opacity-50 transition-opacity" id="step-ind-2">
+                    <span class="w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors">2</span>
+                    <span class="text-xs sm:text-sm font-semibold text-sage-800">Phễu loại trừ</span>
                 </div>
-
-                <!-- Optional Brain Dump Input -->
-                <div class="max-w-lg mx-auto mb-8">
-                    <label for="heavy-mind-input" class="block text-xs font-semibold text-sage-700 mb-2 flex items-center justify-between">
-                        <span>Có điều gì đang làm bạn nặng đầu không? (Không bắt buộc)</span>
-                        <span class="text-sage-400 font-normal">Tùy chọn</span>
-                    </label>
-                    <input id="heavy-mind-input" type="text" maxlength="160" placeholder="VD: Phân vân giữa nhiều lựa chọn, chán công việc hiện tại, mất động lực..." class="w-full px-4 py-3 rounded-2xl border border-sage-200 bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500 text-sm text-sage-900 placeholder:text-sage-400 transition-all">
+                <div class="w-7 sm:w-12 h-0.5 bg-sage-200 rounded-full overflow-hidden">
+                    <div id="step-line-2" class="h-full bg-sage-600 w-0 transition-all duration-500"></div>
                 </div>
-
-                <!-- Continue Button -->
-                <div class="flex justify-center">
-                    <button type="button" id="btn-to-step-2" onclick="goToStep2()" disabled class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-sage-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-sage-600/20 hover:bg-sage-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2">
-                        <span>Tiếp tục sang Phễu lọc</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
+                <div class="flex items-center gap-2 opacity-50 transition-opacity" id="step-ind-3">
+                    <span class="w-7 h-7 rounded-full bg-sage-200 text-sage-700 text-xs font-bold flex items-center justify-center transition-colors">3</span>
+                    <span class="text-xs sm:text-sm font-semibold text-sage-800">Thử nghiệm 15p</span>
                 </div>
             </div>
-        </section>
 
-        <!-- ==================== STEP 2: ANTI-GOAL FILTER (RANDOM CARDS) ==================== -->
-        <section id="step-2" class="hidden">
-            <div class="glass-card rounded-3xl p-6 sm:p-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                    <div>
-                        <span class="inline-block px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold tracking-wide mb-2">
-                            Bước 2 / 3 • Phễu lọc loại trừ
+            <!-- ==================== STEP 1: STATE DIAGNOSIS ==================== -->
+            <section id="step-1" class="animate-fade-in-up">
+                <div class="glass-card rounded-3xl p-6 sm:p-9">
+                    <div class="text-center max-w-lg mx-auto mb-7">
+                        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide mb-3">
+                            Bước 1 / 3 • Chẩn đoán trạng thái
                         </span>
-                        <h2 class="font-display text-xl sm:text-2xl font-bold text-sage-900">
-                            Bạn muốn né tránh hay hứng thú nhẹ với điều này?
-                        </h2>
-                    </div>
-
-                    <!-- Shuffle Random Deck Button -->
-                    <button type="button" onclick="shuffleNewQuestionDeck(true)" class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-2xl bg-sage-100/80 hover:bg-sage-200/80 text-sage-800 text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95" title="Bốc ngẫu nhiên 6 thẻ mới từ kho 24 tình huống">
-                        <i data-lucide="shuffle" class="w-3.5 h-3.5 text-sage-700"></i>
-                        <span>Đổi bộ câu hỏi ngẫu nhiên</span>
-                    </button>
-                </div>
-
-                <p class="text-xs sm:text-sm text-sage-600 mb-5">
-                    Vuốt sang trái (<strong class="text-rose-600">Né tránh</strong>), vuốt sang phải (<strong class="text-emerald-700">Hứng thú nhẹ</strong>), hoặc dùng các nút bên dưới.
-                </p>
-
-                <!-- Card Progress -->
-                <div class="max-w-md mx-auto mb-5">
-                    <div class="flex justify-between text-xs font-medium text-sage-600 mb-1.5">
-                        <span>Thẻ <span id="card-current-num">1</span> / 6 <span class="text-sage-400">(Ngẫu nhiên từ kho 24 thẻ)</span></span>
-                        <span id="card-percent">0%</span>
-                    </div>
-                    <div class="w-full h-2 bg-sage-100 rounded-full overflow-hidden">
-                        <div id="card-progress-bar" class="h-full bg-sage-500 rounded-full transition-all duration-300" style="width: 16.6%"></div>
-                    </div>
-                </div>
-
-                <!-- Swipeable Card Stage -->
-                <div class="relative max-w-md mx-auto h-64 sm:h-72 flex items-center justify-center mb-6">
-                    <div class="absolute w-[92%] h-[92%] bg-white/55 rounded-3xl border border-sage-200/60 translate-y-3 scale-95 pointer-events-none"></div>
-
-                    <div id="swipe-card" class="swipe-card relative w-full h-full bg-white rounded-3xl border border-sage-200 shadow-xl shadow-sage-900/5 p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-grab active:cursor-grabbing">
-                        <!-- Stamp Overlays -->
-                        <div id="stamp-avoid" class="opacity-0 transition-opacity absolute top-5 left-5 border-2 border-rose-400 text-rose-500 font-bold text-xs px-2.5 py-1 rounded-lg -rotate-12 uppercase tracking-wider">
-                            Né tránh
-                        </div>
-                        <div id="stamp-interest" class="opacity-0 transition-opacity absolute top-5 right-5 border-2 border-emerald-500 text-emerald-600 font-bold text-xs px-2.5 py-1 rounded-lg rotate-12 uppercase tracking-wider">
-                            Hứng thú nhẹ
-                        </div>
-
-                        <span id="card-category-tag" class="text-[11px] font-semibold uppercase tracking-wider text-sage-400 mb-3">
-                            Môi trường & Nhịp độ
-                        </span>
-
-                        <div id="card-icon-box" class="w-16 h-16 rounded-2xl bg-sage-50 text-sage-600 flex items-center justify-center mb-4">
-                            <i data-lucide="users" class="w-8 h-8"></i>
-                        </div>
-                        <h3 id="card-title" class="font-display text-lg sm:text-xl font-bold text-sage-900 mb-2 leading-snug">
-                            Đang tải thẻ...
-                        </h3>
-                        <p id="card-desc" class="text-xs sm:text-sm text-sage-500 max-w-xs leading-relaxed">
-                            ...
+                        <h1 class="font-display text-2xl sm:text-3xl font-bold text-sage-900 mb-2.5 leading-snug">
+                            Mức năng lượng của bạn lúc này thế nào?
+                        </h1>
+                        <p class="text-sm text-sage-600 leading-relaxed">
+                            Không cần phải biết đích đến cả đời. Hãy bắt đầu bằng việc lắng nghe cảm giác thật ngay giây phút này.
                         </p>
                     </div>
-                </div>
 
-                <!-- Bottom Action Buttons -->
-                <div class="max-w-md mx-auto grid grid-cols-3 gap-2.5 sm:gap-3">
-                    <button type="button" onclick="handleCardChoice('avoid')" class="py-3.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all active:scale-95">
-                        <i data-lucide="x-circle" class="w-4 h-4 text-rose-500"></i>
-                        <span>Né tránh</span>
-                    </button>
+                    <!-- Energy Selection -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-7">
+                        <button type="button" onclick="selectEnergy('low', this)" class="energy-card group text-left p-5 rounded-2xl border-2 border-sage-100 bg-white/75 hover:bg-white hover:border-sage-400 transition-all focus:outline-none">
+                            <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform">
+                                <i data-lucide="battery-low" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-sage-900 mb-1">Cạn pin</h3>
+                            <p class="text-xs text-sage-600 leading-relaxed">Mệt mỏi, quá tải, chỉ cần những việc thật nhẹ nhàng và ít áp lực.</p>
+                        </button>
 
-                    <button type="button" onclick="handleCardChoice('skip')" class="py-3.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 border border-slate-200 font-medium text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all active:scale-95">
-                        <i data-lucide="minus-circle" class="w-4 h-4 text-slate-400"></i>
-                        <span>Bỏ qua</span>
-                    </button>
+                        <button type="button" onclick="selectEnergy('medium', this)" class="energy-card group text-left p-5 rounded-2xl border-2 border-sage-100 bg-white/75 hover:bg-white hover:border-sage-400 transition-all focus:outline-none">
+                            <div class="w-11 h-11 rounded-2xl bg-sage-100 text-sage-600 flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform">
+                                <i data-lucide="battery-medium" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-sage-900 mb-1">Bình thường</h3>
+                            <p class="text-xs text-sage-600 leading-relaxed">Tâm trí ổn định, có thể tập trung nhẹ nhàng vào một việc nhỏ.</p>
+                        </button>
 
-                    <button type="button" onclick="handleCardChoice('interest')" class="py-3.5 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all active:scale-95">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i>
-                        <span>Hứng thú nhẹ</span>
-                    </button>
-                </div>
-
-                <div class="mt-6 text-center">
-                    <button type="button" onclick="backToStep1()" class="text-xs text-sage-500 hover:text-sage-800 underline underline-offset-4">
-                        ← Quay lại Bước 1
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== LOADING STATE ==================== -->
-        <section id="step-loading" class="hidden">
-            <div class="glass-card rounded-3xl p-8 sm:p-12 text-center max-w-lg mx-auto">
-                <div class="relative w-20 h-20 mx-auto mb-6 flex items-center justify-center">
-                    <div class="absolute inset-0 rounded-full border-4 border-sage-100"></div>
-                    <div class="absolute inset-0 rounded-full border-4 border-sage-500 border-t-transparent animate-spin"></div>
-                    <i data-lucide="compass" class="w-8 h-8 text-sage-600 animate-pulse"></i>
-                </div>
-                <h3 class="font-display text-xl font-bold text-sage-900 mb-2">
-                    La bàn đang tổng hợp tín hiệu...
-                </h3>
-                <p id="loading-subtext" class="text-sm text-sage-600 leading-relaxed">
-                    Đang loại trừ những yếu tố gây mệt mỏi và thiết kế 3 thử nghiệm nhỏ 15 phút dành riêng cho bạn.
-                </p>
-            </div>
-        </section>
-
-        <!-- ==================== STEP 3: 3 MICRO-EXPERIMENTS ==================== -->
-        <section id="step-3" class="hidden animate-fade-in-up">
-            <!-- Mode Notice Banner (Shown if in Smart Demo Mode) -->
-            <div id="demo-mode-banner" class="hidden mb-4 px-4 py-3 rounded-2xl bg-amberSoft-50 border border-amberSoft-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amberSoft-600">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
-                    <span>Đang hiển thị gợi ý cá nhân hóa từ <strong>Chế độ Demo thông minh</strong> dựa trên các thẻ bạn vừa chọn.</span>
-                </div>
-                <button type="button" onclick="toggleApiModal(true)" class="font-semibold underline hover:text-amber-800 text-left sm:text-right shrink-0">
-                    Nhập Gemini API Key để mở khóa AI sâu hơn →
-                </button>
-            </div>
-
-            <!-- Empathy Note Card -->
-            <div class="glass-card rounded-3xl p-6 sm:p-7 mb-6 border-l-4 border-l-sage-500">
-                <div class="flex items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 mt-0.5">
-                        <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                        <button type="button" onclick="selectEnergy('high', this)" class="energy-card group text-left p-5 rounded-2xl border-2 border-sage-100 bg-white/75 hover:bg-white hover:border-sage-400 transition-all focus:outline-none">
+                            <div class="w-11 h-11 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform">
+                                <i data-lucide="battery-charging" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-sage-900 mb-1">Đầy năng lượng</h3>
+                            <p class="text-xs text-sage-600 leading-relaxed">Tò mò, sẵn sàng trải nghiệm điều mới lạ và muốn hành động.</p>
+                        </button>
                     </div>
+
+                    <!-- Time Available -->
+                    <div class="mb-7">
+                        <label class="block text-sm font-semibold text-sage-800 mb-3 text-center">
+                            Quỹ thời gian rảnh hiện có của bạn:
+                        </label>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button type="button" onclick="selectTime('15 phút', this)" class="time-pill px-5 py-2.5 rounded-2xl border border-sage-200 bg-white/75 hover:bg-white text-sm font-medium text-sage-800 transition-all">
+                                ⏱️ 15 phút
+                            </button>
+                            <button type="button" onclick="selectTime('30 phút', this)" class="time-pill px-5 py-2.5 rounded-2xl border border-sage-200 bg-white/75 hover:bg-white text-sm font-medium text-sage-800 transition-all">
+                                ⏳ 30 phút
+                            </button>
+                            <button type="button" onclick="selectTime('1 tiếng+', this)" class="time-pill px-5 py-2.5 rounded-2xl border border-sage-200 bg-white/75 hover:bg-white text-sm font-medium text-sage-800 transition-all">
+                                🌿 1 tiếng+
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Optional Brain Dump Input -->
+                    <div class="max-w-lg mx-auto mb-8">
+                        <label for="heavy-mind-input" class="block text-xs font-semibold text-sage-700 mb-2 flex items-center justify-between">
+                            <span>Có điều gì đang làm bạn nặng đầu không? (Không bắt buộc)</span>
+                            <span class="text-sage-400 font-normal">Tùy chọn</span>
+                        </label>
+                        <input id="heavy-mind-input" type="text" maxlength="160" placeholder="VD: Phân vân giữa nhiều lựa chọn, chán công việc hiện tại, mất động lực..." class="w-full px-4 py-3 rounded-2xl border border-sage-200 bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500 text-sm text-sage-900 placeholder:text-sage-400 transition-all">
+                    </div>
+
+                    <!-- Continue Button -->
+                    <div class="flex justify-center">
+                        <button type="button" id="btn-to-step-2" onclick="goToStep2()" disabled class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-sage-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-sage-600/20 hover:bg-sage-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2">
+                            <span>Tiếp tục sang Phễu lọc</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== STEP 2: ANTI-GOAL FILTER (RANDOM CARDS) ==================== -->
+            <section id="step-2" class="hidden">
+                <div class="glass-card rounded-3xl p-6 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold tracking-wide mb-2">
+                                Bước 2 / 3 • Phễu lọc loại trừ
+                            </span>
+                            <h2 class="font-display text-xl sm:text-2xl font-bold text-sage-900">
+                                Bạn muốn né tránh hay hứng thú nhẹ với điều này?
+                            </h2>
+                        </div>
+
+                        <!-- Shuffle Random Deck Button -->
+                        <button type="button" onclick="shuffleNewQuestionDeck(true)" class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-2xl bg-sage-100/80 hover:bg-sage-200/80 text-sage-800 text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95" title="Bốc ngẫu nhiên 6 thẻ mới từ kho 24 tình huống">
+                            <i data-lucide="shuffle" class="w-3.5 h-3.5 text-sage-700"></i>
+                            <span>Đổi bộ thẻ</span>
+                        </button>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-sage-600 mb-5">
+                        Vuốt sang trái (<strong class="text-rose-600">Né tránh</strong>), vuốt sang phải (<strong class="text-emerald-700">Hứng thú nhẹ</strong>), hoặc dùng các nút bên dưới.
+                    </p>
+
+                    <!-- Card Progress -->
+                    <div class="max-w-md mx-auto mb-5">
+                        <div class="flex justify-between text-xs font-medium text-sage-600 mb-1.5">
+                            <span>Thẻ <span id="card-current-num">1</span> / 6 <span class="text-sage-400">(Ngẫu nhiên từ kho 24 thẻ)</span></span>
+                            <span id="card-percent">0%</span>
+                        </div>
+                        <div class="w-full h-2 bg-sage-100 rounded-full overflow-hidden">
+                            <div id="card-progress-bar" class="h-full bg-sage-500 rounded-full transition-all duration-300" style="width: 16.6%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Swipeable Card Stage -->
+                    <div class="relative max-w-md mx-auto h-64 sm:h-72 flex items-center justify-center mb-6">
+                        <div class="absolute w-[92%] h-[92%] bg-white/55 rounded-3xl border border-sage-200/60 translate-y-3 scale-95 pointer-events-none"></div>
+
+                        <div id="swipe-card" class="swipe-card relative w-full h-full bg-white rounded-3xl border border-sage-200 shadow-xl shadow-sage-900/5 p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-grab active:cursor-grabbing">
+                            <!-- Stamp Overlays -->
+                            <div id="stamp-avoid" class="opacity-0 transition-opacity absolute top-5 left-5 border-2 border-rose-400 text-rose-500 font-bold text-xs px-2.5 py-1 rounded-lg -rotate-12 uppercase tracking-wider">
+                                Né tránh
+                            </div>
+                            <div id="stamp-interest" class="opacity-0 transition-opacity absolute top-5 right-5 border-2 border-emerald-500 text-emerald-600 font-bold text-xs px-2.5 py-1 rounded-lg rotate-12 uppercase tracking-wider">
+                                Hứng thú nhẹ
+                            </div>
+
+                            <span id="card-category-tag" class="text-[11px] font-semibold uppercase tracking-wider text-sage-400 mb-3">
+                                Môi trường & Nhịp độ
+                            </span>
+
+                            <div id="card-icon-box" class="w-16 h-16 rounded-2xl bg-sage-50 text-sage-600 flex items-center justify-center mb-4">
+                                <i data-lucide="users" class="w-8 h-8"></i>
+                            </div>
+                            <h3 id="card-title" class="font-display text-lg sm:text-xl font-bold text-sage-900 mb-2 leading-snug">
+                                Đang tải thẻ...
+                            </h3>
+                            <p id="card-desc" class="text-xs sm:text-sm text-sage-500 max-w-xs leading-relaxed">
+                                ...
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action Buttons -->
+                    <div class="max-w-md mx-auto grid grid-cols-3 gap-2.5 sm:gap-3">
+                        <button type="button" onclick="handleCardChoice('avoid')" class="py-3.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all active:scale-95">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-rose-500"></i>
+                            <span>Né tránh</span>
+                        </button>
+
+                        <button type="button" onclick="handleCardChoice('skip')" class="py-3.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 border border-slate-200 font-medium text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all active:scale-95">
+                            <i data-lucide="minus-circle" class="w-4 h-4 text-slate-400"></i>
+                            <span>Bỏ qua</span>
+                        </button>
+
+                        <button type="button" onclick="handleCardChoice('interest')" class="py-3.5 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 font-semibold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all active:scale-95">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i>
+                            <span>Hứng thú nhẹ</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-6 text-center">
+                        <button type="button" onclick="backToStep1()" class="text-xs text-sage-500 hover:text-sage-800 underline underline-offset-4">
+                            ← Quay lại Bước 1
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== LOADING STATE ==================== -->
+            <section id="step-loading" class="hidden">
+                <div class="glass-card rounded-3xl p-8 sm:p-12 text-center max-w-lg mx-auto">
+                    <div class="relative w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                        <div class="absolute inset-0 rounded-full border-4 border-sage-100"></div>
+                        <div class="absolute inset-0 rounded-full border-4 border-sage-500 border-t-transparent animate-spin"></div>
+                        <i data-lucide="compass" class="w-8 h-8 text-sage-600 animate-pulse"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-sage-900 mb-2">
+                        La bàn đang tổng hợp tín hiệu...
+                    </h3>
+                    <p id="loading-subtext" class="text-sm text-sage-600 leading-relaxed">
+                        Đang loại trừ những yếu tố gây mệt mỏi và thiết kế 3 thử nghiệm nhỏ 15 phút dành riêng cho bạn.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ==================== STEP 3: 3 MICRO-EXPERIMENTS ==================== -->
+            <section id="step-3" class="hidden animate-fade-in-up">
+                <!-- Mode Notice Banner (Shown if in Smart Demo Mode) -->
+                <div id="demo-mode-banner" class="hidden mb-4 px-4 py-3 rounded-2xl bg-amberSoft-50 border border-amberSoft-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amberSoft-600">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+                        <span>Đang hiển thị gợi ý cá nhân hóa từ <strong>Chế độ Demo thông minh</strong> dựa trên các thẻ bạn vừa chọn.</span>
+                    </div>
+                    <button type="button" onclick="toggleApiModal(true)" class="font-semibold underline hover:text-amber-800 text-left sm:text-right shrink-0">
+                        Nhập Gemini API Key để mở khóa AI sâu hơn →
+                    </button>
+                </div>
+
+                <!-- Empathy Note Card -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 mb-6 border-l-4 border-l-sage-500">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sage-500 block mb-1">
+                                Lời nhắn đồng cảm dành cho bạn
+                            </span>
+                            <p id="ai-empathy-note" class="text-sm sm:text-base text-sage-900 font-medium leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Heading -->
+                <div class="mb-4 flex items-center justify-between px-1">
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-sage-900">
+                        3 Thử nghiệm nhỏ 15 phút dành cho bạn
+                    </h2>
+                    <span class="text-xs text-sage-500 hidden sm:inline">Chọn 1 việc nhẹ nhất để thử ngay</span>
+                </div>
+
+                <!-- 3 Cards Container -->
+                <div id="directions-container" class="space-y-4 mb-6"></div>
+
+                <!-- Quick shortcut to Nearby Places -->
+                <div class="glass-card rounded-3xl p-5 mb-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-amberSoft-200/80 bg-amberSoft-50/40">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-sage-900">Muốn ra ngoài đổi không khí thực tế?</h4>
+                            <p class="text-xs text-sage-600 mt-0.5">Khám phá quán ăn, khu vui chơi và cảnh đẹp gần đây theo vị trí của bạn.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="switchTopMode('nearby')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amberSoft-500 hover:bg-amberSoft-600 text-white font-semibold text-xs sm:text-sm shrink-0 transition-all flex items-center justify-center gap-1.5">
+                        <span>Mở Đổi gió gần đây</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Bottom Actions -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pb-6">
+                    <button type="button" onclick="generateDirections()" class="w-full sm:w-auto px-6 py-3 rounded-2xl glass-pill hover:bg-white text-sage-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>Gợi ý 3 hướng khác</span>
+                    </button>
+                    <button type="button" onclick="resetApp()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-sage-800 hover:bg-sage-900 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                        <i data-lucide="shuffle" class="w-4 h-4"></i>
+                        <span>Làm lại với bộ câu hỏi mới</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== NEARBY "ĐỔI GIÓ GẦN ĐÂY" SECTION ==================== -->
+        <section id="nearby-mode-wrapper" class="hidden animate-fade-in-up">
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-sage-500 block mb-1">
-                            Lời nhắn đồng cảm dành cho bạn
+                        <span class="inline-block px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold tracking-wide mb-2">
+                            La bàn ngoài đời thực • Quanh đây
                         </span>
-                        <p id="ai-empathy-note" class="text-sm sm:text-base text-sage-900 font-medium leading-relaxed"></p>
+                        <h2 class="font-display text-2xl font-bold text-sage-900">
+                            Đổi gió gần đây
+                        </h2>
+                        <p id="location-status-text" class="text-xs sm:text-sm text-sage-600 mt-1 flex items-center gap-1.5">
+                            <i data-lucide="navigation" class="w-3.5 h-3.5 text-sage-600"></i>
+                            <span>Mặc định tại Vĩnh Tân, TP. Hồ Chí Minh • Bấm nút bên cạnh để tính theo GPS của bạn.</span>
+                        </p>
                     </div>
+
+                    <button type="button" id="btn-get-location" onclick="requestUserLocation()" class="px-4 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-sage-600/20 flex items-center justify-center gap-2 shrink-0 transition-all active:scale-95">
+                        <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+                        <span>Lấy vị trí của tôi</span>
+                    </button>
                 </div>
-            </div>
 
-            <!-- Section Heading -->
-            <div class="mb-4 flex items-center justify-between px-1">
-                <h2 class="font-display text-lg sm:text-xl font-bold text-sage-900">
-                    3 Thử nghiệm nhỏ 15 phút dành cho bạn
-                </h2>
-                <span class="text-xs text-sage-500 hidden sm:inline">Chọn 1 việc nhẹ nhất để thử ngay</span>
-            </div>
+                <!-- 3 Sub-tabs: Quán ăn, Khu vui chơi, Cảnh đẹp -->
+                <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-sage-100/75 mb-6">
+                    <button type="button" id="subtab-food" onclick="switchNearbyCategory('food')" class="nearby-subtab py-2.5 px-3 rounded-xl bg-white text-sage-900 font-semibold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="utensils" class="w-4 h-4 text-amberSoft-600"></i>
+                        <span>Quán ăn</span>
+                    </button>
+                    <button type="button" id="subtab-play" onclick="switchNearbyCategory('play')" class="nearby-subtab py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="gamepad-2" class="w-4 h-4 text-sage-600"></i>
+                        <span>Khu vui chơi</span>
+                    </button>
+                    <button type="button" id="subtab-scenic" onclick="switchNearbyCategory('scenic')" class="nearby-subtab py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="trees" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Cảnh đẹp</span>
+                    </button>
+                </div>
 
-            <!-- 3 Cards Container -->
-            <div id="directions-container" class="space-y-4 mb-8"></div>
-
-            <!-- Bottom Actions -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pb-6">
-                <button type="button" onclick="generateDirections()" class="w-full sm:w-auto px-6 py-3 rounded-2xl glass-pill hover:bg-white text-sage-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
-                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                    <span>Gợi ý 3 hướng khác</span>
-                </button>
-                <button type="button" onclick="resetApp()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-sage-800 hover:bg-sage-900 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
-                    <i data-lucide="shuffle" class="w-4 h-4"></i>
-                    <span>Làm lại với bộ câu hỏi mới</span>
-                </button>
+                <!-- Places List Container -->
+                <div id="nearby-places-list" class="space-y-3.5"></div>
             </div>
         </section>
 
@@ -523,9 +600,7 @@
                 <label class="block text-xs font-semibold text-sage-800 mb-1.5 text-center">
                     Chấm điểm cảm giác của bạn (1 - 5 sao) & ghi chú nhanh:
                 </label>
-                <div id="modal-star-picker" class="flex items-center justify-center gap-1 mb-3">
-                    <!-- Rendered dynamically -->
-                </div>
+                <div id="modal-star-picker" class="flex items-center justify-center gap-1 mb-3"></div>
                 <input id="modal-reflection-note" type="text" maxlength="140" placeholder="Ghi chú cảm nhận (VD: Thấy đầu óc nhẹ nhõm hơn...)" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-200 text-xs sm:text-sm text-sage-900 placeholder:text-sage-400 focus:outline-none focus:border-sage-500 mb-4">
 
                 <button type="button" onclick="completeAndSaveFromModal()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
@@ -606,12 +681,167 @@
             // Nhóm 6: Nhịp độ & Áp lực
             { id: 'tight_deadline', category: 'Nhịp độ & Áp lực', title: 'Chạy đua với thời hạn gấp rút, nhịp độ cao', desc: 'Làm việc dưới áp lực thời gian nhanh và cần phản ứng tức thì.', icon: 'flame', tag: 'fast_pace' },
             { id: 'slow_no_kpi', category: 'Nhịp độ & Áp lực', title: 'Thử nghiệm chậm rãi, không chấm điểm đúng sai', desc: 'Làm một việc chỉ để xem cảm giác thế nào mà không cần tạo ra kết quả.', icon: 'feather', tag: 'rest' },
-            { id: 'leading_decision', category: 'Nhịp độ & Áp lực', title: 'Đứng ra điều phối và chịu trách nhiệm quyết định', desc: 'Làm người dẫn dắt, phân công và chốt phương án cho cả nhóm.', icon: 'crown', tag: 'social' },
+            { id="leading_decision", category: 'Nhịp độ & Áp lực', title: 'Đứng ra điều phối và chịu trách nhiệm quyết định', desc: 'Làm người dẫn dắt, phân công và chốt phương án cho cả nhóm.', icon: 'crown', tag: 'social' },
             { id: 'learning_skill', category: 'Nhịp độ & Áp lực', title: 'Học thử một kỹ năng mới ở mức nhập môn', desc: 'Xem video hướng dẫn cơ bản và thực hành ngay một thao tác đầu tiên.', icon: 'graduation-cap', tag: 'curiosity' }
         ];
 
-        // --- 2. APPLICATION STATE ---
+        // --- 2. NEARBY PLACES DATA (DEFAULT BASE: VĨNH TÂN, TP. HỒ CHÍ MINH) ---
+        const DEFAULT_BASE_COORDS = { lat: 11.0845, lng: 106.6835 };
+
+        const NEARBY_PLACES_DB = {
+            food: [
+                {
+                    name: "BBQ Việt Trung 家常菜",
+                    lat: 11.0850,
+                    lng: 106.6840,
+                    address: "Dân Chủ, Vĩnh Tân, TP. Hồ Chí Minh",
+                    rating: "4.8/5",
+                    hours: "10:00 – 22:00",
+                    note: "Món nướng & cơm gia đình Việt - Trung ấm cúng, hợp đổi bữa nhẹ.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=BBQ+Vi%E1%BB%87t+Trung+%E5%AE%B6%E5%B8%B8%E8%8F%9C+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh"
+                },
+                {
+                    name: "chay Đắc",
+                    lat: 11.0835,
+                    lng: 106.6825,
+                    address: "Đường NB7A, Vĩnh Tân, TP. Hồ Chí Minh",
+                    rating: "4.7/5",
+                    hours: "06:30 – 20:00",
+                    note: "Món chay thanh đạm, nhẹ bụng, phù hợp khi muốn tâm trí lắng lại.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=chay+%C4%90%E1%BA%AFc+%C4%90%C6%B0%E1%BB%9Dng+NB7A+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh"
+                },
+                {
+                    name: "BÒ NÉ 3 NGON",
+                    lat: 11.0855,
+                    lng: 106.6820,
+                    address: "Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh",
+                    rating: "4.1/5",
+                    hours: "06:30 – 12:30, 15:30 – 22:30",
+                    note: "Bò né nóng hổi, nhanh gọn cho buổi sáng hoặc chiều đổi vị.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=B%C3%92+N%C3%89+3+NGON+%C4%90%C6%B0%E1%BB%9Dng+DB4+V%C4%A9nh+T%C3%A2n+TP.+H%E1%BB%93+Ch%C3%AD+Minh"
+                },
+                {
+                    name: "Cơm Niêu Đại Hải Phát",
+                    lat: 11.0860,
+                    lng: 106.6828,
+                    address: "114 Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh",
+                    rating: "4.1/5",
+                    hours: "Mở cửa 24/24",
+                    note: "Cơm niêu truyền thống, tiện ghé bất cứ lúc nào khi cần nạp năng lượng.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Ni%C3%AAu+%C4%90%E1%BA%A1i+H%E1%BA%A3i+Ph%C3%A1t+114+%C4%90%C6%B0%E1%BB%9Dng+DB4+V%C4%A9nh+T%C3%A2n"
+                },
+                {
+                    name: "Ẩm Thực Út Đãi",
+                    lat: 11.1150,
+                    lng: 106.6580,
+                    address: "Khu vực Bình Cơ, TP. Hồ Chí Minh",
+                    rating: "4.5/5",
+                    hours: "09:00 – 22:00",
+                    note: "Quán ăn địa phương thoáng đãng, hợp đi cùng nhóm bạn hoặc gia đình.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=%E1%BA%A8m+Th%E1%BB%B1c+%C3%9At+%C4%90%C3%A3i+B%C3%ACnh+C%C6%A1+TP.+H%E1%BB%93+Ch%C3%AD+Minh"
+                }
+            ],
+            play: [
+                {
+                    name: "Khu Vui Chơi Trẻ Em Minh Tuấn",
+                    lat: 11.0870,
+                    lng: 106.6855,
+                    address: "VSIP2 A - Đường số 19, Đường DB4, Vĩnh Tân, TP. Hồ Chí Minh",
+                    rating: "4.3/5",
+                    hours: "08:00 – 21:00",
+                    note: "Điểm vui chơi gần ngay khu vực VSIP2 A, thuận tiện ghé nhanh.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Khu+Vui+Ch%C6%A1i+Tr%E1%BA%BB+Em+Minh+Tu%E1%BA%A5n+VSIP2+A+V%C4%A9nh+T%C3%A2n"
+                },
+                {
+                    name: "Khu vui chơi trẻ em Gấu Coffee Kids",
+                    lat: 11.0905,
+                    lng: 106.6800,
+                    address: "DT742 Tổ 2 KP4, Vĩnh Tân, TP. Hồ Chí Minh",
+                    rating: "4.9/5",
+                    hours: "07:30 – 21:30",
+                    note: "Kết hợp không gian cà phê thư giãn và khu vui chơi thân thiện.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Khu+vui+ch%C6%A1i+tr%E1%BA%BB+em+G%E1%BA%A5u+Coffee+Kids+DT742+V%C4%A9nh+T%C3%A2n"
+                },
+                {
+                    name: "Khu vui chơi Vinpearl Kids",
+                    lat: 11.0890,
+                    lng: 106.6870,
+                    address: "VSIP2 A - Đường số 19, Vĩnh Tân, TP. Hồ Chí Minh",
+                    rating: "4.4/5",
+                    hours: "16:00 – 22:00",
+                    note: "Sôi động vào khung giờ chiều tối, thích hợp đổi không khí cuối ngày.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Khu+vui+ch%C6%A1i+Vinpearl+Kids+VSIP2+A+V%C4%A9nh+T%C3%A2n"
+                },
+                {
+                    name: "Khu Ẩm Thực Vui Vui Chơi Chơi Hồ Bơi Giải Trí",
+                    lat: 11.0450,
+                    lng: 106.6520,
+                    address: "Khu vực Hòa Lợi, TP. Hồ Chí Minh",
+                    rating: "4.4/5",
+                    hours: "06:00 – 22:00",
+                    note: "Tổ hợp ăn uống, hồ bơi và giải trí để xả hơi cuối tuần.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Khu+%E1%BA%A8m+Th%E1%BB%B1c+Vui+Vui+Ch%C6%A1i+Ch%C6%A1i+H%E1%BB%93+B%C6%A1i+Gi%E1%BA%A3i+Tr%C3%AD+H%C3%B2a+L%E1%BB%A3i"
+                }
+            ],
+            scenic: [
+                {
+                    name: "Khu du lịch Đại Nam",
+                    lat: 11.0280,
+                    lng: 106.6340,
+                    address: "1765A QL13, Phú An, TP. Hồ Chí Minh",
+                    rating: "4.4/5",
+                    hours: "08:00 – 17:00",
+                    note: "Quần thể tham quan, kiến trúc và giải trí quy mô lớn để đi dạo cả buổi.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Khu+du+l%E1%BB%8Bch+%C4%90%E1%BA%A1i+Nam+1765A+QL13+Ph%C3%BA+An"
+                },
+                {
+                    name: "Làng tre Phú An",
+                    lat: 11.0420,
+                    lng: 106.6150,
+                    address: "124 ĐT744, Phú An, TP. Hồ Chí Minh",
+                    rating: "4.2/5",
+                    hours: "08:00 – 18:00",
+                    note: "Không gian xanh mát với nhiều hàng tre trúc, rất hợp để tản bộ và tĩnh tâm.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=L%C3%A0ng+tre+Ph%C3%BA+An+124+%C4%90T744+Ph%C3%BA+An"
+                },
+                {
+                    name: "Di tích lịch sử Cầu Sông Bé",
+                    lat: 11.1750,
+                    lng: 106.7650,
+                    address: "Khu vực Phước Hòa, TP. Hồ Chí Minh",
+                    rating: "4.6/5",
+                    hours: "Mở cửa tự do",
+                    note: "Khung cảnh sông nước và dấu ấn lịch sử, phù hợp chuyến đi ngắn đổi gió.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Di+t%C3%ADch+l%E1%BB%8Bch+s%E1%BB%AD+C%E1%BA%A7u+S%C3%B4ng+B%C3%A9+Ph%C6%B0%E1%BB%9Bc+H%C3%B2a"
+                },
+                {
+                    name: "bán đảo Long Sơn",
+                    lat: 10.9550,
+                    lng: 106.8550,
+                    address: "Khu vực Trấn Biên, Đồng Nai",
+                    rating: "4.1/5",
+                    hours: "Mở cửa tự do",
+                    note: "Không gian ven sông thoáng đãng, lý tưởng cho chuyến đi đổi gió xa hơn.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=b%C3%A1n+%C4%91%E1%BA%A3o+Long+S%C6%A1n+Tr%E1%BA%A5n+Bi%C3%AAn+%C4%90%E1%BB%93ng+Nai"
+                },
+                {
+                    name: "Khu du lịch Bửu Long",
+                    lat: 10.9630,
+                    lng: 106.8140,
+                    address: "Khu phố Bửu Long, Huỳnh Văn Nghệ, Trấn Biên, Đồng Nai",
+                    rating: "4.2/5",
+                    hours: "07:00 – 17:00",
+                    note: "Cảnh hồ, núi đá và cây xanh nên thơ, thường được ví như vịnh Hạ Long thu nhỏ.",
+                    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Khu+du+l%E1%BB%8Bch+B%E1%BB%ADu+Long+Tr%E1%BA%A5n+Bi%C3%AAn+%C4%90%E1%BB%93ng+Nai"
+                }
+            ]
+        };
+
+        // --- 3. APPLICATION STATE ---
         const state = {
+            topMode: 'compass', // 'compass' | 'nearby'
+            nearbyCategory: 'food', // 'food' | 'play' | 'scenic'
+            userCoords: null, // { lat, lng, isRealGPS }
             energy: null,
             time: null,
             heavyMind: '',
@@ -633,13 +863,14 @@
         let activeTimerDirection = null;
         let modalRating = 4;
 
-        // --- 3. INITIALIZATION ---
+        // --- 4. INITIALIZATION ---
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             loadApiKeyFromStorage();
             loadJournalFromStorage();
             setupSwipeGestures();
             renderModalStarPicker();
+            renderNearbyPlaces();
         });
 
         function showToast(msg) {
@@ -651,7 +882,167 @@
             }, 2800);
         }
 
-        // --- 4. API KEY MANAGEMENT ---
+        // --- 5. TOP MODE SWITCHER (COMPASS VS NEARBY) ---
+        function switchTopMode(mode) {
+            state.topMode = mode;
+            const compassTab = document.getElementById('mode-tab-compass');
+            const nearbyTab = document.getElementById('mode-tab-nearby');
+            const compassWrapper = document.getElementById('compass-mode-wrapper');
+            const nearbyWrapper = document.getElementById('nearby-mode-wrapper');
+
+            if (mode === 'compass') {
+                compassTab.className = "py-2.5 px-3 rounded-xl bg-sage-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all";
+                nearbyTab.className = "py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/70 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all";
+                compassWrapper.classList.remove('hidden');
+                nearbyWrapper.classList.add('hidden');
+            } else {
+                nearbyTab.className = "py-2.5 px-3 rounded-xl bg-amberSoft-500 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all";
+                compassTab.className = "py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/70 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all";
+                compassWrapper.classList.add('hidden');
+                nearbyWrapper.classList.remove('hidden');
+                renderNearbyPlaces();
+            }
+            lucide.createIcons();
+        }
+
+        // --- 6. NEARBY PLACES (HAVERSINE + GEOLOCATION + FALLBACK) ---
+        function calculateHaversineKm(lat1, lon1, lat2, lon2) {
+            const toRad = (deg) => (deg * Math.PI) / 180;
+            const R = 6371; // Earth radius in km
+            const dLat = toRad(lat2 - lat1);
+            const dLon = toRad(lon2 - lon1);
+            const a =
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return R * c;
+        }
+
+        function formatDistanceKm(km) {
+            if (km < 1) {
+                return `${Math.round(km * 1000)} m`;
+            }
+            return `${km.toFixed(1)} km`;
+        }
+
+        function requestUserLocation() {
+            const btn = document.getElementById('btn-get-location');
+            const statusEl = document.getElementById('location-status-text');
+
+            if (!navigator.geolocation) {
+                state.userCoords = { ...DEFAULT_BASE_COORDS, isRealGPS: false };
+                statusEl.innerHTML = `<i data-lucide="info" class="w-3.5 h-3.5 text-amberSoft-600"></i><span>Trình duyệt không hỗ trợ GPS — đang dùng vị trí mặc định Vĩnh Tân, TP. Hồ Chí Minh.</span>`;
+                renderNearbyPlaces();
+                lucide.createIcons();
+                showToast("Dùng vị trí mặc định Vĩnh Tân, TP. Hồ Chí Minh.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang định vị...</span>`;
+            lucide.createIcons();
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    state.userCoords = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude,
+                        isRealGPS: true
+                    };
+                    btn.disabled = false;
+                    btn.innerHTML = `<i data-lucide="locate-fixed" class="w-4 h-4"></i><span>Cập nhật vị trí</span>`;
+                    statusEl.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i><span>Đã lấy vị trí GPS của bạn (${state.userCoords.lat.toFixed(3)}, ${state.userCoords.lng.toFixed(3)}) — sắp xếp từ gần nhất.</span>`;
+                    renderNearbyPlaces();
+                    lucide.createIcons();
+                    showToast("Đã cập nhật khoảng cách theo vị trí của bạn!");
+                },
+                () => {
+                    state.userCoords = { ...DEFAULT_BASE_COORDS, isRealGPS: false };
+                    btn.disabled = false;
+                    btn.innerHTML = `<i data-lucide="locate-fixed" class="w-4 h-4"></i><span>Lấy vị trí của tôi</span>`;
+                    statusEl.innerHTML = `<i data-lucide="map-pin" class="w-3.5 h-3.5 text-amberSoft-600"></i><span>Chưa bật/cho phép GPS — tự động dự phòng quanh Vĩnh Tân, TP. Hồ Chí Minh.</span>`;
+                    renderNearbyPlaces();
+                    lucide.createIcons();
+                    showToast("Đang dùng khu vực mặc định Vĩnh Tân, TP. Hồ Chí Minh.");
+                },
+                { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+            );
+        }
+
+        function switchNearbyCategory(category) {
+            state.nearbyCategory = category;
+            const tabs = {
+                food: document.getElementById('subtab-food'),
+                play: document.getElementById('subtab-play'),
+                scenic: document.getElementById('subtab-scenic')
+            };
+
+            Object.entries(tabs).forEach(([key, el]) => {
+                if (key === category) {
+                    el.className = "nearby-subtab py-2.5 px-3 rounded-xl bg-white text-sage-900 font-semibold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-1.5 transition-all";
+                } else {
+                    el.className = "nearby-subtab py-2.5 px-3 rounded-xl text-sage-700 hover:bg-white/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all";
+                }
+            });
+
+            renderNearbyPlaces();
+            lucide.createIcons();
+        }
+
+        function renderNearbyPlaces() {
+            const listEl = document.getElementById('nearby-places-list');
+            if (!listEl) return;
+
+            const base = state.userCoords || DEFAULT_BASE_COORDS;
+            const rawItems = NEARBY_PLACES_DB[state.nearbyCategory] || [];
+
+            const sortedItems = rawItems
+                .map(place => ({
+                    ...place,
+                    distanceKm: calculateHaversineKm(base.lat, base.lng, place.lat, place.lng)
+                }))
+                .sort((a, b) => a.distanceKm - b.distanceKm);
+
+            listEl.innerHTML = sortedItems.map((place, idx) => `
+                <div class="bg-white/90 rounded-2xl p-4 sm:p-5 border border-sage-200/80 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sage-100 text-sage-700">
+                                ${idx === 0 ? 'Gần nhất • ' : ''}${formatDistanceKm(place.distanceKm)}
+                            </span>
+                            <span class="text-xs font-semibold text-amberSoft-600 flex items-center gap-1">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                                <span>${escapeHtml(place.rating)}</span>
+                            </span>
+                            <span class="text-xs text-sage-500">• ${escapeHtml(place.hours)}</span>
+                        </div>
+
+                        <h4 class="font-display font-bold text-base sm:text-lg text-sage-900">
+                            ${escapeHtml(place.name)}
+                        </h4>
+                        <p class="text-xs text-sage-600 flex items-start gap-1.5">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sage-400 shrink-0 mt-0.5"></i>
+                            <span>${escapeHtml(place.address)}</span>
+                        </p>
+                        <p class="text-xs text-sage-700 bg-sage-50/80 px-3 py-2 rounded-xl leading-relaxed">
+                            ${escapeHtml(place.note)}
+                        </p>
+                    </div>
+
+                    <div class="shrink-0 flex sm:flex-col items-stretch sm:items-end justify-end gap-2">
+                        <a href="${escapeHtml(place.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs transition-all">
+                            <i data-lucide="map" class="w-4 h-4"></i>
+                            <span>Mở Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- 7. API KEY MANAGEMENT ---
         function loadApiKeyFromStorage() {
             try {
                 const savedKey = localStorage.getItem('compass_gemini_api_key') || '';
@@ -711,7 +1102,7 @@
             showToast('Đã xóa API Key. Ứng dụng dùng Chế độ Demo.');
         }
 
-        // --- 5. STEP 1 LOGIC ---
+        // --- 8. STEP 1 LOGIC ---
         function selectEnergy(level, btnEl) {
             state.energy = level;
             document.querySelectorAll('.energy-card').forEach(card => {
@@ -782,9 +1173,8 @@
             updateStepper(1);
         }
 
-        // --- 6. STEP 2 RANDOM DECK & SWIPE LOGIC ---
+        // --- 9. STEP 2 RANDOM DECK & SWIPE LOGIC ---
         function shuffleNewQuestionDeck(notifyUser = false) {
-            // Fisher-Yates shuffle on a copy of MASTER_CARD_POOL, picking 6 distinct cards
             const poolCopy = [...MASTER_CARD_POOL];
             for (let i = poolCopy.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -921,14 +1311,13 @@
             window.addEventListener('mouseup', onEnd);
         }
 
-        // --- 7. GEMINI API (gemini-2.5-flash) & SMART DYNAMIC FALLBACK ---
+        // --- 10. GEMINI API & SMART DYNAMIC FALLBACK ---
         async function generateDirections() {
             document.getElementById('step-2').classList.add('hidden');
             document.getElementById('step-3').classList.add('hidden');
             document.getElementById('step-loading').classList.remove('hidden');
             updateStepper(3);
 
-            // If no API key is configured, immediately run Smart Dynamic Demo Engine
             if (!state.apiKey) {
                 setTimeout(() => {
                     state.isDemoMode = true;
@@ -994,7 +1383,7 @@ Quy tắc bắt buộc:
                 }
             };
 
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(state.apiKey)}`;
 
             try {
                 const controller = new AbortController();
@@ -1030,13 +1419,11 @@ Quy tắc bắt buộc:
             }
         }
 
-        // Dynamic Demo Engine: builds tailored experiments directly from the user's exact swiped cards & energy
         function buildDynamicDemoDirections() {
             const dislikedTags = new Set(state.dislikes.map(c => c.tag));
             const dislikedNames = state.dislikes.map(c => c.title);
             const interestedCards = [...state.slightInterests];
 
-            // Empathy note tailored to energy + heavyMind + dislikes
             let empathy_note = "";
             if (state.energy === 'low') {
                 empathy_note = "Khi pin đang yếu, việc không biết mình muốn gì không phải là bạn kém cỏi — đó chỉ là tín hiệu cho thấy tâm trí cần được giảm tải. ";
@@ -1054,7 +1441,6 @@ Quy tắc bắt buộc:
                 empathy_note += "Hãy xem 3 gợi ý dưới đây như 3 mẫu thử miễn phí: thử 15 phút để xem cơ thể và cảm xúc của bạn phản hồi ra sao.";
             }
 
-            // Blueprint library mapped by tag
             const blueprintsByTag = {
                 organize: [
                     {
@@ -1151,29 +1537,25 @@ Quy tắc bắt buộc:
             const selectedDirections = [];
             const usedTitles = new Set();
 
-            // 1. Prioritize directions matching the cards the user swiped "Hứng thú nhẹ"
             for (const card of interestedCards) {
                 if (selectedDirections.length >= 3) break;
                 const candidates = blueprintsByTag[card.tag] || [];
                 for (const item of candidates) {
                     if (!usedTitles.has(item.title)) {
-                        const personalizedItem = {
+                        selectedDirections.push({
                             ...item,
                             why_it_fits: `Bắt nguồn từ việc bạn có hứng thú nhẹ với "${card.title}". ${item.why_it_fits}`
-                        };
-                        selectedDirections.push(personalizedItem);
+                        });
                         usedTitles.add(item.title);
                         break;
                     }
                 }
             }
 
-            // 2. Fill remaining slots from tags NOT disliked by the user (preferring gentle tags if low energy)
             const preferredOrder = state.energy === 'low'
                 ? ['rest', 'organize', 'physical', 'creative', 'solo', 'curiosity', 'empathy', 'logic', 'social']
                 : ['curiosity', 'creative', 'organize', 'physical', 'logic', 'solo', 'empathy', 'social', 'rest'];
 
-            // Shuffle slightly among non-disliked tags so "Gợi ý 3 hướng khác" gives fresh results
             const availableTags = preferredOrder.filter(t => !dislikedTags.has(t));
             for (let i = availableTags.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -1192,7 +1574,6 @@ Quy tắc bắt buộc:
                 }
             }
 
-            // Fallback safety if user disliked almost everything
             const allFallback = Object.values(blueprintsByTag).flat();
             for (const item of allFallback) {
                 if (selectedDirections.length >= 3) break;
@@ -1208,7 +1589,7 @@ Quy tắc bắt buộc:
             };
         }
 
-        // --- 8. RENDER STEP 3 ---
+        // --- 11. RENDER STEP 3 ---
         function renderStep3(data) {
             document.getElementById('step-loading').classList.add('hidden');
             document.getElementById('step-3').classList.remove('hidden');
@@ -1296,7 +1677,7 @@ Quy tắc bắt buộc:
                 .replace(/'/g, "&#039;");
         }
 
-        // --- 9. 15-MINUTE TIMER & RATING MODAL ---
+        // --- 12. 15-MINUTE TIMER & RATING MODAL ---
         function openTimerModal(dirIndex) {
             const dir = state.generatedResult.directions[dirIndex];
             activeTimerDirection = dir;
@@ -1401,7 +1782,7 @@ Quy tắc bắt buộc:
             showToast("Đã lưu thử nghiệm và cảm nhận vào Nhật ký!");
         }
 
-        // --- 10. JOURNAL STORAGE & UI ---
+        // --- 13. JOURNAL STORAGE & UI ---
         function quickSaveDirection(dirIndex) {
             const dir = state.generatedResult.directions[dirIndex];
             saveToJournal(dir, 0, '');
@@ -1546,8 +1927,9 @@ Quy tắc bắt buộc:
             }
         }
 
-        // --- 11. RESET APP ---
+        // --- 14. RESET APP ---
         function resetApp() {
+            switchTopMode('compass');
             state.energy = null;
             state.time = null;
             state.heavyMind = '';
