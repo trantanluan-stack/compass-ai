@@ -1261,12 +1261,13 @@
 
         // --- 6b. QUÁN THẬT TỪ OPENSTREETMAP (Overpass API) — có tọa độ, xếp từ gần đến xa ---
         const MAX_PLACES = 20;
-        const SEARCH_RADII = [8000, 25000];
+        const SEARCH_RADII = [6000, 20000];
         const OVERPASS_ENDPOINTS = [
             'https://overpass-api.de/api/interpreter',
             'https://overpass.kumi.systems/api/interpreter',
             'https://overpass.private.coffee/api/interpreter',
-            'https://lz4.overpass-api.de/api/interpreter'
+            'https://lz4.overpass-api.de/api/interpreter',
+            'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
         ];
         const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
         const KEEP_TAGS = ['name', 'name:vi', 'amenity', 'leisure', 'tourism', 'shop', 'historic', 'cuisine', 'opening_hours', 'phone', 'addr:housenumber', 'addr:street', 'addr:suburb', 'addr:subdistrict', 'addr:quarter', 'addr:district', 'addr:city'];
@@ -1300,26 +1301,31 @@
         let nearbyRequestId = 0;
 
         function buildOverpassQuery(category, lat, lng, radius) {
-            const parts = (OSM_FILTERS[category] || []).map(function (filter) {
-                return 'nwr' + filter + '["name"](around:' + radius + ',' + lat + ',' + lng + ');';
+            const parts = [];
+            (OSM_FILTERS[category] || []).forEach(function (filter) {
+                ['node', 'way'].forEach(function (type) {
+                    parts.push(type + filter + '["name"](around:' + radius + ',' + lat + ',' + lng + ');');
+                });
             });
-            return '[out:json][timeout:15];(' + parts.join('') + ');out center 200;';
+            return '[out:json][timeout:10];(' + parts.join('') + ');out center 120;';
         }
 
-        // Gọi song song 4 máy chủ, lấy máy chủ trả lời nhanh nhất (GET = không bị chặn preflight CORS)
+        // Gọi song song nhiều máy chủ Overpass, lấy máy chủ trả lời nhanh nhất
         async function fetchOverpass(query) {
             const controllers = [];
             const attempts = OVERPASS_ENDPOINTS.map(function (endpoint) {
                 const controller = new AbortController();
                 controllers.push(controller);
-                const timeoutId = setTimeout(function () { controller.abort(); }, 15000);
+                const timeoutId = setTimeout(function () { controller.abort(); }, 9000);
                 return fetch(endpoint + '?data=' + encodeURIComponent(query), { signal: controller.signal })
                     .then(function (res) {
                         clearTimeout(timeoutId);
                         if (!res.ok) throw new Error('HTTP ' + res.status);
-                        return res.json();
+                        return res.text();
                     })
-                    .then(function (data) {
+                    .then(function (text) {
+                        if (text.trim().charAt(0) !== '{') throw new Error('Máy chủ bản đồ đang bận');
+                        const data = JSON.parse(text);
                         if (!data || !Array.isArray(data.elements)) throw new Error('Dữ liệu không hợp lệ');
                         return data;
                     });
@@ -1334,6 +1340,54 @@
             }
         }
 
+        // Nguồn nhanh: Nominatim (trả lời ~1 giây). Dùng để hiện kết quả đầu tiên ngay.
+        const NOMINATIM_TERMS = {
+            drink: ['cafe', 'bubble tea', 'ice cream'],
+            food: ['restaurant', 'fast food'],
+            play: ['playground', 'swimming pool', 'sports centre'],
+            scenic: ['park', 'attraction', 'museum'],
+            cinema: ['cinema'],
+            solo_stay: ['hotel', 'guest house', 'hostel'],
+            gaming: ['internet cafe', 'arcade']
+        };
+
+        async function fetchNominatim(category, base) {
+            const d = 0.09;
+            const viewbox = [base.lng - d, base.lat + d, base.lng + d, base.lat - d].join(',');
+            const terms = NOMINATIM_TERMS[category] || [];
+            const results = await Promise.all(terms.map(function (term, i) {
+                return new Promise(function (resolve) { setTimeout(resolve, i * 300); }).then(function () {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(function () { controller.abort(); }, 8000);
+                    const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=40&bounded=1&accept-language=vi' +
+                        '&viewbox=' + viewbox + '&q=' + encodeURIComponent(term);
+                    return fetch(url, { signal: controller.signal })
+                        .then(function (res) { clearTimeout(timeoutId); if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+                        .catch(function () { clearTimeout(timeoutId); return []; });
+                });
+            }));
+
+            const elements = [];
+            results.forEach(function (list) {
+                (Array.isArray(list) ? list : []).forEach(function (r) {
+                    const name = r.name || (r.display_name ? r.display_name.split(',')[0] : '');
+                    if (!name) return;
+                    const addr = r.address || {};
+                    const tags = {
+                        name: name,
+                        'addr:housenumber': addr.house_number,
+                        'addr:street': addr.road,
+                        'addr:suburb': addr.suburb || addr.quarter || addr.neighbourhood,
+                        'addr:city': addr.city || addr.town || addr.county
+                    };
+                    tags[r.category || 'amenity'] = r.type;
+                    elements.push({ lat: parseFloat(r.lat), lon: parseFloat(r.lon), tags: tags });
+                });
+            });
+            if (elements.length === 0) throw new Error('Nominatim không có kết quả');
+            return elements;
+        }
+
         function slimElements(elements) {
             return (elements || []).map(function (el) {
                 const tags = {};
@@ -1344,12 +1398,12 @@
                     lon: el.lon !== undefined ? el.lon : (el.center && el.center.lon),
                     tags: tags
                 };
-            }).filter(function (el) { return el.lat !== undefined && el.lon !== undefined; });
+            }).filter(function (el) { return el.lat !== undefined && el.lon !== undefined && !isNaN(el.lat) && !isNaN(el.lon); });
         }
 
         function readCache(key) {
             try {
-                const raw = localStorage.getItem('compass_osm_' + key);
+                const raw = localStorage.getItem('compass_osm2_' + key);
                 if (!raw) return null;
                 const entry = JSON.parse(raw);
                 return (Date.now() - entry.t < CACHE_TTL_MS) ? entry : null;
@@ -1357,19 +1411,44 @@
         }
 
         function writeCache(key, entry) {
-            try { localStorage.setItem('compass_osm_' + key, JSON.stringify(entry)); } catch (e) {}
+            try { localStorage.setItem('compass_osm2_' + key, JSON.stringify(entry)); } catch (e) {}
         }
 
-        async function loadNearbyPlaces(category, base) {
+        async function fetchOverpassElements(category, base) {
+            let elements = [];
+            let radius = SEARCH_RADII[0];
+            for (let i = 0; i < SEARCH_RADII.length; i++) {
+                radius = SEARCH_RADII[i];
+                const data = await fetchOverpass(buildOverpassQuery(category, base.lat, base.lng, radius));
+                elements = slimElements(data.elements);
+                if (normalizeOsmPlaces(elements, category, base).length >= MAX_PLACES) break;
+            }
+            return { elements: elements, radius: radius };
+        }
+
+        // Nominatim cho kết quả nhanh (hiện ngay), Overpass cho kết quả đầy đủ (cập nhật sau)
+        async function loadNearbyPlaces(category, base, onPartial) {
             const key = category + ':' + base.lat.toFixed(2) + ',' + base.lng.toFixed(2);
             let entry = memCache[key] || readCache(key);
 
             if (!entry) {
-                for (let i = 0; i < SEARCH_RADII.length; i++) {
-                    const radius = SEARCH_RADII[i];
-                    const data = await fetchOverpass(buildOverpassQuery(category, base.lat, base.lng, radius));
-                    entry = { t: Date.now(), radius: radius, elements: slimElements(data.elements) };
-                    if (normalizeOsmPlaces(entry.elements, category, base).length >= MAX_PLACES) break;
+                let fastEls = [];
+                const fastP = fetchNominatim(category, base).then(function (els) {
+                    fastEls = slimElements(els);
+                    const items = normalizeOsmPlaces(fastEls, category, base).slice(0, MAX_PLACES);
+                    if (onPartial && items.length) onPartial({ items: items, radiusKm: 10, partial: true });
+                }).catch(function () {});
+                const fullP = fetchOverpassElements(category, base).catch(function (err) { return { error: err }; });
+
+                const fullResult = await fullP;
+                await fastP;
+
+                if (fullResult && fullResult.elements) {
+                    entry = { t: Date.now(), radius: fullResult.radius, elements: fullResult.elements.concat(fastEls) };
+                } else if (fastEls.length) {
+                    entry = { t: Date.now() - (CACHE_TTL_MS - 15 * 60 * 1000), radius: 10000, elements: fastEls };
+                } else {
+                    throw (fullResult && fullResult.error) || new Error('Không có dữ liệu');
                 }
                 writeCache(key, entry);
             }
@@ -1379,18 +1458,6 @@
                 items: normalizeOsmPlaces(entry.elements, category, base).slice(0, MAX_PLACES),
                 radiusKm: entry.radius / 1000
             };
-        }
-
-        // Tải ngầm các tab còn lại để chuyển tab là có ngay
-        async function prefetchOtherCategories(base) {
-            const baseKey = base.lat.toFixed(2) + ',' + base.lng.toFixed(2);
-            if (prefetchedBases[baseKey]) return;
-            prefetchedBases[baseKey] = true;
-            const cats = Object.keys(OSM_FILTERS);
-            for (let i = 0; i < cats.length; i++) {
-                try { await loadNearbyPlaces(cats[i], base); } catch (e) {}
-                await new Promise(function (resolve) { setTimeout(resolve, 1200); });
-            }
         }
 
         function normalizeOsmPlaces(elements, category, base) {
@@ -1500,22 +1567,28 @@
             const category = state.nearbyCategory;
             const base = state.userCoords || DEFAULT_BASE_COORDS;
 
+            function show(payload, stillLoading) {
+                if (requestId !== nearbyRequestId) return;
+                if (payload.items.length === 0) {
+                    listEl.innerHTML = '<div class="text-center py-10 px-4 text-sm text-sage-600">Chưa tìm thấy địa điểm loại này quanh khu vực của bạn (dữ liệu OpenStreetMap có thể chưa đầy đủ). Thử chọn tab khác nhé.</div>';
+                    return;
+                }
+                const where = (state.userCoords && state.userCoords.isRealGPS)
+                    ? ' theo GPS của bạn'
+                    : ' tính từ Vĩnh Tân (bấm "Lấy vị trí của tôi" để chính xác hơn)';
+                const status = stillLoading
+                    ? ' Đang tải thêm kết quả đầy đủ...'
+                    : '';
+                const intro = '<p class="text-xs text-sage-500 px-1">Tìm thấy ' + payload.items.length + ' địa điểm, xếp từ gần đến xa' + where +
+                    '.' + status + ' Nguồn: OpenStreetMap — giờ mở cửa có thể thiếu hoặc chưa cập nhật.</p>';
+                drawPlaceCards(listEl, payload.items, intro);
+            }
+
             listEl.innerHTML = '<div class="text-center py-12"><div class="w-10 h-10 mx-auto mb-3 rounded-full border-4 border-sage-200 border-t-sage-600 animate-spin"></div><p class="text-sm text-sage-600">Đang tìm các địa điểm thật quanh bạn...</p></div>';
 
             try {
-                const payload = await loadNearbyPlaces(category, base);
-                if (requestId !== nearbyRequestId) return;
-
-                if (payload.items.length === 0) {
-                    listEl.innerHTML = '<div class="text-center py-10 px-4 text-sm text-sage-600">Chưa tìm thấy địa điểm loại này trong bán kính ' + payload.radiusKm + ' km (dữ liệu OpenStreetMap có thể chưa đầy đủ ở khu vực này). Thử chọn tab khác nhé.</div>';
-                    return;
-                }
-
-                const intro = '<p class="text-xs text-sage-500 px-1">Tìm thấy ' + payload.items.length + ' địa điểm trong bán kính ' + payload.radiusKm + ' km, xếp từ gần đến xa' +
-                    (state.userCoords && state.userCoords.isRealGPS ? ' theo GPS của bạn' : ' tính từ Vĩnh Tân (bấm "Lấy vị trí của tôi" để chính xác hơn)') +
-                    '. Nguồn dữ liệu: OpenStreetMap — giờ mở cửa có thể thiếu hoặc chưa cập nhật.</p>';
-                drawPlaceCards(listEl, payload.items, intro);
-                prefetchOtherCategories(base);
+                const payload = await loadNearbyPlaces(category, base, function (partial) { show(partial, true); });
+                show(payload, false);
             } catch (err) {
                 if (requestId !== nearbyRequestId) return;
 
