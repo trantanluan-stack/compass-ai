@@ -144,13 +144,6 @@
         </button>
 
         <div class="flex items-center gap-2">
-            <!-- Gemini API Key Settings Button -->
-            <button type="button" onclick="window.openSettingsModal()" class="glass-pill hover:bg-white transition-all px-3 py-2 rounded-2xl flex items-center gap-2 text-xs sm:text-sm font-medium text-sage-800 shadow-xs">
-                <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
-                <i data-lucide="key-round" class="w-4 h-4 text-sage-600"></i>
-                <span id="api-status-label" class="hidden md:inline">Chế độ Demo</span>
-            </button>
-
             <!-- Journal Button -->
             <button type="button" onclick="window.toggleJournalDrawer(true)" class="glass-pill hover:bg-white transition-all px-3.5 py-2 rounded-2xl flex items-center gap-2 text-xs sm:text-sm font-medium text-sage-800 shadow-xs">
                 <i data-lucide="book-heart" class="w-4 h-4 text-sage-600"></i>
@@ -394,17 +387,6 @@
 
             <!-- ==================== STEP 3: 3 TAILORED DIRECTIONS ==================== -->
             <section id="step-3" class="hidden animate-fade-in-up">
-                <!-- Demo Banner -->
-                <div id="demo-mode-banner" class="hidden mb-4 px-4 py-3 rounded-2xl bg-amberSoft-50 border border-amberSoft-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amberSoft-600">
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
-                        <span>Đang hiển thị gợi ý cá nhân hóa từ <strong>Chế độ Demo thông minh</strong> dựa trên các thẻ bạn vừa chọn.</span>
-                    </div>
-                    <button type="button" onclick="window.openSettingsModal()" class="font-semibold underline hover:text-amber-800 text-left sm:text-right shrink-0">
-                        Nhập Gemini API Key →
-                    </button>
-                </div>
-
                 <!-- Empathy Note Card -->
                 <div class="glass-card rounded-3xl p-6 sm:p-7 mb-6 border-l-4 border-l-sage-500">
                     <div class="flex items-start gap-3.5">
@@ -483,6 +465,23 @@
                         <i data-lucide="locate-fixed" class="w-4 h-4"></i>
                         <span>Lấy vị trí của tôi</span>
                     </button>
+                </div>
+
+                <!-- Google Maps data (optional) -->
+                <div class="mb-5">
+                    <button type="button" onclick="window.toggleGooglePanel()" class="text-xs font-semibold text-sage-700 hover:text-sage-900 underline underline-offset-4 flex items-center gap-1.5">
+                        <i data-lucide="database" class="w-3.5 h-3.5"></i>
+                        <span id="google-source-label">Nguồn dữ liệu: OpenStreetMap • Dùng dữ liệu Google Maps (đầy đủ hơn)</span>
+                    </button>
+                    <div id="google-panel" class="hidden mt-3 p-4 rounded-2xl bg-sage-50 border border-sage-200/80 text-xs text-sage-700 space-y-3">
+                        <p class="leading-relaxed">Google Maps có nhiều quán hơn OpenStreetMap, kèm <strong>điểm đánh giá, giờ mở cửa và ảnh thật</strong>. Cần một <strong>Google Maps API Key</strong> (bật "Places API (New)" trong Google Cloud Console). Key chỉ lưu trong trình duyệt của bạn.</p>
+                        <p class="leading-relaxed text-amberSoft-600">Lưu ý: Google có thể tính phí khi vượt hạn mức miễn phí. Hãy đặt giới hạn ngân sách/quota cho key và đừng chia sẻ key công khai.</p>
+                        <input id="google-key-input" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-200 bg-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 text-sm font-mono">
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" onclick="window.clearGoogleKey()" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50">Xóa key (về OpenStreetMap)</button>
+                            <button type="button" onclick="window.saveGoogleKey()" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold">Lưu & dùng Google</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 3 Sub-tabs: Quán ăn, Khu vui chơi, Cảnh đẹp -->
@@ -1170,7 +1169,15 @@
                 document.getElementById(t.wrap).classList.toggle('hidden', key !== mode);
             });
         
-            if (mode === 'nearby') switchExploreCategory('drink');
+            if (mode === 'nearby') {
+                switchExploreCategory('drink', true);
+                if (!state.userCoords && !locationAsked) {
+                    locationAsked = true;
+                    requestUserLocation();
+                } else {
+                    renderNearbyPlaces();
+                }
+            }
             if (mode === 'games') switchGame(currentGame);
             else stopCurrentGame();
             lucide.createIcons();
@@ -1241,7 +1248,7 @@
             );
         }
 
-        function switchExploreCategory(category) {
+        function switchExploreCategory(category, skipRender) {
             state.nearbyCategory = category;
             const categories = ['drink', 'food', 'play', 'scenic', 'cinema', 'solo_stay', 'gaming'];
 
@@ -1255,7 +1262,7 @@
                 }
             });
 
-            renderNearbyPlaces();
+            if (!skipRender) renderNearbyPlaces();
             lucide.createIcons();
         }
 
@@ -1296,6 +1303,25 @@
             scenic: ['#2d6a4f', '#1b4332'], cinema: ['#be123c', '#881337'], solo_stay: ['#4338ca', '#1e1b4b'], gaming: ['#6d28d9', '#3b0764']
         };
 
+        const CATEGORY_IMAGES = {
+            drink: ['photo-1509042239860-f550ce710b93', 'photo-1495474472287-4d71bcdd2085', 'photo-1442512595331-e89e73853f31', 'photo-1461023058943-07fcbe16d735', 'photo-1544787219-7f47ccb76574', 'photo-1558857563-b371033873b8'],
+            food: ['photo-1555939594-58d7cb561ad1', 'photo-1512621776951-a57141f2eefd', 'photo-1544025162-d76694265947', 'photo-1504674900247-0877df9cc836', 'photo-1565299624946-b28f40a0ae38'],
+            play: ['photo-1511882150382-421056c89033', 'photo-1513883049090-d0b7439799bf', 'photo-1575429198097-0414ec08e8cd'],
+            scenic: ['photo-1506744038136-46273834b3fb', 'photo-1441974231531-c6227db76b6e', 'photo-1470071459604-3b5ec3a7fe05', 'photo-1501785888041-af3ef285b470', 'photo-1469474968028-56623f02e42e'],
+            cinema: ['photo-1489599849927-2ee91cede3ba', 'photo-1517604931442-7e0c8ed2963c', 'photo-1536440136628-849c177e76a1', 'photo-1478720568477-152d9b164e26'],
+            solo_stay: ['photo-1522771739844-6a9f6d5f14af', 'photo-1505693416388-ac5ce068fe85', 'photo-1540518614846-7eded433c457'],
+            gaming: ['photo-1542751371-adc38448a05e', 'photo-1511512578047-dfb367046420', 'photo-1538481199705-c710c4e965fc']
+        };
+
+        function pickCategoryImage(category, name) {
+            const pool = CATEGORY_IMAGES[category] || [];
+            if (!pool.length) return '';
+            let hash = 0;
+            for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+            return 'https://images.unsplash.com/' + pool[hash % pool.length] + '?auto=format&fit=crop&w=480&q=75';
+        }
+
+        let locationAsked = false;
         const memCache = {};
         const prefetchedBases = {};
         let nearbyRequestId = 0;
@@ -1496,7 +1522,7 @@
                     rating: '',
                     hours: tags.opening_hours || 'Chưa có giờ — xem trên Google Maps',
                     note: typeLabel + cuisine + (tags.phone ? ' • ĐT: ' + tags.phone : ''),
-                    image: thumb,
+                    image: pickCategoryImage(category, name) || thumb,
                     fallbackImage: thumb,
                     mapsUrl: 'https://www.google.com/maps/search/' + encodeURIComponent(name) + '/@' + lat + ',' + lng + ',18z'
                 });
@@ -1559,6 +1585,125 @@
             lucide.createIcons();
         }
 
+        // --- 6c. GOOGLE PLACES (tùy chọn, cần API key) ---
+        const GOOGLE_QUERIES = {
+            drink: 'quán cà phê trà sữa',
+            food: 'quán ăn',
+            play: 'khu vui chơi giải trí',
+            scenic: 'công viên địa điểm tham quan cảnh đẹp',
+            cinema: 'rạp chiếu phim',
+            solo_stay: 'nhà nghỉ khách sạn',
+            gaming: 'quán net game'
+        };
+        let googleKey = '';
+
+        function loadGoogleKeyFromStorage() {
+            try { googleKey = (localStorage.getItem('compass_google_places_key') || '').trim(); } catch (e) { googleKey = ''; }
+            updateGoogleSourceLabel();
+        }
+
+        function updateGoogleSourceLabel() {
+            const label = document.getElementById('google-source-label');
+            if (label) {
+                label.textContent = googleKey
+                    ? 'Nguồn dữ liệu: Google Maps • Bấm để đổi key'
+                    : 'Nguồn dữ liệu: OpenStreetMap • Dùng dữ liệu Google Maps (đầy đủ hơn)';
+            }
+            const input = document.getElementById('google-key-input');
+            if (input) input.value = googleKey;
+        }
+
+        function toggleGooglePanel() {
+            const panel = document.getElementById('google-panel');
+            if (panel) panel.classList.toggle('hidden');
+        }
+
+        function saveGoogleKey() {
+            googleKey = document.getElementById('google-key-input').value.trim();
+            try { localStorage.setItem('compass_google_places_key', googleKey); } catch (e) {}
+            Object.keys(googleCache).forEach(function (k) { delete googleCache[k]; });
+            updateGoogleSourceLabel();
+            toggleGooglePanel();
+            showToast(googleKey ? 'Đã lưu key — đang dùng dữ liệu Google Maps.' : 'Đã chuyển về OpenStreetMap.');
+            renderNearbyPlaces();
+        }
+
+        function clearGoogleKey() {
+            document.getElementById('google-key-input').value = '';
+            saveGoogleKey();
+        }
+
+        const googleCache = {};
+
+        async function fetchGooglePlaces(category, base) {
+            const cacheKey = category + ':' + base.lat.toFixed(3) + ',' + base.lng.toFixed(3);
+            const hit = googleCache[cacheKey];
+            if (hit && Date.now() - hit.t < 10 * 60 * 1000) return hit.items;
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(function () { controller.abort(); }, 10000);
+            let res;
+            try {
+                res = await fetch('https://places.googleapis.com/v1/places:searchText', {
+                    method: 'POST',
+                    signal: controller.signal,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Goog-Api-Key': googleKey,
+                        'X-Goog-FieldMask': 'places.displayName,places.formattedAddress,places.location,places.rating,places.userRatingCount,places.regularOpeningHours.weekdayDescriptions,places.currentOpeningHours.openNow,places.photos.name,places.googleMapsUri,places.primaryTypeDisplayName'
+                    },
+                    body: JSON.stringify({
+                        textQuery: GOOGLE_QUERIES[category] || 'quán',
+                        languageCode: 'vi',
+                        regionCode: 'VN',
+                        pageSize: 20,
+                        rankPreference: 'DISTANCE',
+                        locationBias: { circle: { center: { latitude: base.lat, longitude: base.lng }, radius: 3000 } }
+                    })
+                });
+            } finally {
+                clearTimeout(timeoutId);
+            }
+            if (!res.ok) {
+                let detail = '';
+                try { const j = await res.json(); detail = j && j.error && j.error.message ? j.error.message : ''; } catch (e) {}
+                throw new Error('Google ' + res.status + (detail ? ': ' + detail.slice(0, 120) : ''));
+            }
+            const data = await res.json();
+            const colors = CATEGORY_COLORS[category] || ['#567d67', '#365042'];
+            const dayIdx = (new Date().getDay() + 6) % 7;
+
+            const items = (data.places || []).filter(function (p) { return p.location; }).map(function (p) {
+                const name = (p.displayName && p.displayName.text) || 'Địa điểm';
+                const lat = p.location.latitude;
+                const lng = p.location.longitude;
+                const distanceKm = calculateHaversineKm(base.lat, base.lng, lat, lng);
+                const thumb = createFallbackThumbDataUrl(name, colors[0], colors[1]);
+                const photoName = p.photos && p.photos[0] && p.photos[0].name;
+                const weekdays = p.regularOpeningHours && p.regularOpeningHours.weekdayDescriptions;
+                let hours = weekdays && weekdays[dayIdx] ? weekdays[dayIdx] : 'Xem giờ trên Google Maps';
+                if (p.currentOpeningHours && typeof p.currentOpeningHours.openNow === 'boolean') {
+                    hours = (p.currentOpeningHours.openNow ? 'Đang mở' : 'Đang đóng') + ' • ' + hours;
+                }
+                return {
+                    name: name,
+                    lat: lat,
+                    lng: lng,
+                    distanceKm: distanceKm,
+                    address: p.formattedAddress || 'Xem địa chỉ trên Google Maps',
+                    rating: p.rating ? p.rating.toFixed(1) + '/5' + (p.userRatingCount ? ' (' + p.userRatingCount + ')' : '') : '',
+                    hours: hours,
+                    note: (p.primaryTypeDisplayName && p.primaryTypeDisplayName.text) || 'Địa điểm',
+                    image: photoName ? 'https://places.googleapis.com/v1/' + photoName + '/media?maxWidthPx=480&key=' + encodeURIComponent(googleKey) : (pickCategoryImage(category, name) || thumb),
+                    fallbackImage: thumb,
+                    mapsUrl: p.googleMapsUri || ('https://www.google.com/maps/search/' + encodeURIComponent(name) + '/@' + lat + ',' + lng + ',18z')
+                };
+            }).sort(function (a, b) { return a.distanceKm - b.distanceKm; });
+
+            googleCache[cacheKey] = { t: Date.now(), items: items };
+            return items;
+        }
+
         async function renderNearbyPlaces() {
             const listEl = document.getElementById('nearby-places-list');
             if (!listEl) return;
@@ -1580,14 +1725,30 @@
                     ? ' Đang tải thêm kết quả đầy đủ...'
                     : '';
                 const intro = '<p class="text-xs text-sage-500 px-1">Tìm thấy ' + payload.items.length + ' địa điểm, xếp từ gần đến xa' + where +
-                    '.' + status + ' Nguồn: OpenStreetMap — giờ mở cửa có thể thiếu hoặc chưa cập nhật.</p>';
+                    '.' + status + (payload.source === 'google'
+                        ? ' Nguồn: Google Maps.'
+                        : ' Nguồn: OpenStreetMap — dữ liệu có thể thiếu so với Google Maps, giờ mở cửa có thể chưa cập nhật.') + '</p>' +
+                    (payload.warning ? '<p class="text-xs text-amberSoft-600 px-1">' + escapeHtml(payload.warning) + '</p>' : '');
                 drawPlaceCards(listEl, payload.items, intro);
             }
 
             listEl.innerHTML = '<div class="text-center py-12"><div class="w-10 h-10 mx-auto mb-3 rounded-full border-4 border-sage-200 border-t-sage-600 animate-spin"></div><p class="text-sm text-sage-600">Đang tìm các địa điểm thật quanh bạn...</p></div>';
 
+            let googleWarning = '';
+            if (googleKey) {
+                try {
+                    const gItems = await fetchGooglePlaces(category, base);
+                    if (requestId !== nearbyRequestId) return;
+                    show({ items: gItems, radiusKm: 3, source: 'google' }, false);
+                    return;
+                } catch (gErr) {
+                    googleWarning = 'Không lấy được dữ liệu Google (' + (gErr && gErr.message ? gErr.message : 'lỗi') + '), đang dùng OpenStreetMap.';
+                }
+            }
+
             try {
-                const payload = await loadNearbyPlaces(category, base, function (partial) { show(partial, true); });
+                const payload = await loadNearbyPlaces(category, base, function (partial) { partial.warning = googleWarning; show(partial, true); });
+                payload.warning = googleWarning;
                 show(payload, false);
             } catch (err) {
                 if (requestId !== nearbyRequestId) return;
@@ -1624,12 +1785,12 @@
             const input = document.getElementById('api-key-input');
 
             if (state.apiKey) {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-                label.textContent = 'Gemini AI sẵn sàng';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+                if (label) label.textContent = 'Gemini AI sẵn sàng';
                 if (input) input.value = state.apiKey;
             } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
-                label.textContent = 'Chế độ Demo';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                if (label) label.textContent = 'Chế độ Demo';
                 if (input) input.value = '';
             }
         }
@@ -2000,7 +2161,7 @@
                 const fallback = buildDynamicDemoDirections();
                 state.generatedResult = fallback;
                 renderStep3(fallback);
-                showToast('Chưa gọi được Gemini API, đang dùng Chế độ Demo.');
+                showToast('Chưa gọi được Gemini API, đang dùng gợi ý có sẵn.');
             }
         }
 
@@ -2153,12 +2314,6 @@
             document.getElementById('step-loading').classList.add('hidden');
             document.getElementById('step-3').classList.remove('hidden');
 
-            const demoBanner = document.getElementById('demo-mode-banner');
-            if (state.isDemoMode) {
-                demoBanner.classList.remove('hidden');
-            } else {
-                demoBanner.classList.add('hidden');
-            }
 
             document.getElementById('ai-empathy-note').textContent = data.empathy_note;
 
@@ -2748,6 +2903,9 @@
         window.clearApiKey = clearApiKey;
         window.resetAllData = resetAllData;
         window.renderNearbyPlaces = renderNearbyPlaces;
+        window.toggleGooglePanel = toggleGooglePanel;
+        window.saveGoogleKey = saveGoogleKey;
+        window.clearGoogleKey = clearGoogleKey;
         window.switchGame = switchGame;
         window.toggleGameSound = toggleGameSound;
         window.stopCurrentGame = stopCurrentGame;
@@ -2776,7 +2934,7 @@
             loadJournalFromStorage();
             setupSwipeGestures();
             renderModalStarPicker();
-            renderNearbyPlaces();
+            loadGoogleKeyFromStorage();
         });
     </script>
 </body>
