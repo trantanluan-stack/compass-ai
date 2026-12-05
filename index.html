@@ -402,6 +402,23 @@
                     </div>
                 </div>
 
+                <!-- Fun cheer -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 mb-6 bg-amberSoft-50/60 border border-amberSoft-200/80">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="party-popper" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amberSoft-600 block mb-1">Tiếp thêm chút vui vẻ</span>
+                            <p id="cheer-text" class="text-sm sm:text-base text-sage-900 font-medium leading-relaxed"></p>
+                            <button type="button" onclick="window.newCheer()" class="mt-2.5 text-xs font-semibold text-amberSoft-600 hover:text-amber-800 underline underline-offset-4 flex items-center gap-1.5">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Đổi câu khác</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Section Heading -->
                 <div class="mb-4 flex items-center justify-between px-1">
                     <h2 class="font-display text-lg sm:text-xl font-bold text-sage-900">
@@ -465,23 +482,6 @@
                         <i data-lucide="locate-fixed" class="w-4 h-4"></i>
                         <span>Lấy vị trí của tôi</span>
                     </button>
-                </div>
-
-                <!-- Google Maps data (optional) -->
-                <div class="mb-5">
-                    <button type="button" onclick="window.toggleGooglePanel()" class="text-xs font-semibold text-sage-700 hover:text-sage-900 underline underline-offset-4 flex items-center gap-1.5">
-                        <i data-lucide="database" class="w-3.5 h-3.5"></i>
-                        <span id="google-source-label">Nguồn dữ liệu: OpenStreetMap • Dùng dữ liệu Google Maps (đầy đủ hơn)</span>
-                    </button>
-                    <div id="google-panel" class="hidden mt-3 p-4 rounded-2xl bg-sage-50 border border-sage-200/80 text-xs text-sage-700 space-y-3">
-                        <p class="leading-relaxed">Google Maps có nhiều quán hơn OpenStreetMap, kèm <strong>điểm đánh giá, giờ mở cửa và ảnh thật</strong>. Cần một <strong>Google Maps API Key</strong> (bật "Places API (New)" trong Google Cloud Console). Key chỉ lưu trong trình duyệt của bạn.</p>
-                        <p class="leading-relaxed text-amberSoft-600">Lưu ý: Google có thể tính phí khi vượt hạn mức miễn phí. Hãy đặt giới hạn ngân sách/quota cho key và đừng chia sẻ key công khai.</p>
-                        <input id="google-key-input" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-200 bg-white focus:outline-none focus:ring-2 focus:ring-sage-500/30 text-sm font-mono">
-                        <div class="flex items-center justify-between gap-2">
-                            <button type="button" onclick="window.clearGoogleKey()" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50">Xóa key (về OpenStreetMap)</button>
-                            <button type="button" onclick="window.saveGoogleKey()" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold">Lưu & dùng Google</button>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- 3 Sub-tabs: Quán ăn, Khu vui chơi, Cảnh đẹp -->
@@ -695,6 +695,13 @@
 
     <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
     <script>
+        // ============================================================
+        // DÀNH CHO CHỦ TRANG (chỉ làm 1 lần): dán Google Maps API Key vào giữa hai dấu nháy bên dưới
+        // để mọi người dùng đều thấy quán đầy đủ kèm ảnh thật, đánh giá, giờ mở cửa.
+        // Để trống = trang tự dùng dữ liệu bản đồ miễn phí (ít quán hơn).
+        // ============================================================
+        const GOOGLE_PLACES_API_KEY = '';
+
         // --- 1. 24-CARD POOL FOR ANTI-GOAL FILTER ---
         const MASTER_CARD_POOL = [
             // Giao tiếp & Con người
@@ -1595,44 +1602,7 @@
             solo_stay: 'nhà nghỉ khách sạn',
             gaming: 'quán net game'
         };
-        let googleKey = '';
-
-        function loadGoogleKeyFromStorage() {
-            try { googleKey = (localStorage.getItem('compass_google_places_key') || '').trim(); } catch (e) { googleKey = ''; }
-            updateGoogleSourceLabel();
-        }
-
-        function updateGoogleSourceLabel() {
-            const label = document.getElementById('google-source-label');
-            if (label) {
-                label.textContent = googleKey
-                    ? 'Nguồn dữ liệu: Google Maps • Bấm để đổi key'
-                    : 'Nguồn dữ liệu: OpenStreetMap • Dùng dữ liệu Google Maps (đầy đủ hơn)';
-            }
-            const input = document.getElementById('google-key-input');
-            if (input) input.value = googleKey;
-        }
-
-        function toggleGooglePanel() {
-            const panel = document.getElementById('google-panel');
-            if (panel) panel.classList.toggle('hidden');
-        }
-
-        function saveGoogleKey() {
-            googleKey = document.getElementById('google-key-input').value.trim();
-            try { localStorage.setItem('compass_google_places_key', googleKey); } catch (e) {}
-            Object.keys(googleCache).forEach(function (k) { delete googleCache[k]; });
-            updateGoogleSourceLabel();
-            toggleGooglePanel();
-            showToast(googleKey ? 'Đã lưu key — đang dùng dữ liệu Google Maps.' : 'Đã chuyển về OpenStreetMap.');
-            renderNearbyPlaces();
-        }
-
-        function clearGoogleKey() {
-            document.getElementById('google-key-input').value = '';
-            saveGoogleKey();
-        }
-
+        const googleKey = GOOGLE_PLACES_API_KEY.trim();
         const googleCache = {};
 
         async function fetchGooglePlaces(category, base) {
@@ -1715,20 +1685,14 @@
             function show(payload, stillLoading) {
                 if (requestId !== nearbyRequestId) return;
                 if (payload.items.length === 0) {
-                    listEl.innerHTML = '<div class="text-center py-10 px-4 text-sm text-sage-600">Chưa tìm thấy địa điểm loại này quanh khu vực của bạn (dữ liệu OpenStreetMap có thể chưa đầy đủ). Thử chọn tab khác nhé.</div>';
+                    listEl.innerHTML = '<div class="text-center py-10 px-4 text-sm text-sage-600">Chưa tìm thấy địa điểm loại này quanh khu vực của bạn . Thử chọn tab khác nhé.</div>';
                     return;
                 }
                 const where = (state.userCoords && state.userCoords.isRealGPS)
-                    ? ' theo GPS của bạn'
-                    : ' tính từ Vĩnh Tân (bấm "Lấy vị trí của tôi" để chính xác hơn)';
-                const status = stillLoading
-                    ? ' Đang tải thêm kết quả đầy đủ...'
-                    : '';
-                const intro = '<p class="text-xs text-sage-500 px-1">Tìm thấy ' + payload.items.length + ' địa điểm, xếp từ gần đến xa' + where +
-                    '.' + status + (payload.source === 'google'
-                        ? ' Nguồn: Google Maps.'
-                        : ' Nguồn: OpenStreetMap — dữ liệu có thể thiếu so với Google Maps, giờ mở cửa có thể chưa cập nhật.') + '</p>' +
-                    (payload.warning ? '<p class="text-xs text-amberSoft-600 px-1">' + escapeHtml(payload.warning) + '</p>' : '');
+                    ? ' quanh vị trí của bạn'
+                    : ' (bấm "Lấy vị trí của tôi" để chính xác hơn)';
+                const status = stillLoading ? ' Đang tìm thêm...' : '';
+                const intro = '<p class="text-xs text-sage-500 px-1">Có ' + payload.items.length + ' địa điểm, xếp từ gần đến xa' + where + '.' + status + '</p>';
                 drawPlaceCards(listEl, payload.items, intro);
             }
 
@@ -1742,7 +1706,7 @@
                     show({ items: gItems, radiusKm: 3, source: 'google' }, false);
                     return;
                 } catch (gErr) {
-                    googleWarning = 'Không lấy được dữ liệu Google (' + (gErr && gErr.message ? gErr.message : 'lỗi') + '), đang dùng OpenStreetMap.';
+                    googleWarning = '';
                 }
             }
 
@@ -1758,7 +1722,7 @@
                 }).sort(function (a, b) { return a.distanceKm - b.distanceKm; });
 
                 const intro = '<div class="px-4 py-3 rounded-2xl bg-amberSoft-50 border border-amberSoft-200 text-xs text-amberSoft-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
-                    '<span>Không tải được dữ liệu trực tuyến (' + escapeHtml(err && err.message ? err.message : 'lỗi mạng') + '). Đang hiện danh sách lưu sẵn trong trang.</span>' +
+                    '<span>Chưa tải được địa điểm mới. Bạn kiểm tra kết nối mạng rồi bấm Thử lại nhé. Tạm thời hiện vài gợi ý có sẵn.</span>' +
                     '<button type="button" onclick="window.renderNearbyPlaces()" class="font-semibold underline text-left sm:text-right shrink-0">Thử lại</button></div>';
 
                 if (fallbackItems.length === 0) {
@@ -2309,6 +2273,52 @@
             };
         }
 
+        // --- CÂU ĐỘNG VIÊN VUI VUI SAU BÀI TEST ---
+        const CHEER_LINES = {
+            low: [
+                'Pin 5% mà vẫn mở app này là bạn đã giỏi hơn điện thoại của mình rồi đó 🔋',
+                'Hôm nay làm được 1 việc nhỏ là đã đủ điểm đậu. Phần còn lại để mai tính nha!',
+                'Con rùa đi chậm vẫn tới đích, huống chi bạn còn có cà phê hỗ trợ ☕',
+                'Nghỉ ngơi không phải lười, là đang sạc pin cho phiên bản tốt hơn của bạn.',
+                'Không cần chạy nước rút, đi bộ thong thả cũng tính là đang tiến lên 🐢',
+                'Đầu óc quá tải thì cứ bấm "tạm dừng" — cuộc đời cho phép mà.',
+                'Hôm nay mệt thì làm ít, mai khỏe làm nhiều. Toán học đơn giản vậy thôi!',
+                'Ngay cả siêu anh hùng cũng cần ngủ trưa mà 🦸'
+            ],
+            medium: [
+                'Bạn đang ở mức "vừa đủ" — chuẩn bài để thử một bước nhỏ mà không cần ép bản thân 😄',
+                '15 phút thôi mà! Ngắn hơn một tập phim, nhẹ hơn một ly trà sữa size L 🧋',
+                'Không cần biết cả con đường, la bàn chỉ cần bạn bước thử một bước thôi.',
+                'Thử rồi không thích cũng là kết quả hay — bạn vừa loại được một hướng đi rồi đó!',
+                'Hôm nay không cần hoàn hảo, chỉ cần "có làm" là đẹp rồi ✨',
+                'Mỗi thử nghiệm nhỏ là một chiếc đinh ghim trên bản đồ cuộc đời bạn 📍',
+                'Cứ thử đi, tệ nhất thì mình có thêm một câu chuyện để kể bạn bè 😆',
+                'Bạn ổn hơn bạn nghĩ nhiều. Nghiêm túc đó!'
+            ],
+            high: [
+                'Năng lượng đầy thế này mà không thử gì thì phí điện lắm đó ⚡',
+                'Bạn đang như pin sạc 100% — chọn một thử nghiệm rồi phóng thôi 🚀',
+                'Tò mò là siêu năng lực. Hôm nay mình dùng nó ở mức vừa phải thôi nha 😎',
+                'Thử nhiều hướng không phải là lạc đường, đó là khám phá bản đồ!',
+                'Cứ vui vẻ mà thử. Sai thì rút kinh nghiệm, đúng thì ăn mừng bằng trà sữa 🧋',
+                'Đà đang tốt rồi! Nhớ uống nước giữa giờ để giữ phong độ nha 💧',
+                'Hôm nay bạn là phiên bản "chiến thần thử nghiệm". Mình tin bạn!',
+                'Thử xong nhớ ghi nhật ký — bạn của ngày mai sẽ cảm ơn bạn của hôm nay 📓'
+            ]
+        };
+
+        function showCheer() {
+            const pool = CHEER_LINES[state.energy] || CHEER_LINES.medium;
+            let line = pool[Math.floor(Math.random() * pool.length)];
+            let guard = 0;
+            while (pool.length > 1 && line === state.lastCheer && guard++ < 10) {
+                line = pool[Math.floor(Math.random() * pool.length)];
+            }
+            state.lastCheer = line;
+            const el = document.getElementById('cheer-text');
+            if (el) el.textContent = line;
+        }
+
         // --- 11. RENDER STEP 3 ---
         function renderStep3(data) {
             document.getElementById('step-loading').classList.add('hidden');
@@ -2316,6 +2326,7 @@
 
 
             document.getElementById('ai-empathy-note').textContent = data.empathy_note;
+            showCheer();
 
             const container = document.getElementById('directions-container');
             container.innerHTML = '';
@@ -2903,9 +2914,7 @@
         window.clearApiKey = clearApiKey;
         window.resetAllData = resetAllData;
         window.renderNearbyPlaces = renderNearbyPlaces;
-        window.toggleGooglePanel = toggleGooglePanel;
-        window.saveGoogleKey = saveGoogleKey;
-        window.clearGoogleKey = clearGoogleKey;
+        window.newCheer = showCheer;
         window.switchGame = switchGame;
         window.toggleGameSound = toggleGameSound;
         window.stopCurrentGame = stopCurrentGame;
@@ -2934,7 +2943,6 @@
             loadJournalFromStorage();
             setupSwipeGestures();
             renderModalStarPicker();
-            loadGoogleKeyFromStorage();
         });
     </script>
 </body>
